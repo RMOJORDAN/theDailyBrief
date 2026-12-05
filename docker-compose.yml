@@ -1,0 +1,24 @@
+# Durable feed on this PC. Cloudflare opens the fixed public name to port 8765.
+# Episodes live under ./out. The container only serves them.
+
+services:
+  feed:
+    build: .
+    container_name: morning-brief-feed
+    restart: unless-stopped
+    ports:
+      - "8765:8765"
+    volumes:
+      - ./out:/app/out
+      - ./local.yaml:/app/local.yaml
+      - ./config.yaml:/app/config.yaml:ro
+
+  tunnel:
+    image: cloudflare/cloudflared:latest
+    container_name: morning-brief-tunnel
+    restart: unless-stopped
+    depends_on:
+      - feed
+    command: tunnel --config /etc/cloudflared/config.yml run
+    volumes:
+      - ./cloudflare:/etc/cloudflared:ro

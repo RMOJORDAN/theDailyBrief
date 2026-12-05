@@ -1,0 +1,34 @@
+# High-signal sources only. The writer may use a story only if it appears here.
+# A dead feed is skipped. It does not fail the morning.
+
+cyber:
+  - name: Krebs on Security
+    url: https://krebsonsecurity.com/feed/
+  - name: Schneier on Security
+    url: https://www.schneier.com/feed/atom/
+  - name: Google Project Zero
+    url: https://googleprojectzero.blogspot.com/feeds/posts/default
+  - name: Cisco Talos
+    url: https://blog.talosintelligence.com/rss/
+  - name: Microsoft Security
+    url: https://www.microsoft.com/en-us/security/blog/feed/
+  - name: CISA advisories
+    url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  - name: The Record
+    url: https://therecord.media/feed
+  - name: Ars Technica Security
+    url: https://feeds.arstechnica.com/arstechnica/security
+
+ai:
+  - name: OpenAI News
+    url: https://openai.com/news/rss.xml
+  - name: Google AI Blog
+    url: https://blog.google/technology/ai/rss/
+  - name: DeepMind
+    url: https://deepmind.google/blog/rss.xml
+
+world:
+  - name: BBC World
+    url: https://feeds.bbci.co.uk/news/world/rss.xml
+  - name: The Guardian World
+    url: https://www.theguardian.com/world/rss

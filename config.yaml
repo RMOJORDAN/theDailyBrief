@@ -1,0 +1,81 @@
+# One episode, two hosts, one private feed. Who the hosts are lives in BIBLE.md.
+# speakers.*.voice is the Kokoro fallback preset for each host.
+
+episode_minutes: 10
+language: a
+
+speakers:
+  mark:
+    voice: bm_george
+  riya:
+    voice: af_sarah
+
+# Applied to the text right before it is voiced. Writers use normal spelling.
+pronunciation:
+  ALPHV: Alph-V
+  npm: N P M
+  OAuth: Oh-Auth
+  SQL: sequel
+  CISA: Sissa
+  SOC: sock
+
+# Speak engines, preferred order for --engine auto. First installed+ready wins.
+# See VOICES.md. Sesame stays optional until Meta Llama is ACCEPTED.
+engines:
+  - elevenlabs
+  - dia2
+  - qwen3
+  - cosyvoice
+  - sesame
+  - kokoro
+
+# ElevenLabs text-to-dialogue. The key lives in local.yaml as elevenlabs_api_key.
+# Replace the voice ids with picks from: python brief.py eleven-voices
+elevenlabs:
+  model: eleven_v4_turbo
+  max_chars: 2500
+  voices:
+    # Library voices need a paid plan for API use.
+    mark: bHMGij7OhWM9CNyCNeSn    # Mark - Solid, Clear and Professional
+    riya: vYENaCJHl4vFKNDYPr8y    # Riya Rao - Confident and Clear
+    # Ayinde - Deep and Melodic: 77aEIu0qStu8Jwv1EdhX
+  # 0.0 = most expressive and least predictable, 1.0 = steadiest. Unset uses the model default.
+  stability: 0.4
+
+# Sesame CSM speaker ids (stable within one episode; not named Kokoro presets).
+sesame:
+  model_id: sesame/csm-1b
+  speaker_ids:
+    mark: 0
+    riya: 1
+  max_audio_length_ms: 30000
+
+audio:
+  sample_rate: 24000
+  pause_ms: 280
+  # Speeds up the finished episode without changing pitch. 1.0 = as rendered.
+  tempo: 1.0
+  # Pauses longer than this (seconds) are shortened so turns pick up quickly.
+  max_pause_s: 0.5
+  mp3_bitrate: 128k
+  # assets/jingle.mp3 and assets/sting.mp3 (python brief.py make-sounds).
+  # Loudness of the jingle and sting; the voice sits at -16, so -19 is a little under it.
+  cue_lufs: -19
+  jingle_at_end: true
+
+feed:
+  title: Morning Brief
+  author: Richard Olu Jordan
+  description: >
+    A short daily two-host brief on cyber, AI, and the world.
+    What was published, what it claims, and what it does not prove.
+  category: Technology
+  subcategory: Tech News
+  explicit: "false"
+  language: en-us
+  email: richardolujordan@gmail.com
+  # Public show URL (Apple / Spotify). No token.
+  # https://brief.mydailybrief.us/feed.xml
+  port: 8765
+  keep_episodes: 30
+  cover: assets/cover.jpg

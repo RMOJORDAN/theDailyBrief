@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+out/
+*.wav
+*.log
+.env
+
+# Secrets: feed token, ElevenLabs key, Cloudflare tunnel credentials.
+local.yaml
+cloudflare/*.json
+cloudflare/config.yml
