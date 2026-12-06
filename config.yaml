@@ -61,13 +61,14 @@ audio:
   # Show music: assets/theme.flac (one full theme, everything is cut from it) and assets/sting.mp3.
   # Music level when it plays alone; the voice sits at -16.
   cue_lufs: -18
-  # Theme level under the hosts, relative to cue_lufs (podcasts sit beds 15-20 dB under speech).
-  bed_db: -15
-  # Seconds of theme before the hosts start, then how long it takes to fade away under them.
-  intro_music_s: 10.5
-  bed_fade_s: 4
-  # Seconds of theme after the last word of the sign-off.
-  outro_tail_s: 8
+  # Seconds of the theme before the hosts start. It plays out on its own, then they begin.
+  intro_music_s: 11
+  # Gap between the end of the theme and the first word.
+  intro_gap_s: 0.6
+  # Seconds of the theme after the sign-off, taken from the end of the theme.
+  outro_tail_s: 9
+  # Gap between the last word and the theme.
+  outro_gap_s: 0.5
   jingle_at_end: true
 
 feed:

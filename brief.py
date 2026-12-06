@@ -16,6 +16,7 @@ from __future__ import annotations
 import argparse
 import datetime as dt
 import json
+import html
 import os
 import re
 import secrets
@@ -64,6 +65,22 @@ def day_dir(day: str) -> Path:
     return path
 
 
+def _article_text(url: str) -> str:
+    """Plain text of a story page, capped. Empty when the site refuses or times out."""
+    import urllib.request
+
+    try:
+        request = urllib.request.Request(url, headers={"User-Agent": "morning-brief/1.0"})
+        with urllib.request.urlopen(request, timeout=20) as response:
+            page = response.read(1_500_000).decode("utf-8", "replace")
+    except Exception:
+        return ""
+    page = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", page)
+    text = re.sub(r"(?s)<[^>]+>", " ", page)
+    text = re.sub(r"\s+", " ", html.unescape(text)).strip()
+    return text[:4000]
+
+
 def fetch(limit: int) -> Path:
     feeds = load_yaml(ROOT / "feeds.yaml")
     stories = []
@@ -81,6 +98,7 @@ def fetch(limit: int) -> Path:
                         "title": (entry.get("title") or "").strip(),
                         "url": (entry.get("link") or "").strip(),
                         "summary": (entry.get("summary") or entry.get("description") or "").strip()[:700],
+                        "text": _article_text((entry.get("link") or "").strip()),
                         "published": (entry.get("published") or entry.get("updated") or "").strip(),
                     }
                 )
@@ -212,26 +230,20 @@ def _gain_to(path: Path, lufs: float) -> float:
 
 def _under_music(out: Path, voice: Path, voice_len: float, start: float, lead: float,
                  tail: float, audio: dict) -> Path:
-    """Theme from `start`: alone for `lead` s, under the voice at bed level, then either
-    fading away (intro) or swelling back up for `tail` s after the last word (outro)."""
+    """Theme from `start`, playing out in full, then the voice (or the voice, then the theme).
+    `lead` and `tail` are the theme lengths; the theme never plays under the voice."""
     theme = SOUNDS["theme"]
     gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
-    bed = 10 ** (float(audio.get("bed_db", -15)) / 20)
-    ramp = 0.8
-    down = lead if lead > 0 else -ramp
-    up = lead + voice_len if tail > 0 else 1e9
-    level = (
-        f"if(lt(t,{down}),1,if(lt(t,{down + ramp}),1-(1-{bed})*(t-{down})/{ramp},"
-        f"if(lt(t,{up}),{bed},if(lt(t,{up + ramp}),{bed}+(1-{bed})*(t-{up})/{ramp},1))))"
-    )
-    music = [f"atrim=start={start}", "asetpts=PTS-STARTPTS", f"volume={gain}dB",
-             f"volume='{level}':eval=frame"]
-    if tail > 0:
-        music.append("afade=t=in:d=0.5")
+    length = lead if tail == 0 else tail
+    gap = float(audio.get("intro_gap_s" if tail == 0 else "outro_gap_s", 0.5))
+    music = [f"atrim=start={start}:duration={length}", "asetpts=PTS-STARTPTS", f"volume={gain}dB",
+             "afade=t=in:d=0.05"]
+    if tail == 0:
+        music.append("afade=t=out:st=0.05:d=0.3")
+        delay = int((lead + gap) * 1000)
     else:
-        fade = float(audio.get("bed_fade_s", 4))
-        music += [f"afade=t=out:st={lead + 1}:d={fade}", f"atrim=end={lead + 1 + fade}"]
-    delay = int(lead * 1000)
+        delay = 0
+        music.insert(0, f"adelay={int((voice_len + gap) * 1000)}|{int((voice_len + gap) * 1000)}")
     _ffmpeg("-i", str(voice), "-i", str(theme), "-filter_complex",
             f"[1:a]{','.join(music)},{SAME}[m];[0:a]adelay={delay}|{delay},{SAME}[v];"
             "[m][v]amix=inputs=2:duration=longest:normalize=0[out]",
@@ -242,8 +254,8 @@ def _under_music(out: Path, voice: Path, voice_len: float, start: float, lead: f
 def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: str) -> Path:
     """Clean each voice section, lay the theme and stings around them, master to one MP3.
 
-    Cues: "jingle" = theme opens, then fades under the hosts; "sting" = transition before the
-    section; "outro" = theme comes in under the sign-off and plays out after the last word.
+    Cues: "jingle" = the theme plays out, then the hosts start; "sting" = transition before the
+    section; "outro" = the hosts finish, then the theme plays out.
     """
     audio = load_yaml(ROOT / "config.yaml")["audio"]
     work = folder / "mix"
@@ -259,9 +271,9 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         length = _seconds(clean)
         if cue == "jingle" and theme:
             parts.append(_under_music(work / f"intro-{index:02d}.wav", clean, length, 0.0,
-                                      float(audio.get("intro_music_s", 10.5)), 0.0, audio))
+                                      float(audio.get("intro_music_s", 11.0)), 0.0, audio))
         elif cue == "outro" and theme:
-            start = max(0.0, _seconds(theme) - length - tail)
+            start = max(0.0, _seconds(theme) - tail)
             parts.append(_under_music(work / f"outro-{index:02d}.wav", clean, length, start,
                                       0.0, tail, audio))
         else:

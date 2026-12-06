@@ -48,7 +48,7 @@ About ten minutes, roughly 1,400 to 1,600 spoken words.
 4. **Quick hits** (optional, about a minute). Two or three one-line stories.
 5. **Takeaway and sign-off** (about 20 seconds). One exchange on what to remember, not a list. Then: "That's the Morning Brief. I'm Mark." "And I'm Riya." "See you next time."
 
-Sound: the theme plays between the cold open and the intro, then fades away under the first lines. A short sting plays before each later segment and before quick hits. The theme comes back in under the sign-off and plays out after the last word. The script places these with `cue` (see `prompt.txt`).
+Sound: the theme plays out in full between the cold open and the intro, and the hosts start once it has finished. A short sting plays before each later segment and before quick hits. The theme plays out again after the last word of the sign-off. The script places these with `cue` (see `prompt.txt`).
 
 ## Dialogue rules
 
