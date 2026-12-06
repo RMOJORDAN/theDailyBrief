@@ -139,8 +139,8 @@ def check_script(script: dict) -> tuple[list[str], list[str]]:
         text = str(turn.get("text") or "").strip()
         if turn.get("speaker") not in speakers:
             errors.append(f"line {number}: unknown speaker {turn.get('speaker')!r}")
-        if turn.get("cue") not in (None, "jingle", "sting", "outro"):
-            errors.append(f"line {number}: cue must be jingle, sting, or outro")
+        if turn.get("cue") not in (None, "jingle", "sting", "bumper", "outro"):
+            errors.append(f"line {number}: cue must be jingle, sting, bumper, or outro")
         if not text:
             errors.append(f"line {number}: empty")
             continue
@@ -205,7 +205,8 @@ def encode_mp3(folder: Path, wav_path: Path, bitrate: str) -> Path:
 
 SOUNDS = {
     "theme": ROOT / "assets" / "theme.flac",
-    "sting": ROOT / "assets" / "sting.mp3",
+    "sting": ROOT / "assets" / "sting.wav",
+    "bumper": ROOT / "assets" / "bumper.wav",
 }
 SAME = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
@@ -228,24 +229,31 @@ def _gain_to(path: Path, lufs: float) -> float:
     return lufs - measured
 
 
-def _under_music(out: Path, voice: Path, voice_len: float, start: float, lead: float,
-                 tail: float, audio: dict) -> Path:
-    """Theme from `start`, playing out in full, then the voice (or the voice, then the theme).
-    `lead` and `tail` are the theme lengths; the theme never plays under the voice."""
+def _audible_end(path: Path) -> float:
+    """Seconds until the music falls silent, so a cue plays out instead of being chopped."""
+    import numpy as np
+    import soundfile as sf
+
+    audio, rate = sf.read(path)
+    level = np.abs(audio).max(axis=1) if audio.ndim > 1 else np.abs(audio)
+    loud = np.flatnonzero(level > 0.02)
+    return (loud[-1] / rate + 0.3) if len(loud) else sf.info(path).duration
+
+
+def _under_music(out: Path, voice: Path, voice_len: float, start: float, length: float,
+                 after: bool, audio: dict) -> Path:
+    """Play `length` seconds of the theme from `start`, and the voice. The theme finishes
+    before the voice, or starts after it. It never plays under the voice."""
     theme = SOUNDS["theme"]
     gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
-    length = lead if tail == 0 else tail
-    gap = float(audio.get("intro_gap_s" if tail == 0 else "outro_gap_s", 0.5))
+    gap = float(audio.get("outro_gap_s" if after else "intro_gap_s", 0.5))
     music = [f"atrim=start={start}:duration={length}", "asetpts=PTS-STARTPTS", f"volume={gain}dB",
-             "afade=t=in:d=0.05"]
-    if tail == 0:
-        music.append("afade=t=out:st=0.05:d=0.3")
-        delay = int((lead + gap) * 1000)
-    else:
-        delay = 0
-        music.insert(0, f"adelay={int((voice_len + gap) * 1000)}|{int((voice_len + gap) * 1000)}")
+             "afade=t=in:d=0.05", f"afade=t=out:st={max(0.05, length - 0.4)}:d=0.4"]
+    voice_at = 0 if after else int((length + gap) * 1000)
+    music_at = int((voice_len + gap) * 1000) if after else 0
     _ffmpeg("-i", str(voice), "-i", str(theme), "-filter_complex",
-            f"[1:a]{','.join(music)},{SAME}[m];[0:a]adelay={delay}|{delay},{SAME}[v];"
+            f"[1:a]{','.join(music)},adelay={music_at}|{music_at},{SAME}[m];"
+            f"[0:a]adelay={voice_at}|{voice_at},{SAME}[v];"
             "[m][v]amix=inputs=2:duration=longest:normalize=0[out]",
             "-map", "[out]", str(out))
     return out
@@ -271,23 +279,28 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         length = _seconds(clean)
         if cue == "jingle" and theme:
             parts.append(_under_music(work / f"intro-{index:02d}.wav", clean, length, 0.0,
-                                      float(audio.get("intro_music_s", 11.0)), 0.0, audio))
+                                      _audible_end(theme), False, audio))
         elif cue == "outro" and theme:
-            start = max(0.0, _seconds(theme) - tail)
+            end = _audible_end(theme)
+            start = max(0.0, end - tail)
             parts.append(_under_music(work / f"outro-{index:02d}.wav", clean, length, start,
-                                      0.0, tail, audio))
+                                      end - start, True, audio))
         else:
-            if cue == "sting" and SOUNDS["sting"].exists():
-                sting = work / "sting.wav"
-                gain = _gain_to(SOUNDS["sting"], float(audio.get("cue_lufs", -18)))
-                _ffmpeg("-i", str(SOUNDS["sting"]), "-af", f"volume={gain}dB,{SAME}", str(sting))
-                parts.append(sting)
+            cue_file = SOUNDS.get(cue or "")
+            if cue_file is not None and cue_file.exists():
+                leveled = work / f"cue-{index:02d}.wav"
+                gain = _gain_to(cue_file, float(audio.get("cue_lufs", -18)))
+                _ffmpeg("-i", str(cue_file), "-af", f"volume={gain}dB,{SAME}", str(leveled))
+                parts.append(leveled)
             parts.append(clean)
 
     if theme and audio.get("jingle_at_end") and not any(cue == "outro" for cue, _ in sections):
+        end_at = _audible_end(theme)
+        start = max(0.0, end_at - tail)
         end = work / "theme-end.wav"
         gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
-        _ffmpeg("-sseof", f"-{tail + 2}", "-i", str(theme), "-af",
+        _ffmpeg("-i", str(theme), "-af",
+                f"atrim=start={start}:duration={end_at - start},asetpts=PTS-STARTPTS,"
                 f"volume={gain}dB,afade=t=in:d=0.3,{SAME}", str(end))
         parts.append(end)
 
@@ -894,17 +907,127 @@ def speak_auto(day: str) -> Path:
 
 
 def run_daily(day: str, limit: int) -> None:
-    """Fetch → speak (best engine) → publish. Script writing stays a separate step until LLM is wired."""
+    """Fetch, write, edit, speak, mix, and publish. Nothing is pasted in by hand."""
+    fetch(limit)
     script = day_dir(day) / "script.json"
-    if not script.exists():
-        fetch(limit)
-        raise SystemExit(
-            f"Fetched candidates. Write {script} (see prompt.txt), then:\n"
-            f"  python brief.py run --date {day}"
-        )
+    if script.exists():
+        print(f"Using the script already at {script}. Delete it to have this run write a new one.")
+    else:
+        compose(day)
     speak_auto(day)
     publish(day)
     remember(day)
+
+
+def _parse_model_json(text: str) -> dict:
+    text = text.strip()
+    text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError:
+        start, end = text.find("{"), text.rfind("}")
+        if start >= 0 and end > start:
+            return json.loads(text[start : end + 1])
+        raise
+
+
+def _stories_for_writer(day: str) -> list[dict]:
+    """Stories with the article text capped, so the writer model can hold the whole day."""
+    cap = int((load_yaml(ROOT / "config.yaml").get("writer") or {}).get("story_chars", 900))
+    path = day_dir(day) / "candidates.json"
+    stories = json.loads(path.read_text(encoding="utf-8")).get("stories") or []
+    return [
+        {
+            "lane": story.get("lane"),
+            "source": story.get("source"),
+            "title": story.get("title"),
+            "url": story.get("url"),
+            "published": story.get("published"),
+            "summary": story.get("summary"),
+            "text": (story.get("text") or "")[:cap],
+        }
+        for story in stories
+    ]
+
+
+def _model_prompt(day: str, editor: bool) -> str:
+    date_words = dt.date.fromisoformat(day).strftime("%A, %B %d").replace(" 0", " ")
+    parts = [
+        (ROOT / ("editor.txt" if editor else "prompt.txt")).read_text(encoding="utf-8"),
+        f"# Episode date\n\n{date_words}",
+        "# BIBLE.md\n\n" + (ROOT / "BIBLE.md").read_text(encoding="utf-8"),
+        "# memory.json\n\n" + json.dumps(load_memory()[-MEMORY_IN_PACKET:], indent=2),
+        "# candidates.json\n\n" + json.dumps(_stories_for_writer(day), indent=2),
+    ]
+    if editor:
+        parts.append("# Draft script.json\n\n" + (day_dir(day) / "script.json").read_text(encoding="utf-8"))
+    return "\n\n---\n\n".join(parts)
+
+
+def _ollama(model: str, prompt: str) -> dict:
+    import urllib.error
+    import urllib.request
+
+    writer = load_yaml(ROOT / "config.yaml").get("writer") or {}
+    body = {
+        "model": model,
+        "messages": [{"role": "user", "content": prompt}],
+        "stream": False,
+        "format": "json",
+        "options": {"temperature": 0.7, "num_ctx": int(writer.get("context", 32768))},
+    }
+    request = urllib.request.Request(
+        f"{writer.get('url', 'http://127.0.0.1:11434')}/api/chat",
+        data=json.dumps(body).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=900) as response:
+            payload = json.loads(response.read())
+    except urllib.error.URLError as exc:
+        raise SystemExit(f"Ollama is not answering ({exc}). Open the Ollama app, then run again.") from exc
+    return _parse_model_json(payload["message"]["content"])
+
+
+def _as_script(payload: dict) -> dict:
+    return payload["script"] if isinstance(payload.get("script"), dict) else payload
+
+
+def compose(day: str) -> None:
+    """Write and edit script.json with the local model. Stops before any voice credits if it fails."""
+    writer = load_yaml(ROOT / "config.yaml").get("writer") or {}
+    model = writer.get("model")
+    if not model:
+        raise SystemExit("config.yaml writer.model is not set.")
+    folder = day_dir(day)
+    print(f"Writing with {model}...")
+    script = _as_script(_ollama(model, _model_prompt(day, editor=False)))
+    (folder / "draft.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
+    (folder / "script.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
+
+    errors, _warnings = check_script(script)
+    if errors:
+        print("The draft missed the checks. Revising once...")
+        script = _as_script(_ollama(model, _model_prompt(day, editor=False) + (
+            "\n\n---\n\nThe draft failed these checks. Return the full corrected script JSON.\n"
+            + "\n".join(errors)
+            + "\n\n# Draft\n\n" + json.dumps(script)
+        )))
+        (folder / "script.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
+
+    editor = writer.get("editor_model", model)
+    print(f"Editing with {editor}...")
+    edited = _ollama(editor, _model_prompt(day, editor=True))
+    script = _as_script(edited)
+    (folder / "edit.json").write_text(json.dumps(edited, indent=2), encoding="utf-8")
+    (folder / "script.json").write_text(json.dumps(script, indent=2), encoding="utf-8")
+
+    errors, warnings = check_script(script)
+    for warning in warnings:
+        print(f"warning: {warning}")
+    if errors:
+        raise SystemExit("Script still fails, so nothing was voiced:\n  " + "\n  ".join(errors))
+    print("Script passes.")
 
 
 MEMORY = ROOT / "memory.json"
@@ -941,7 +1064,7 @@ def packet(day: str, editor: bool) -> Path:
         f"# Episode date\n\n{date_words}",
         "# BIBLE.md\n\n" + (ROOT / "BIBLE.md").read_text(encoding="utf-8"),
         "# memory.json\n\n" + json.dumps(load_memory()[-MEMORY_IN_PACKET:], indent=2),
-        "# candidates.json\n\n" + candidates.read_text(encoding="utf-8"),
+        "# candidates.json\n\n" + json.dumps(_stories_for_writer(day), indent=2),
     ]
     if editor:
         draft = folder / "script.json"

@@ -15,7 +15,7 @@ First, review the draft against this checklist. For each item, note pass or fail
 11. No banned phrases from BIBLE.md.
 12. Length: about 1,400 to 1,600 spoken words. Turns mostly one to three sentences.
 13. Takeaway is one exchange, not a list, followed by the standard sign-off.
-14. Cues: "jingle" on the first intro line; "sting" on the first line of each later segment and of quick hits; "outro" on the first sign-off line.
+14. Cues: "jingle" on the first intro line; "sting" on the first line of each later segment; "bumper" on the first line of quick hits; "outro" on the first sign-off line.
 
 Then revise. Fix every failure with the smallest change that works. Keep the lines that already pass. Never add a fact that is not in the ledger. Cut a line rather than pad it.
 

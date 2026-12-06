@@ -50,6 +50,14 @@ sesame:
     riya: 1
   max_audio_length_ms: 30000
 
+# Local writer. `python brief.py run` fetches, writes, edits, voices, mixes, and publishes.
+writer:
+  url: http://127.0.0.1:11434
+  model: gpt-oss:20b
+  editor_model: gpt-oss:20b
+  context: 32768
+  story_chars: 900
+
 audio:
   sample_rate: 24000
   pause_ms: 280
@@ -58,14 +66,12 @@ audio:
   # Pauses longer than this (seconds) are shortened so turns pick up quickly.
   max_pause_s: 0.5
   mp3_bitrate: 128k
-  # Show music: assets/theme.flac (one full theme, everything is cut from it) and assets/sting.mp3.
+  # Show music: assets/theme.flac, assets/sting.wav, assets/bumper.wav.
   # Music level when it plays alone; the voice sits at -16.
   cue_lufs: -18
-  # Seconds of the theme before the hosts start. It plays out on its own, then they begin.
-  intro_music_s: 11
-  # Gap between the end of the theme and the first word.
+  # Gap between the end of the theme and the first word. The theme plays until it finishes.
   intro_gap_s: 0.6
-  # Seconds of the theme after the sign-off, taken from the end of the theme.
+  # Seconds of the theme's ending, played after the sign-off.
   outro_tail_s: 9
   # Gap between the last word and the theme.
   outro_gap_s: 0.5
