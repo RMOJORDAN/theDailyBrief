@@ -224,42 +224,53 @@ def _ffmpeg(*args: str) -> str:
 
 
 def _seconds(path: Path) -> float:
-    import soundfile as sf
-    return sf.info(str(path)).duration
+    return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
+        "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)], text=True).strip())
 
 
-def _gain_to(path: Path, lufs: float) -> float:
-    """Static gain in dB that brings a file's integrated loudness to `lufs`."""
-    report = _ffmpeg("-i", str(path), "-af", "ebur128", "-f", "null", "-")
+def _gain_to(path: Path, lufs: float, start: float = 0, length: float | None = None) -> float:
+    """Normalize the actual excerpt, not the whole source track; cap amplification."""
+    trim = f"atrim=start={start}" + (f":duration={length}" if length is not None else "")
+    report = _ffmpeg("-i", str(path), "-af", trim + ",ebur128", "-f", "null", "-")
     measured = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
-    return lufs - measured
+    return min(9.0, lufs - measured)
 
 
 def _audible_end(path: Path) -> float:
-    """Seconds until the music falls silent, so a cue plays out instead of being chopped."""
-    import numpy as np
-    import soundfile as sf
-
-    audio, rate = sf.read(path)
-    level = np.abs(audio).max(axis=1) if audio.ndim > 1 else np.abs(audio)
-    loud = np.flatnonzero(level > 0.02)
-    return (loud[-1] / rate + 0.3) if len(loud) else sf.info(path).duration
+    duration = _seconds(path)
+    report = _ffmpeg("-i", str(path), "-af", "silencedetect=n=-34dB:d=0.25", "-f", "null", "-")
+    starts = re.findall(r"silence_start: ([\d.]+)", report)
+    ends = re.findall(r"silence_end: ([\d.]+)", report)
+    if starts and ends and abs(float(ends[-1]) - duration) < 0.1:
+        return min(duration, float(starts[-1]) + 0.15)
+    return duration
 
 
 def _under_music(out: Path, voice: Path, voice_len: float, start: float, length: float,
                  after: bool, audio: dict) -> Path:
-    """Play `length` seconds of the theme from `start`, and the voice. The theme finishes
-    before the voice, or starts after it. It never plays under the voice."""
+    """Overlap the theme with speech using a timed, gentle music duck."""
     theme = SOUNDS["theme"]
-    gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
-    gap = float(audio.get("outro_gap_s" if after else "intro_gap_s", 0.5))
-    music = [f"atrim=start={start}:duration={length}", "asetpts=PTS-STARTPTS", f"volume={gain}dB",
-             "afade=t=in:d=0.05", f"afade=t=out:st={max(0.05, length - 0.4)}:d=0.4"]
-    voice_at = 0 if after else int((length + gap) * 1000)
-    music_at = int((voice_len + gap) * 1000) if after else 0
+    gain = _gain_to(theme, float(audio.get("cue_lufs", -18)), start, length)
+    duck = float(audio.get("music_under_db", -14))
+    fade = min(0.5, length / 2)
+    if after:
+        overlap = min(float(audio.get("outro_overlap_s", 3)), voice_len, length / 2)
+        voice_at = 0
+        music_at = round((voice_len - overlap) * 1000)
+        envelope = f"if(lt(t,{overlap}),{duck},min(0,{duck}+(t-{overlap})*28))"
+    else:
+        overlap = min(float(audio.get("intro_overlap_s", 2.5)), length / 2)
+        lead = length - overlap
+        voice_at = round(lead * 1000)
+        music_at = 0
+        envelope = f"max({duck},min(0,-(t-{lead - 0.25})*56))"
+    # FFmpeg volume expressions use linear amplitude, not decibels.
+    music = [f"atrim=start={start}:duration={length}", "asetpts=PTS-STARTPTS",
+             f"volume='pow(10,({gain}+{envelope})/20)':eval=frame"]
+    music += ["afade=t=in:d=0.15", f"afade=t=out:st={length-fade}:d={fade}"]
     _ffmpeg("-i", str(voice), "-i", str(theme), "-filter_complex",
-            f"[1:a]{','.join(music)},adelay={music_at}|{music_at},{SAME}[m];"
-            f"[0:a]adelay={voice_at}|{voice_at},{SAME}[v];"
+            f"[1:a]{','.join(music)},{SAME},adelay={music_at}:all=1[m];"
+            f"[0:a]{SAME},adelay={voice_at}:all=1[v];"
             "[m][v]amix=inputs=2:duration=longest:normalize=0[out]",
             "-map", "[out]", str(out))
     return out
@@ -268,8 +279,8 @@ def _under_music(out: Path, voice: Path, voice_len: float, start: float, length:
 def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: str) -> Path:
     """Clean each voice section, lay the theme and stings around them, master to one MP3.
 
-    Cues: "jingle" = the theme plays out, then the hosts start; "sting" = transition before the
-    section; "outro" = the hosts finish, then the theme plays out.
+    Cues: "jingle" = short theme ducks under the welcome; "sting" = transition before the
+    section; "outro" = theme rises after the sign-off.
     """
     audio = load_yaml(ROOT / "config.yaml")["audio"]
     work = folder / "mix"
@@ -285,7 +296,7 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         length = _seconds(clean)
         if cue == "jingle" and theme:
             parts.append(_under_music(work / f"intro-{index:02d}.wav", clean, length, 0.0,
-                                      min(_audible_end(theme), float(audio.get("intro_max_s", 11))), False, audio))
+                                      min(_audible_end(theme), float(audio.get("intro_max_s", 8))), False, audio))
         elif cue == "outro" and theme:
             end = _audible_end(theme)
             start = max(0.0, end - tail)
@@ -295,9 +306,9 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
             cue_file = SOUNDS.get(cue or "")
             if cue_file is not None and cue_file.exists():
                 leveled = work / f"cue-{index:02d}.wav"
-                gain = _gain_to(cue_file, float(audio.get("cue_lufs", -18)))
                 cue_length = min(_audible_end(cue_file), float(audio.get(f"{cue}_max_s", 3)))
-                fade = min(0.2, cue_length / 2)
+                gain = _gain_to(cue_file, float(audio.get("cue_lufs", -18)), 0, cue_length)
+                fade = min(0.25, cue_length / 2)
                 _ffmpeg("-i", str(cue_file), "-af",
                         f"atrim=duration={cue_length},asetpts=PTS-STARTPTS,volume={gain}dB,"
                         f"afade=t=out:st={cue_length - fade}:d={fade},{SAME}", str(leveled))
@@ -308,18 +319,28 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         end_at = _audible_end(theme)
         start = max(0.0, end_at - tail)
         end = work / "theme-end.wav"
-        gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
+        gain = _gain_to(theme, float(audio.get("cue_lufs", -18)), start, end_at-start)
         _ffmpeg("-i", str(theme), "-af",
                 f"atrim=start={start}:duration={end_at - start},asetpts=PTS-STARTPTS,"
-                f"volume={gain}dB,afade=t=in:d=0.3,{SAME}", str(end))
+                f"volume={gain}dB,afade=t=in:d=0.3,afade=t=out:st={max(0,end_at-start-0.5)}:d=0.5,{SAME}", str(end))
         parts.append(end)
 
     inputs = [arg for path in parts for arg in ("-i", str(path))]
     joined = "".join(f"[{index}:a]" for index in range(len(parts)))
     mp3_path = folder / "episode.mp3"
     _ffmpeg(*inputs, "-filter_complex",
-            f"{joined}concat=n={len(parts)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]",
+            f"{joined}concat=n={len(parts)}:v=0:a=1,loudnorm=I=-16:TP=-2:LRA=11[out]",
             "-map", "[out]", "-codec:a", "libmp3lame", "-b:a", bitrate, str(mp3_path))
+    # Validate the actual encoded file before the caller can publish it.
+    report = _ffmpeg("-i", str(mp3_path), "-af", "ebur128=peak=true", "-f", "null", "-")
+    measured = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+    peak = float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", report)[-1])
+    duration = _seconds(mp3_path)
+    qa = {"duration_seconds": round(duration, 2), "integrated_lufs": measured, "true_peak_dbfs": peak}
+    (folder / "audio-qa.json").write_text(json.dumps(qa, indent=2), encoding="utf-8")
+    if not (-19 <= measured <= -13 and peak <= -0.5 and duration > 0):
+        raise SystemExit(f"Audio quality check failed: {qa}")
+    print(f"Audio QA: {qa}")
     return mp3_path
 
 
@@ -826,6 +847,8 @@ def speak_eleven(day: str) -> Path:
             audio = np.frombuffer(pcm, dtype="<i2").astype("float32") / 32768.0
             if len(audio) == 0:
                 raise SystemExit(f"ElevenLabs returned no audio for batch {done}")
+            if audio_parts:
+                audio_parts.append(np.zeros(round(rate * 0.18), dtype="float32"))
             audio_parts.append(audio)
             print(f"{done:02d}/{total} elevenlabs ok ({len(audio) / rate:.1f}s)")
         section = np.concatenate(audio_parts)
