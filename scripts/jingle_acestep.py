@@ -78,8 +78,8 @@ def post(path: str, payload: dict) -> dict:
         return json.loads(response.read())
 
 
-def generate(take: int) -> Path:
-    task = post("/release_task", {**SETTINGS, "use_random_seed": True, "batch_size": 1})["data"]["task_id"]
+def generate(take: int, name: str, settings: dict) -> Path:
+    task = post("/release_task", {**settings, "use_random_seed": True, "batch_size": 1})["data"]["task_id"]
     while True:
         time.sleep(5)
         result = post("/query_result", {"task_id_list": [task]})["data"][0]
@@ -92,9 +92,9 @@ def generate(take: int) -> Path:
     query = parse_qs(urlparse(item["file"]).query)
     source = Path(unquote(query["path"][0])) if "path" in query else Path(item["file"])
     stamp = time.strftime("%m%d-%H%M")
-    dest = OUT / f"theme-{stamp}-{take}.wav"
+    dest = OUT / f"{name}-{stamp}-{take}.wav"
     shutil.copyfile(source, dest)
-    record = {"settings": SETTINGS, "seed": item.get("seed_value"), "dit_model": item.get("dit_model"),
+    record = {"settings": settings, "seed": item.get("seed_value"), "dit_model": item.get("dit_model"),
               "lm_model": item.get("lm_model"), "metas": item.get("metas"),
               "generation_info": item.get("generation_info")}
     dest.with_suffix(".json").write_text(json.dumps(record, indent=2), encoding="utf-8")
@@ -104,8 +104,30 @@ def generate(take: int) -> Path:
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for take in range(1, int(sys.argv[1]) + 1 if len(sys.argv) > 1 else 5):
-        generate(take)
+    jobs = [
+        ("sting", SETTINGS | dict(
+            prompt=(
+                "Short bright musical sting, two bars, the same band as a modern pop-funk podcast theme: "
+                "crisp snare hit, one punchy synth bass note, bright Rhodes piano chord, one sparkling "
+                "synth brass stab. Instrumental, no vocals, clean ending, radio-ready."
+            ),
+            lyrics="[Instrumental - two short hits, then a clean stop]",
+            audio_duration=8,
+        )),
+        ("bumper", SETTINGS | dict(
+            prompt=(
+                "Short relaxed musical bumper for a podcast quick-hits segment, one phrase, the same "
+                "band as a modern pop-funk theme but lighter: soft Rhodes chords, gentle synth bass, "
+                "light shaker, a quiet synth brass line. Instrumental, no vocals, easy ending."
+            ),
+            lyrics="[Instrumental - one easy phrase, then a soft ending]",
+            audio_duration=10,
+        )),
+    ]
+    takes = int(sys.argv[1]) if len(sys.argv) > 1 else 3
+    for name, settings in jobs:
+        for take in range(1, takes + 1):
+            generate(take, name, settings)
 
 
 if __name__ == "__main__":
