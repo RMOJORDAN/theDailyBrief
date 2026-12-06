@@ -16,21 +16,25 @@ API = "http://127.0.0.1:8001"
 OUT = Path(__file__).resolve().parent.parent / "out" / "sounds"
 
 STYLE = (
-    "upbeat modern news podcast intro jingle, punchy tight drums, deep synth bass, "
-    "bright electric piano stabs, confident and energetic, polished, dry studio mix, no reverb"
+    "upbeat modern pop news jingle, punchy drums, synth bass, bright electric piano, "
+    "confident and energetic, crisp, radio-ready, high fidelity"
 )
 
+# Vocals need room: generate 30 s and cut the best 8 to 10 s afterwards.
 TAKES = {
     "jingle-sung": dict(
-        prompt=STYLE + ", clear group vocal singing the show name",
-        lyrics="[Chorus]\nThe Morning Brief!",
-        duration=10,
+        prompt=STYLE + ", powerful female and male pop vocals, clear English words, catchy hook",
+        lyrics=(
+            "[Intro]\n\n[Chorus]\nThe Morning Brief!\nThe Morning Brief!\n"
+            "Wake up, catch up, the Morning Brief!\n\n[Outro]\nThe Morning Brief!"
+        ),
+        duration=30,
     ),
-    "jingle-instrumental": dict(prompt=STYLE, lyrics="[instrumental]", duration=10),
+    "jingle-instrumental": dict(prompt=STYLE, lyrics="[instrumental]", duration=15),
     "sting": dict(
-        prompt="short bright synth riser into a clean electric piano hit, news transition, dry",
+        prompt="short bright synth riser into a clean electric piano hit, news transition",
         lyrics="[instrumental]",
-        duration=3,
+        duration=5,
     ),
 }
 
@@ -46,9 +50,11 @@ def post(path: str, payload: dict) -> dict:
 def generate(name: str, prompt: str, lyrics: str, duration: float, variants: int = 3) -> list[Path]:
     task = post("/release_task", {
         "prompt": prompt, "lyrics": lyrics, "audio_duration": duration, "bpm": 120,
-        "key_scale": "C major", "seed": -1, "use_random_seed": True, "batch_size": variants,
-        "guidance_scale": 10.0, "inference_steps": 30, "audio_format": "mp3",
-        "task_type": "text2music",
+        "key_scale": "C major", "vocal_language": "en", "seed": -1, "use_random_seed": True,
+        "batch_size": variants, "audio_format": "mp3", "task_type": "text2music",
+        # The language model plans the song and is what makes the lyrics get sung.
+        # The turbo model is tuned for 8 steps; more steps muffle it.
+        "thinking": True, "inference_steps": 8,
     })["data"]["task_id"]
     while True:
         time.sleep(3)
