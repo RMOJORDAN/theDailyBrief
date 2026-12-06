@@ -523,6 +523,12 @@ def publish(day: str) -> Path:
     script = json.loads(script_path.read_text(encoding="utf-8")) if script_path.exists() else {}
     target = episodes / f"{day}.mp3"
     shutil.copyfile(mp3, target)
+    # Cloudflare caches the public MP3 for hours. A new filename is what Spotify fetches.
+    published_name = f"{day}-{int(target.stat().st_mtime)}.mp3"
+    shutil.copyfile(target, episodes / published_name)
+    for old_episode in episodes.glob(f"{day}-*.mp3"):
+        if old_episode.name != published_name:
+            old_episode.unlink()
 
     cover_src = ROOT / feed_cfg.get("cover", "assets/cover.jpg")
     cover_name = "cover.jpg"
@@ -553,8 +559,8 @@ def publish(day: str) -> Path:
             "day": day,
             "title": script.get("title") or f"Morning Brief {day}",
             "summary": script.get("summary") or "",
-            "file": target.name,
-            "bytes": target.stat().st_size,
+            "file": published_name,
+            "bytes": (episodes / published_name).stat().st_size,
         }
     )
     catalog.sort(key=lambda item: item["day"], reverse=True)
