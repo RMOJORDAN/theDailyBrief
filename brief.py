@@ -906,6 +906,50 @@ def speak_auto(day: str) -> Path:
     raise SystemExit("No speak engine succeeded:\n  " + "\n  ".join(errors))
 
 
+def take_script(day: str) -> Path:
+    """Find the script the morning writer pushed and save it under queue/<date>/."""
+    dest = ROOT / "queue" / day / "script.json"
+    subprocess.run(["git", "fetch", "origin"], cwd=ROOT, check=True)
+    listed = subprocess.run(
+        ["git", "for-each-ref", "--format=%(refname)", "refs/remotes/origin"],
+        cwd=ROOT, capture_output=True, text=True, check=True,
+    )
+    found = [
+        ref for ref in listed.stdout.split()
+        if subprocess.run(["git", "cat-file", "-e", f"{ref}:queue/{day}/script.json"], cwd=ROOT).returncode == 0
+    ]
+    if not found:
+        if dest.exists():
+            print(f"Using the script already at {dest}")
+            return dest
+        raise SystemExit(
+            f"No script for {day} on the remote yet, so nothing was voiced."
+        )
+    newest = max(
+        found,
+        key=lambda ref: subprocess.run(
+            ["git", "log", "-1", "--format=%ct", ref], cwd=ROOT, capture_output=True, text=True,
+        ).stdout,
+    )
+    content = subprocess.run(["git", "show", f"{newest}:queue/{day}/script.json"], cwd=ROOT, capture_output=True, check=True)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    dest.write_bytes(content.stdout)
+    print(f"Took the script from {newest}")
+    return dest
+
+
+def produce(day: str) -> None:
+    """Voice, mix, and publish a script the morning writer already delivered. Does not write one."""
+    queued = take_script(day)
+    folder = day_dir(day)
+    folder.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(queued, folder / "script.json")
+    check(day)
+    speak_auto(day)
+    publish(day)
+    remember(day)
+
+
 def run_daily(day: str, limit: int) -> None:
     """Fetch, write, edit, speak, mix, and publish. Nothing is pasted in by hand."""
     fetch(limit)
@@ -1112,7 +1156,7 @@ def main() -> None:
             "fetch", "speak", "speak-dia", "speak-sesame", "speak-eleven", "eleven-voices",
             "speak-auto", "publish", "serve", "run",
             "check", "writer-packet", "editor-packet", "apply-edit", "remember",
-            "make-sounds", "remix",
+            "make-sounds", "remix", "produce",
         ),
     )
     parser.add_argument("--date", default=today())
@@ -1148,6 +1192,8 @@ def main() -> None:
         publish(args.date)
     elif args.command == "run":
         run_daily(args.date, args.limit)
+    elif args.command == "produce":
+        produce(args.date)
     else:
         serve()
 

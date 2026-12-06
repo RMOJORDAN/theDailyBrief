@@ -20,6 +20,11 @@
 Cursor Automations are the “amazing orchestration” layer.
 The render still happens locally — same as ComfyUI / CapCut on this box.
 
+## A morning, in two steps
+
+1. A Cursor automation, running in Cursor's cloud, writes `queue/<date>/script.json` and pushes a branch. It does not voice or publish. The ElevenLabs key never leaves this PC.
+2. This PC is already on for the feed. A scheduled task runs `brief.py produce`, which takes that script, voices it, mixes it, and publishes it. If the script has not arrived, it stops before any credits are spent.
+
 ## One command (target)
 
 ```bash
