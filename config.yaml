@@ -81,8 +81,9 @@ feed:
   title: Morning Brief
   author: Richard Olu Jordan
   description: >
-    A short daily two-host brief on cyber, AI, and the world.
-    What was published, what it claims, and what it does not prove.
+    A daily ten-minute morning newscast. Mark and Riya explain technical
+    news in conversation: what happened, how it worked, and what it means.
+    Cyber, AI, and the world. https://brief.mydailybrief.us
   category: Technology
   subcategory: Tech News
   explicit: "false"
