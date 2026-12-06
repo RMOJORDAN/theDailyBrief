@@ -1,0 +1,259 @@
+{
+  "date": "2026-12-06",
+  "research_cutoff": "2026-12-05T23:09:17-06:00",
+  "timezone": "America/Chicago",
+  "prompt_commit": "74a67a203592432516914de71ea0cc6b8cc081ac",
+  "method": "Broad web scan of independent cyber reporting and AI/technology policy coverage plus government and vendor sources. Direct source verification for selected developments. RSS endpoints not separately pulled in this restricted shell; source search covered feeds' publishers and beyond. Saturday episode memory used only to avoid duplication and make verified callback.",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "maximum_score": 44,
+  "ranked_shortlist": [
+    {
+      "development": "FBI updates automated AI cyberattack advisory",
+      "date": "2026-12-05",
+      "source_urls": [
+        "https://www.ic3.gov/PSA/2026/PSA261205",
+        "https://thehackernews.com/2026/12/fbi-warns-hackers-are-using-autonomous.html"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: fresh official guidance on ongoing campaigns targeting critical infrastructure worldwide, with concrete defensive implications. Distinguish advisory from attribution of specific incidents."
+    },
+    {
+      "development": "Pipedream's detailed breach disclosure and AI-tool connector fallout",
+      "date": "2026-12-05",
+      "source_urls": [
+        "https://status.pipedream.com/incidents/b0z0nrj3gdk9",
+        "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE",
+        "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF",
+        "https://trust.tasklet.ai/updates"
+      ],
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Fresh timeline, credential theft and confirmed downstream connector shutdown; concrete manifestation of delegated access risk. No asserted link to FBI campaign."
+    },
+    {
+      "development": "OpenEMR targeted exploitation observed in intentionally vulnerable systems",
+      "date": "2026-12-04",
+      "source_urls": [
+        "https://www.vulncheck.com/blog/openemr-under-siege",
+        "https://cyberscoop.com/openemr-vulnerabilities-exploited-vulncheck-cisa-kev/",
+        "https://www.bleepingcomputer.com/news/security/openemr-healthcare-software-bugs-exploited-for-credential-theft/"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Healthcare stakes, detailed first-hand telemetry, active exploitation; explicit limits on real victim counts. New December 4 reporting not in past episode."
+    },
+    {
+      "development": "Chrome upcoming distrust of P-256 certificate-authority keys",
+      "date": "2026-12-03",
+      "source_urls": [
+        "https://blog.google/security/keeping-https-connections-safe-in-chrome/"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Significant browser ecosystem change with March 2027 date, but older than latest operational developments and closely related to December 5 episode's crypto migration focus. Reserve for substantive update."
+    },
+    {
+      "development": "Woolworths Group confirms customer data theft; loyalty services restricted",
+      "date": "2026-12-04",
+      "source_urls": [
+        "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/woolworths-group-cyber-incident.html",
+        "https://www.woolworthsgroup.com.au/au/en/our-newsroom/media-releases/latest-news/2026/a-message-from-our-ceo.html",
+        "https://www.abc.net.au/news/2026-12-04/woolworths-database-hacked-cyber-criminals/107463078"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "selected",
+      "rationale": "Potentially broad consumer impact from database of roughly 14 million Australian records; count affected unknown. Clearest verified large customer-data theft in reviewed fresh contenders, distinct from technical exploitation."
+    },
+    {
+      "development": "Acronis Backup plug-in exploitation and emergency fixes",
+      "date": "2026-12-04",
+      "source_urls": [
+        "https://www.bleepingcomputer.com/news/security/acronis-warns-of-new-backup-plugin-flaw-exploited-in-attacks/",
+        "https://www.securityweek.com/another-acronis-backup-plugin-zero-day-exploited-in-attacks/"
+      ],
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Important active exploitation but vendor reports narrow targeted attacks; fewer technical details and narrower user impact than selected stories."
+    },
+    {
+      "development": "MI6 chief's AI risk address and call for international cooperation",
+      "date": "2026-12-05",
+      "source_urls": [
+        "https://www.gov.uk/government/speeches/speech-by-blaise-metreweli-chief-of-sis-5-december-2026",
+        "https://apnews.com/article/0bed11c8e8a1962f0fe7afad612bf75e"
+      ],
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "New significant strategic warning, but no specific operational change and overlaps AI-risk theme already substantially evidenced by FBI alert."
+    },
+    {
+      "development": "GL.iNet vendor reverse-shell disclosure during breach response",
+      "date": "2026-12-04",
+      "source_urls": [
+        "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04",
+        "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+      ],
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Technically compelling but remains limited to specific hardware and uncertain number affected; selected healthcare and retail developments have broader plausible reach."
+    },
+    {
+      "development": "DoorDash November security incident notification",
+      "date": "2026-12-03",
+      "source_urls": [
+        "https://help.doordash.com/en-us/consumers/article/november-2026-security-incident",
+        "https://www.bleepingcomputer.com/news/security/doordash-discloses-data-breach-caused-by-ai-powered-cyberattack/"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Broad relevance and a breach disclosure; older announcement, affected count unknown, Woolworths more recent and provides different scope/consumer implications. No new material from December 5 coverage found."
+    },
+    {
+      "development": "EU preliminary finding on Meta scam ads",
+      "date": "2026-12-03",
+      "source_urls": [
+        "https://digital-strategy.ec.europa.eu/en/news/commission-preliminarily-finds-meta-breach-digital-services-act-failure-protect-instagram-and",
+        "https://apnews.com/article/c2a5025bc30bd59fc81495f0a5a05774"
+      ],
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Potentially major public scam implications, but nearly three-day-old preliminary regulatory action; no final fine or newer material at cutoff."
+    },
+    {
+      "development": "Mixpanel analytics security incident updated timeline",
+      "date": "2026-12-05",
+      "source_urls": [
+        "https://trust.mixpanel.com/updates",
+        "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/"
+      ],
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 35,
+      "decision": "skipped",
+      "rationale": "Very fresh but number of customers and data exposure unspecified; Pipedream selected for demonstrable downstream fallout, Woolworths for confirmed data theft."
+    },
+    {
+      "development": "F5 announces purchase agreement for AI-agent security company Zenity",
+      "date": "2026-12-03",
+      "source_urls": [
+        "https://www.sec.gov/Archives/edgar/data/1048695/000104869526000080/ffiv-20261203.htm",
+        "https://www.f5.com/company/blog/f5-to-acquire-zenity-to-enable-context-and-control-for-every-agent"
+      ],
+      "scores": {
+        "impact": 2,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 29,
+      "decision": "skipped",
+      "rationale": "Older commercial transaction with longer-term interest; no immediate operational security development."
+    }
+  ],
+  "excluded_already_covered": [
+    {
+      "development": "OpenAI and Anthropic cryptographic findings / NSA post-quantum migration warning; Dec 5 joint statement",
+      "reason": "Already in December 5 published episode memory",
+      "source_urls": [
+        "https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592"
+      ]
+    },
+    {
+      "development": "CISA three newly exploited flaws in PingIDM and Azure API Management",
+      "reason": "Already covered in December 5 episode memory; no material later change in reviewed coverage",
+      "source_urls": [
+        "https://www.securitytabs.com/briefing/2026-12-05"
+      ]
+    }
+  ],
+  "rundown_order": [
+    "FBI advisory",
+    "Pipedream",
+    "OpenEMR",
+    "Woolworths"
+  ],
+  "editor_notes": "Confirmed lead after reconsideration of retail breach, healthcare exploit activity, and geopolitical warning. FBI's new official alert spans sectors and Pipedream has concrete fresh effects; OpenEMR precedes Woolworths to connect patch-priority lesson and close with a consumer-centered story. Chrome older, overlaps yesterday's crypto focus; skip rather than displace fresh developments. No quick hits added."
+}

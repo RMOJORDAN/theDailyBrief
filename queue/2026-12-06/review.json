@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-06",
+  "prompt_commit": "74a67a203592432516914de71ea0cc6b8cc081ac",
+  "research_cutoff": "2026-12-05T23:09:17-06:00",
+  "word_count": 1300,
+  "turn_count": 46,
+  "source_count": 11,
+  "fact_count": 24,
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Replaced vague opening with FBI advisory's real-world urgency. Named major entities/products as introduced; every later story leads with affected organization and event."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Reopened source pages and checked dates and assertions. Separated official FBI framework warning from Pipedream's own assessment, distinguished OpenEMR canary compromises from patient exposure and Woolworths database record count from impacted person count. Preserved ongoing investigation uncertainty."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Edited from 1512 words to 1300 spoken words; shortened technical explanations, kept audible acronyms and one delivery tag, removed unnecessary attribution phrases."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Both hosts lead and explain; Mark's spreadsheet and invoice lines add wit without joking about victims. Legitimate continuity references the December 5 CISA catalog story and target-versus-victim distinction, confirmed in repository memory."
+    },
+    {
+      "item": 5,
+      "result": "fixed",
+      "note": "Compared 12 ranked candidates and prior-day exclusions; retained FBI lead and Pipedream fallout, OpenEMR and Woolworths. Chrome scored slightly higher than Woolworths but was older and overlapped prior episode's cryptography focus. No extraneous quick hits."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Actual pinned brief.py check('2026-12-06') output 'Script passes.' No warnings/errors. Verified jingle, three stings, sign-off outro, speakers and source-URL mapping. Feedparser import stubbed because dependency unavailable; no fetch functions invoked."
+    }
+  ],
+  "limitations": [
+    "Prepared Saturday evening Central for Sunday morning playback; developments after research cutoff are not covered. No prediction about future morning status.",
+    "Broad web scan of credible news and firsthand sources, but RSS feeds not separately fetched in restricted shell.",
+    "No TTS synthesis, playback, mixing or publishing; runtime and voice performance not measured. Production remains PC responsibility."
+  ],
+  "queue_preflight": "All seven branch heads checked twice; each returned NOT_FOUND for queue/2026-12-06/script.json before creating this new branch."
+}
