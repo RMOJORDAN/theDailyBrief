@@ -56,7 +56,7 @@ writer:
   model: gpt-oss:20b
   editor_model: gpt-oss:20b
   context: 32768
-  story_chars: 900
+  story_chars: 2400
 
 audio:
   sample_rate: 24000
