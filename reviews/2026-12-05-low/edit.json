@@ -2,208 +2,152 @@
   "review": [
     {
       "item": 1,
-      "result": "pass",
-      "note": "Cold open is inside the updater still launching the real file manager. Greeting starts only after that."
+      "result": "fixed",
+      "note": "The first draft opened inside the incident, before any welcome. The revised script starts with Mark's greeting, both hosts, and Saturday, December fifth, then names SoftwareOK and the tampered updates before the implant details."
     },
     {
       "item": 2,
-      "result": "pass",
-      "note": "Intro has the welcome, Mark, Riya, and Saturday, December fifth."
+      "result": "fixed",
+      "note": "Dropped wording the pages do not support, including calling Schneier rattled and describing a download page. Curve guidance, timings, DoorDash fields, and the bar-association outage stay tied to Microsoft, Schneier on Security, OpenAI, and The Record, with URLs on the facts. AI assistance and the ABA landing-page wording stay labeled as claims."
     },
     {
       "item": 3,
       "result": "pass",
-      "note": "Each segment argues a fix or a claim and lands: distribution copy before reinstall, page without calling it autonomous, inventory before the hybrid checkbox."
+      "note": "Each story names the organization and the event before the mechanism. CVE strings stay out of the dialogue. Outlet names are introduced once, not on every sentence."
     },
     {
       "item": 4,
-      "result": "fail",
-      "note": "Draft answered 'I am guessing it is not' by opening with 'It is not.' Revised line starts from the sign-in persistence instead of repeating that phrase."
+      "result": "fixed",
+      "note": "Removed the mandatory rebuttal and the 'you win that one' landing. Hosts now ask what the logs show and agree where the write-ups are explicit, including Microsoft's limit on autonomy."
     },
     {
       "item": 5,
-      "result": "pass",
-      "note": "Segments cover the dual-implant persistence, the timed relay after outbound failure, and the curve-versus-post-quantum distinction. No textbook definitions."
+      "result": "fixed",
+      "note": "Trimmed the draft to 1450 spoken words, inside 1,250 to 1,450. Kept sign-in persistence, the timed provider intrusion, and the curve-versus-outage distinction."
     },
     {
       "item": 6,
       "result": "pass",
-      "note": "Riya opens the Linux segment and carries the mechanism in the other two. Mark frames and lands the takeaway."
-    },
-    {
-      "item": 7,
-      "result": "pass",
-      "note": "One laugh, the file manager's second job, from the SoftwareOK camouflage. The short-meeting line is a reaction, not a second joke."
-    },
-    {
-      "item": 8,
-      "result": "fail",
-      "note": "Draft cold open said download page, and the crypto open called Schneier rattled. Sources support the official download and update channel, and Schneier says he was surprised. Both lines are corrected in the revised script. No CVE strings are spoken. Counts, names, and quotes match the ledger."
-    },
-    {
-      "item": 9,
-      "result": "pass",
-      "note": "Callback is none. No memory file was available."
-    },
-    {
-      "item": 10,
-      "result": "pass",
-      "note": "One tag, chuckles, on the file-manager line. No other tags."
-    },
-    {
-      "item": 11,
-      "result": "pass",
-      "note": "No banned phrases."
-    },
-    {
-      "item": 12,
-      "result": "pass",
-      "note": "1426 spoken words, inside 1,250 to 1,450 and at the low end of the bible band. Turns stay short."
-    },
-    {
-      "item": 13,
-      "result": "pass",
-      "note": "Takeaway is one exchange on trusted delivery paths, then the standard sign-off."
-    },
-    {
-      "item": 14,
-      "result": "pass",
-      "note": "Jingle on the first intro line, sting on the Linux and cryptography opens, bumper on quick hits, outro on the first sign-off line."
+      "note": "Jingle is on the first turn, stings open the second and third stories, the bumper opens the quick hits, and the outro is on Mark's sign-off. No delivery tags. No banned phrases."
     }
   ],
   "script": {
     "title": "Morning Brief for Saturday, December 5",
-    "summary": "A SoftwareOK updater hid a backdoor, an internet provider intrusion reached subscriber data in minutes, and labs plus the National Security Agency are pushing a faster cryptographic migration.",
+    "summary": "Tampered SoftwareOK updates installed a Python backdoor, a Linux intrusion at an internet provider reached subscriber data in minutes, and labs plus the National Security Agency are urging a faster move toward post-quantum cryptography.",
     "rundown": [
-      "Cold open: the vendor file manager still opens while a second program searches for AI software",
-      "Intro",
-      "Segment 1: SoftwareOK tampered Q-Dir and DesktopOK updates (angle: delete the apps versus remove persistence and the catalog copy)",
-      "Segment 2: timed Linux intrusion at an internet provider, linked to CyberStrikeAI (angle: treat it as an autonomous AI attack versus contain the measured tempo without over-claiming)",
-      "Segment 3: National Security Agency post-quantum warning, Schneier, and the OpenAI-Anthropic statement (angle: enable the hybrid checkbox versus inventory the smaller curves first)",
-      "Quick hits: DoorDash customer and worker data; American Bar Association website outage",
+      "Welcome",
+      "Story 1: SoftwareOK's official Q-Dir and DesktopOK updates installed a Python backdoor that can survive uninstall",
+      "Story 2: A timed Linux intrusion at an internet provider, linked to CyberStrikeAI but not shown to be autonomous",
+      "Story 3: The National Security Agency's post-quantum warning, read against Schneier and the OpenAI-Anthropic statement",
+      "Quick hits: DoorDash customer data, and the American Bar Association website outage",
       "Takeaway"
     ],
     "callback": "none",
     "facts": [
       {
-        "fact": "Altered SoftwareOK installers launch the legitimate application while a second program is installed.",
-        "source": "Microsoft Security"
+        "fact": "As of November 9, 2026, Microsoft Threat Intelligence was investigating tampered installers and updaters for SoftwareOK's Q-Dir, a file manager, and DesktopOK, distributed on the vendor's official download and update channel.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
       },
       {
-        "fact": "As of November 9, 2026, Microsoft Threat Intelligence was investigating a supply-chain compromise of Q-Dir and DesktopOK, utilities developed by SoftwareOK. Q-Dir is a file manager.",
-        "source": "Microsoft Security"
+        "fact": "The altered files launch the legitimate application and install DeviceSync, a Python remote access trojan. Microsoft Defender investigations identified persistence and recurring command-and-control communication.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
       },
       {
-        "fact": "Threat actors tampered with installers and updaters on SoftwareOK's official download and update channel, so users who followed normal trusted updates were exposed.",
-        "source": "Microsoft Security"
+        "fact": "Attackers used the Python tool for system discovery and searches for AI and machine-learning software. On some devices they deployed a separate native backdoor with its own command channel and plugin execution.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
       },
       {
-        "fact": "The altered files install DeviceSync, a Python remote access trojan. Microsoft Defender investigations identified persistence and recurring command-and-control communication.",
-        "source": "Microsoft Security"
+        "fact": "Microsoft says closing or replacing the utility does not remove the threat because persistence can relaunch the backdoor at Windows sign-in. Recovery requires removing the RAT and its startup entry, checking for the second backdoor, and replacing tampered packages in any distribution system that could reinstall them.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/02/unpacking-the-softwareok-attack-chain-a-python-rat-and-native-backdoor/"
       },
       {
-        "fact": "Attackers used the Python RAT for system discovery and for searches for AI and machine-learning software.",
-        "source": "Microsoft Security"
+        "fact": "In a December 1, 2026 post, Microsoft described an internet service provider intrusion in which rapid, adaptive activity across Linux systems was consistent with AI-assisted orchestration.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
       },
       {
-        "fact": "On some devices attackers deployed a separate native backdoor with its own command-and-control connections and support for plugin execution.",
-        "source": "Microsoft Security"
+        "fact": "About seven minutes after the first recovered command, the operation queried subscriber records. Within thirteen minutes it uploaded PHP shells to three peer servers, then configured an internal relay after direct outbound connections failed.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
       },
       {
-        "fact": "Closing or replacing the utility does not remove the threat, because persistence can relaunch the backdoor during Windows sign-in. Recovery means removing the RAT and its startup entry, checking for the second backdoor, and replacing tampered packages in any distribution system that could reinstall them.",
-        "source": "Microsoft Security"
+        "fact": "Endpoint telemetry shows commands, processes, file operations, database queries, and specific transport events. Microsoft linked infrastructure from the operation to an instance of CyberStrikeAI.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
       },
       {
-        "fact": "Microsoft investigated an intrusion at an internet service provider in which rapid, adaptive activity across Linux systems was consistent with AI-assisted orchestration. The blog post is dated December 1, 2026.",
-        "source": "Microsoft Security"
+        "fact": "Microsoft says AI assisted portions of the operation. The evidence does not establish complete autonomy or a continuous end-to-end command-and-control session.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
       },
       {
-        "fact": "About seven minutes after the first recovered command, the operation queried subscriber records. Within thirteen minutes it uploaded PHP shells to three peer servers, and later configured an internal relay after direct outbound connections failed.",
-        "source": "Microsoft Security"
+        "fact": "Microsoft observed seven other intrusions with shared task-ID naming, shell patterns, and high tempo. It assesses AI-enabled offensive tooling, but could not link them to a known AI console and found no shared infrastructure. Defender for Endpoint alerts varied in timing and coverage. Recommended actions are to contain application-origin shell activity, rotate exposed credentials and tokens, and review downstream databases, identity systems, and altered applications.",
+        "source": "Microsoft Security",
+        "url": "https://www.microsoft.com/en-us/security/blog/2026/12/01/threat-actors-use-ai-assisted-framework-to-target-linux-systems-cyberstrike/"
       },
       {
-        "fact": "Endpoint telemetry confirms commands, processes, file operations, database queries, and specific transport events. Microsoft linked infrastructure used in the operation to an instance of CyberStrikeAI.",
-        "source": "Microsoft Security"
+        "fact": "The National Security Agency urged an immediate transition to post-quantum cryptography for national security systems. Its release says frontier SI companies disclosed discoveries affecting some cryptography in use, and that adversaries are collecting encrypted data to decrypt later.",
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
       },
       {
-        "fact": "Microsoft assesses that AI assisted portions of the operation. The evidence does not establish complete autonomy or a continuous end-to-end command-and-control session.",
-        "source": "Microsoft Security"
+        "fact": "Bruce Schneier reads the guidance as a weakening of elliptic-curve systems that almost certainly does not expose operational systems now, but does reduce the strength of current parameters. He distinguishes a cryptographer's 'broken' (weaker than expected) from a break of live systems.",
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
       },
       {
-        "fact": "Microsoft observed seven additional intrusions sharing task-ID naming, shell command patterns, and high-tempo iterative tradecraft. It assesses they were driven by AI-enabled offensive tooling, but it could not link them to a known AI console and found no shared infrastructure.",
-        "source": "Microsoft Security"
+        "fact": "Commentary on Schneier's post says the approved lists point, by omission, at P-256 and Ed25519, implicating X25519, and do not single out RSA. Schneier warns that newer post-quantum algorithms are less studied and may be more exposed to AI cryptanalysis.",
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
       },
       {
-        "fact": "Microsoft Defender for Endpoint generated relevant alerts, with detection timing and coverage varying by incident. Microsoft's guidance is to contain suspicious application-origin shell activity, rotate exposed credentials and tokens, and review downstream databases, identity systems, and altered applications.",
-        "source": "Microsoft Security"
+        "fact": "Schneier writes that something is going to drop, and that the NSA is now allowing the X25519MLKEM768 hybrid as the most widely available option, against earlier recommendations.",
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
       },
       {
-        "fact": "The National Security Agency published a press release advising an immediate transition to post-quantum cryptography to protect national security systems.",
-        "source": "Schneier on Security"
+        "fact": "On December 5, 2026, OpenAI and Anthropic said tests of unreleased models separately found weaknesses in some internet cryptography. The weaknesses are in the underlying mathematics and have always existed. They are not an immediate public threat and do not affect NIST post-quantum standards.",
+        "source": "OpenAI News",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
       },
       {
-        "fact": "The release says frontier SI companies disclosed discoveries that affect some cryptographic systems in use, and that adversaries are already collecting encrypted information to decrypt once they can.",
-        "source": "Schneier on Security"
+        "fact": "OpenAI and Anthropic are moving their own migration from several years out to the first half of 2027, critical systems earlier. They are not publishing methods or exact discovery timelines, have restricted the findings, and are increasing safeguards so models are less able to help build new attacks.",
+        "source": "OpenAI News",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
       },
       {
-        "fact": "Bruce Schneier writes that the guidance implies a break in elliptic-curve systems: almost certainly not one that exposes operational systems, but one that significantly weakens current parameters. He distinguishes cryptographers' sense of broken, meaning weaker than expected, from a break that opens live systems.",
-        "source": "Schneier on Security"
+        "fact": "CISA, as quoted by Schneier, says that in consultation with these technology companies the advances are not an immediate and widespread threat, while still urging a faster upgrade. Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle jointly support accelerating migration to the NIST post-quantum standards.",
+        "source": "Schneier on Security",
+        "url": "https://www.schneier.com/blog/archives/2026/12/nsa-urging-transition-to-post-quantum-cryptography.html"
       },
       {
-        "fact": "Commentary included on Schneier's post says the approved-algorithm lists call out the P-256 elliptic curve by exclusion and Ed25519, which implicates X25519, and that they are not calling out RSA.",
-        "source": "Schneier on Security"
+        "fact": "OpenAI cites Shafi Goldwasser writing this week that slowing legitimate research will not prevent adversaries from similar discoveries.",
+        "source": "OpenAI News",
+        "url": "https://openai.com/index/joint-statement-recent-advances-cryptography"
       },
       {
-        "fact": "Schneier argues that current post-quantum algorithms are relatively new and less studied, which would make them more exposed to AI cryptanalysis rather than safer by default.",
-        "source": "Schneier on Security"
+        "fact": "The Record reports DoorDash said AI tools were used last month to steal customer names, phone numbers, and addresses, but not full bank details, payment cards, or passwords. Employee data taken included delivery counts, first-delivery date, and referral bonus amounts.",
+        "source": "The Record",
+        "url": "https://therecord.media/doordash-data-breach-used-ai-tools"
       },
       {
-        "fact": "Schneier writes that something is going to drop, and that the National Security Agency is now explicitly allowing the X25519MLKEM768 hybrid because it is the most widely available option, against the agency's previous recommendations.",
-        "source": "Schneier on Security"
+        "fact": "DoorDash said it shut down access, patched the system, notified law enforcement, and does not know the attackers' identity or motive. As of Friday no group had claimed the incident, and DoorDash did not name the AI tools.",
+        "source": "The Record",
+        "url": "https://therecord.media/doordash-data-breach-used-ai-tools"
       },
       {
-        "fact": "On December 5, 2026, OpenAI and Anthropic said that while testing unreleased models they separately found weaknesses in some cryptography that protects the internet. The weaknesses are in the underlying mathematics and have always existed.",
-        "source": "OpenAI News"
+        "fact": "The Record reports the American Bar Association website has been down since November 24, 2026, with a landing page citing a high volume of AI-powered malicious activity and no restoration time until remediation and testing finish. The site is used for membership renewal, which is suspended. The association has 150,000 paying members. A spokesperson declined to address whether data was stolen or a ransom demanded.",
+        "source": "The Record",
+        "url": "https://therecord.media/american-bar-extended-website-outage-ai-attacks"
       },
       {
-        "fact": "OpenAI and Anthropic say the findings are not an immediate threat to the public and do not affect NIST's post-quantum standards.",
-        "source": "OpenAI News"
-      },
-      {
-        "fact": "OpenAI and Anthropic are moving their own migration from several years out to the first half of 2027, with critical systems finishing earlier. They are not publishing methods or exact discovery timelines. They have restricted access to the findings and are increasing safeguards so commercial and internal models are less able to help develop new attacks.",
-        "source": "OpenAI News"
-      },
-      {
-        "fact": "CISA's statement, quoted by Schneier, says that in consultation with these technology companies the recent advances do not present an immediate and widespread threat, while still urging a faster upgrade of cryptographic infrastructure.",
-        "source": "Schneier on Security"
-      },
-      {
-        "fact": "A short joint statement from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle, quoted by Schneier, supports moving to the NIST post-quantum standards and accelerating that migration.",
-        "source": "Schneier on Security"
-      },
-      {
-        "fact": "OpenAI cites Shafi Goldwasser, the Turing Award-winning cryptographer, writing this week that slowing legitimate research will not prevent adversaries from making similar discoveries.",
-        "source": "OpenAI News"
-      },
-      {
-        "fact": "The Record reports that DoorDash said cybercriminals used AI tools last month to steal customer names, phone numbers, and addresses, and did not gain access to full bank account details, payment card information, or passwords.",
-        "source": "The Record"
-      },
-      {
-        "fact": "DoorDash said the attackers also accessed employee information: the number of deliveries made or assigned, the date of a first delivery, and referral bonus amounts. DoorDash shut down access, patched the affected system, notified law enforcement, and said it does not know the attackers' identity or motive. As of Friday no group had claimed the incident, and DoorDash did not name the AI tools.",
-        "source": "The Record"
-      },
-      {
-        "fact": "The Record reports that the American Bar Association website has been unavailable since November 24, 2026. The landing page said the site was experiencing a high volume of AI-powered malicious activity, and that there is no definitive restoration time until remediation and testing are complete.",
-        "source": "The Record"
-      },
-      {
-        "fact": "The American Bar Association said the website is used to renew memberships and that service is suspended. The association serves 150,000 paying members. A spokesperson declined to say whether sensitive information was stolen or a ransom was demanded.",
-        "source": "The Record"
-      },
-      {
-        "fact": "The Record reports that the Texas Bar website, first taken offline on November 22, 2026, was restored Thursday. The script does not treat that recovery as the same incident as the American Bar Association outage.",
-        "source": "The Record"
+        "fact": "The Record reports the Texas Bar website, taken offline November 22, 2026, was restored Thursday. That recovery is not described as the same incident as the American Bar Association outage.",
+        "source": "The Record",
+        "url": "https://therecord.media/american-bar-extended-website-outage-ai-attacks"
       }
     ],
     "sources": [
@@ -239,241 +183,177 @@
       }
     ],
     "memorable": [
-      "A file manager with a second job.",
-      "You cannot put CyberStrikeAI on a block list and go to lunch."
+      "A landing page that says AI-powered is a label until somebody shows the activity.",
+      "An outage, on its own, is not a confirmed breach."
     ],
     "turns": [
       {
         "speaker": "mark",
-        "text": "The file manager still opened. The update came from the vendor's own channel. And behind that window, a second program started looking for artificial intelligence software on the machine."
-      },
-      {
-        "speaker": "riya",
-        "text": "That is the part worth the ten minutes. The legitimate app was the camouflage."
-      },
-      {
-        "speaker": "mark",
-        "text": "Good morning, and welcome to the Morning Brief. I'm Mark.",
+        "text": "Good morning, and welcome to the Morning Brief. I'm Mark, here with Riya. It's Saturday, December fifth. As always, we're breaking down what's happening in cybersecurity and AI, and why it matters.",
         "cue": "jingle"
       },
       {
         "speaker": "riya",
-        "text": "And I'm Riya. It is Saturday, December fifth."
+        "text": "Good morning. I want to start with two ordinary Windows utilities whose official updates installed a backdoor."
       },
       {
         "speaker": "mark",
-        "text": "We have a trusted Windows update that installed a remote access tool, and a Linux intrusion measured in minutes."
+        "text": "They come from a developer called SoftwareOK. Q-Dir is a file manager, and DesktopOK is the other utility. People take updates from the company's own download channel, which is usually the careful choice."
       },
       {
         "speaker": "riya",
-        "text": "Then a cryptography warning where the labs, the National Security Agency, and the Cybersecurity and Infrastructure Security Agency are not on the same clock."
-      },
-      {
-        "speaker": "riya",
-        "text": "As of November ninth, Microsoft Threat Intelligence was already examining tampered copies of two utilities from a company called SoftwareOK. One is Q-Dir, a file manager. The other is DesktopOK."
+        "text": "Microsoft Threat Intelligence says that as of November ninth, those installers and updaters had been tampered with on that official channel. Following the vendor's update path was enough to be exposed."
       },
       {
         "speaker": "mark",
-        "text": "Microsoft says the tampering sat on SoftwareOK's official download and update channel. Skipping the random mirrors would not have saved you."
+        "text": "What did the altered installer do once it ran?"
       },
       {
         "speaker": "riya",
-        "text": "The altered files start the real application, then install DeviceSync, a Python remote access trojan. Microsoft Defender saw that tool persist and keep calling home."
+        "text": "It still opens the real application. Alongside that, it installs DeviceSync, a Python remote access tool. Microsoft Defender investigations saw it remain on the machine and keep calling out."
       },
       {
         "speaker": "mark",
-        "text": "[chuckles] A file manager with a second job."
+        "text": "So the program the person meant to open is still there. That is the cover."
       },
       {
         "speaker": "riya",
-        "text": "Microsoft says the Python tool was used for system discovery, and for searches aimed at artificial intelligence and machine learning software."
+        "text": "The activity after that is specific. Microsoft says the Python tool was used to look through the system and to search for artificial intelligence and machine learning software. On some devices a second program arrived later: a native backdoor, with its own command channel, able to run plugins."
       },
       {
         "speaker": "mark",
-        "text": "So it was not only holding the door. It was looking around for the AI stack."
+        "text": "If an administrator uninstalls Q-Dir this morning, does the intrusion leave with it?"
       },
       {
         "speaker": "riya",
-        "text": "On some devices a second implant arrived. A native backdoor, with its own command channel, and with support for plugins."
+        "text": "Microsoft says no. Persistence can start the backdoor again when someone signs in to Windows. Closing the utility, or replacing it on the desktop, leaves that startup path behind."
       },
       {
         "speaker": "mark",
-        "text": "Closing the app feels like the fix. I am guessing it is not."
+        "text": "What Microsoft describes is narrower than banning file managers. Remove the remote access tool and its startup entry, look separately for the native backdoor, replace the package in any catalog that could push the tampered build again, and isolate machines where that native backdoor ran."
       },
       {
         "speaker": "riya",
-        "text": "Microsoft says the sign-in path survives that. Persistence can relaunch the backdoor when someone signs in to Windows. Replacing the utility on the desktop leaves that startup path in place."
-      },
-      {
-        "speaker": "mark",
-        "text": "Then Monday is easy, Riya. Remove Q-Dir and DesktopOK from every image and move on."
-      },
-      {
-        "speaker": "riya",
-        "text": "Removing the icon is the mistake, Mark. Delete the trojan and its startup entry, check whether the native backdoor is present, and replace the package in any catalog that could push the tampered build back down."
-      },
-      {
-        "speaker": "mark",
-        "text": "Fine. You win that one. Isolate the machines where the native backdoor actually ran. Everywhere else, fix the copy in distribution before you reinstall a clean one."
-      },
-      {
-        "speaker": "riya",
-        "text": "Different clock. Microsoft's security blog, dated December first, describes an intrusion at an internet service provider. The pace on the Linux systems was fast enough that Microsoft calls the activity consistent with artificial intelligence assisting the operator.",
+        "text": "The second story is about how little time the next intrusion needed. Microsoft's security blog, dated December first, describes a break-in at an internet service provider. Activity across the Linux systems was fast and kept adapting, and Microsoft says that pattern fits an operator getting help from artificial intelligence.",
         "cue": "sting"
       },
       {
         "speaker": "mark",
-        "text": "How fast are the recovered commands."
+        "text": "How fast, in the recovered logs?"
       },
       {
         "speaker": "riya",
-        "text": "About seven minutes after the first command they recovered, the operation queried subscriber records."
+        "text": "About seven minutes after the first recovered command, the operation queried subscriber records. Within thirteen minutes it had uploaded PHP shells to three peer servers. When direct outbound connections failed, the operators set up an internal relay."
       },
       {
         "speaker": "mark",
-        "text": "And the next step."
+        "text": "That is a lot of movement in the time it takes to pull a team into a call."
       },
       {
         "speaker": "riya",
-        "text": "Within thirteen minutes it had uploaded PHP shells to three peer servers. When direct outbound connections failed, the operators configured an internal relay."
+        "text": "What Microsoft can document is the commands, the processes, the file operations, the database queries, and specific transport events. It also ties infrastructure from this intrusion to an instance of something called CyberStrikeAI."
       },
       {
         "speaker": "mark",
-        "text": "That is a short meeting, even with help."
+        "text": "Does that evidence show an AI system running the intrusion by itself?"
       },
       {
         "speaker": "riya",
-        "text": "The endpoint record shows commands, processes, file operations, database queries, and specific transport events. Microsoft links infrastructure from the operation to an instance of CyberStrikeAI."
+        "text": "Microsoft does not say that. It says AI assisted portions of the operation. The same write-up says the evidence does not establish complete autonomy, and does not establish one continuous command-and-control session. A product name is not a detection."
       },
       {
         "speaker": "mark",
-        "text": "I would page this as a person with a very fast tool already inside the subscriber data. Treat the AI claim as the reason it moved that quickly."
+        "text": "They describe more than this single provider."
       },
       {
         "speaker": "riya",
-        "text": "Page them, Mark. What the post does not prove is a fully autonomous attack, or one continuous command-and-control session. Microsoft says the evidence establishes neither."
+        "text": "Seven other intrusions share a task-identifier style, similar shell commands, and the same high tempo. Microsoft assesses that AI-enabled offensive tooling drove them. It could not link those cases to a known AI console, and it found no infrastructure shared among them. Microsoft Defender for Endpoint did alert, but the timing and the coverage differed by incident."
       },
       {
         "speaker": "mark",
-        "text": "There is a wider pattern, though."
-      },
-      {
-        "speaker": "riya",
-        "text": "Seven other intrusions share the task-identifier naming, the shell patterns, and the high tempo. Microsoft assesses that those were driven by AI-enabled offensive tooling. It could not tie them to a known AI console, and it found no shared infrastructure among them."
+        "text": "What Microsoft recommends is concrete. Contain shells that start from an application, rotate exposed credentials and tokens, and review the databases and identity systems those shells could have changed. How much of the speed came from a model is still open."
       },
       {
         "speaker": "mark",
-        "text": "So I cannot put CyberStrikeAI on a block list and go to lunch."
-      },
-      {
-        "speaker": "riya",
-        "text": "Contain shells that start from applications. Rotate the credentials and tokens that were exposed. Review the databases and identity systems downstream. Microsoft Defender for Endpoint did raise alerts, but the timing and the coverage changed from incident to incident."
-      },
-      {
-        "speaker": "mark",
-        "text": "Bruce Schneier, writing on Schneier on Security, is surprised by a National Security Agency press release. The agency wants an immediate transition to post-quantum cryptography for national security systems.",
+        "text": "The third story is a cryptography warning, and the careful version is quieter than the rumor around it. The National Security Agency wants an immediate move to post-quantum cryptography for national security systems.",
         "cue": "sting"
       },
       {
         "speaker": "riya",
-        "text": "What did the release actually say."
+        "text": "Bruce Schneier went through the press release on his site, Schneier on Security. The release says companies the agency calls frontier SI companies disclosed discoveries that affect some cryptography in use now. It also says adversaries are already storing encrypted traffic to decrypt later, once they can."
       },
       {
         "speaker": "mark",
-        "text": "Frontier SI companies disclosed discoveries that affect some cryptography in use now. The National Security Agency also says adversaries are already storing encrypted traffic to decrypt later."
+        "text": "What does Schneier think those sentences mean?"
       },
       {
         "speaker": "riya",
-        "text": "And Schneier's reading."
+        "text": "He reads a weakening of elliptic curve systems. In his judgment it almost certainly does not expose operational systems today, but it does reduce the strength of parameters in use now. Cryptographers, he notes, call an algorithm broken when it is weaker than expected, not only when a live system has been opened."
       },
       {
         "speaker": "mark",
-        "text": "He reads a weakening of elliptic curve systems. Almost certainly not a break that lays open operational systems, but a real loss of strength in the parameters in use today. He notes that cryptographers call an algorithm broken when it is weaker than they expected, not when a live system has already been opened."
+        "text": "The same post includes a more specific reading of which algorithms."
       },
       {
         "speaker": "riya",
-        "text": "Commentary published with that post says the guidance, by what it leaves off the approved lists, points at the P-256 curve and at Ed25519, which pulls X25519 in with them. RSA is not the algorithm being singled out."
+        "text": "Commentary there says the approved lists, by what they omit, point at the P-256 curve and at Ed25519, which pulls in X25519. RSA is not the algorithm being singled out. Schneier is wary of the destination as well. Post-quantum algorithms are newer and less studied, so a rush toward them could mean more exposure to cryptanalysis that uses these models, not less."
       },
       {
         "speaker": "mark",
-        "text": "He is uneasy about the destination, too. Post-quantum algorithms are newer and less studied, so a rush toward them could be more exposed to machine-assisted cryptanalysis, not less."
+        "text": "OpenAI and Anthropic published their own account today, December fifth. While testing models they have not released, the two labs separately found weaknesses in some of the cryptography that protects the internet. They say the weaknesses sit in the underlying math and have always been there."
       },
       {
         "speaker": "riya",
-        "text": "Hold that next to the labs. OpenAI and Anthropic, in a joint statement dated December fifth, say that while testing unreleased models they separately found weaknesses in some of the cryptography that protects the internet."
+        "text": "They say this is not an immediate threat to the public, and that it does not affect the post-quantum standards from the National Institute of Standards and Technology, which use different math. They are moving their own systems up from several years out to the first half of twenty twenty-seven, critical systems earlier. They are not publishing the method or the discovery dates, and they are restricting the findings and adding safeguards so the models are less help in building new attacks."
       },
       {
         "speaker": "mark",
-        "text": "Where do they say the weaknesses live."
+        "text": "The Cybersecurity and Infrastructure Security Agency, quoted by Schneier, says that after consulting these technology companies it does not see an immediate and widespread threat. It still wants the upgrade to move faster. A short joint note from Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle supports that same standards migration."
       },
       {
         "speaker": "riya",
-        "text": "In the underlying mathematics, and they say the weaknesses have always been there. They also say this is not an immediate threat to the public, and that it does not affect the post-quantum standards from the National Institute of Standards and Technology."
+        "text": "Schneier writes that something is going to drop. He also notes the National Security Agency is now explicitly allowing a hybrid many products can already turn on, X25519 with ML-KEM 768, which cuts against its earlier advice. I would treat that hybrid as a bridge where the team already understands it. The inventory is which systems still use the smaller curves for key agreement, signatures, and certificates."
       },
       {
         "speaker": "mark",
-        "text": "They pulled their own migration forward, from several years out to the first half of twenty twenty-seven. Critical systems finish earlier. They are not publishing the method or the exact discovery dates."
-      },
-      {
-        "speaker": "riya",
-        "text": "They have restricted access to the findings, and they are increasing safeguards so their commercial and internal models are less help in developing new attacks. The Cybersecurity and Infrastructure Security Agency, quoted on Schneier's site, says that in consultation with these technology companies the recent advances are not an immediate and widespread threat. It still wants the upgrade to move quickly."
+        "text": "OpenAI quotes Shafi Goldwasser, the Turing Award cryptographer, who wrote this week that slowing legitimate research will not stop other labs from finding the same math. The step that matches the public evidence is to see where those older curves still carry traffic, and to move important systems toward the NIST algorithms."
       },
       {
         "speaker": "mark",
-        "text": "Amazon, Anthropic, Apple, Cloudflare, Google, Microsoft, OpenAI, and Oracle signed a short joint note, also on that site, backing those same standards. Schneier writes that something is going to drop. He notes the National Security Agency is now allowing the hybrid most deployments can already turn on, X25519 with ML-KEM 768, which cuts against its earlier advice. I would flip that on wherever the checkbox exists."
-      },
-      {
-        "speaker": "riya",
-        "text": "I would not start with the checkbox, Mark. Record which systems still use the smaller curves for key agreement, signatures, and certificates. Move those toward the National Institute of Standards and Technology post-quantum algorithms. Use the hybrid only where you already understand it. Shafi Goldwasser, the Turing Award cryptographer, wrote this week that slowing legitimate research will not stop other labs from finding the same mathematics."
-      },
-      {
-        "speaker": "mark",
-        "text": "We'll see how hard the drop is. Inventory this week. No announcement that the old curves are already dead."
-      },
-      {
-        "speaker": "mark",
-        "text": "Two shorter items. Both are thinner than the wording.",
+        "text": "Two shorter items, and both leave the mechanism unnamed.",
         "cue": "bumper"
       },
       {
         "speaker": "riya",
-        "text": "The Record reports that DoorDash says criminals used artificial intelligence tools last month and stole customer names, phone numbers, and addresses."
+        "text": "DoorDash told the cybersecurity news outlet The Record that criminals used artificial intelligence tools last month and stole customer names, phone numbers, and addresses. The company says they did not reach full bank account details, payment card data, or passwords."
       },
       {
         "speaker": "mark",
-        "text": "What did they not get."
+        "text": "They did reach some information about workers. How many deliveries a person made or was assigned, the date of a first delivery, and referral bonus amounts. DoorDash says it shut the access down, patched the system, and told law enforcement. It does not know who did this or why, and as of Friday no group had claimed it."
       },
       {
         "speaker": "riya",
-        "text": "DoorDash says the attackers did not reach full bank account details, payment card data, or passwords. They did take employee details: how many deliveries someone made or was assigned, the date of a first delivery, and referral bonus amounts."
+        "text": "DoorDash never named the tool. The AI claim is the company's description, not a technique anyone outside can inspect, and not proof a model carried out the theft by itself."
       },
       {
         "speaker": "mark",
-        "text": "DoorDash says it shut the access down, patched the affected system, and notified law enforcement. It does not know the identity or the motive, and as of Friday no group had claimed the incident."
+        "text": "The Record also says the American Bar Association website has been unavailable since November twenty-fourth. The landing page cites a high volume of malicious activity powered by AI, and the association says there is no return date until remediation and testing are finished."
       },
       {
         "speaker": "riya",
-        "text": "What that does not prove is which tool, or that a model conducted the theft. The company never named one."
+        "text": "That site is how members renew. The association has one hundred fifty thousand paying members, and renewals are suspended. A spokesperson declined to say whether information was stolen or whether anyone demanded a ransom. An outage, on its own, is not a confirmed breach."
       },
       {
         "speaker": "mark",
-        "text": "The Record also says the American Bar Association website has been unavailable since November twenty-fourth. The landing page cited a high volume of AI-powered malicious activity."
+        "text": "Separately, the Texas Bar site was taken offline on November twenty-second and restored on Thursday. The Record is reporting a recovery, not saying the two associations suffered the same attack."
       },
       {
         "speaker": "riya",
-        "text": "The association says it has no restoration time until remediation and testing finish. Renewing a membership on that site is suspended. It counts one hundred fifty thousand paying members."
+        "text": "The distinction worth keeping is between a mechanism and a label. A tampered updater is a mechanism. So is a seven-minute path to subscriber records. A landing page that says AI-powered is a label until somebody shows the activity."
       },
       {
         "speaker": "mark",
-        "text": "A spokesperson declined to say whether information was stolen or a ransom was demanded. Separately, the Texas Bar site, taken offline November twenty-second, was restored Thursday. A recovery date is not a shared cause."
-      },
-      {
-        "speaker": "mark",
-        "text": "The pattern today is a trusted path that did the delivery. An official updater, a very fast shell, and a math warning with the method held back."
-      },
-      {
-        "speaker": "riya",
-        "text": "So check what actually stayed behind, rotate what it could have touched, and do not let the label finish the investigation."
+        "text": "And on the cryptography note, the action that fits the evidence is an inventory of where the older curves still matter. Not a declaration that they have already failed in the wild."
       },
       {
         "speaker": "mark",
@@ -482,11 +362,7 @@
       },
       {
         "speaker": "riya",
-        "text": "And I'm Riya."
-      },
-      {
-        "speaker": "mark",
-        "text": "See you next time."
+        "text": "And I'm Riya. See you next time."
       }
     ]
   }
