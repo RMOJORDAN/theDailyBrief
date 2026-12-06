@@ -1,0 +1,50 @@
+{
+  "prompt_commit": "8f44b4fbf3b359133f5b290329d0b70c67ef22da",
+  "date": "2026-12-05",
+  "test_type": "Independent controlled writing-only retrospective; same stories and nine source URLs as first ChatGPT test.",
+  "source_verification": "All nine URLs reopened successfully; GL.iNet advisory and FBI recommendation passages explicitly retrieved. Source claims checked against original pages, not the earlier dialogue.",
+  "memory_cutoff": "Before 2026-12-05; repository memory only contains same-day published episode, excluded. No callback to earlier episodes.",
+  "draft_spoken_words": 1499,
+  "spoken_words": 1358,
+  "turn_count": 47,
+  "source_count": 9,
+  "fact_count": 21,
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Lead opens with actual downstream impact, identifies Pipedream by the second turn, and explains the hidden integration dependency. GL.iNet opening revised to introduce maker and event before remote connection detail. Perplexity, Computer, Slack, Tasklet, Mixpanel, BleepingComputer, GoodCloud, KVM and FBI each receive concise first-mention context."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Verified vendor and FBI reports from their own pages; distinguished Pipedream's AI attribution assessment from confirmed use, separated confirmed exposure from questions about Mixpanel data theft, framed GL.iNet's reverse-shell account as the vendor's limited claim, and retained uncertainty around scope and authorization. Examples are explicitly hypothetical."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Trimmed more than 140 spoken words from initial draft; easier breaths, no article-dependent references, no URLs in speech. Ordinary acronyms and proper names kept as written; no new pronunciation markup."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Mark's guest-list observation, the security team's reaction to vendor remote access, and the invoice punchline arise from story details. Riya explains mechanisms and guards uncertain scope. One optional [chuckles] tag supports the invoice exchange. No manufactured argument, experience, or earlier-episode callback."
+    },
+    {
+      "item": 5,
+      "result": "fixed",
+      "note": "Four stories connected by delegated access and the limits of trust, not identical endings. FBI advice ties back to the lead, and Mixpanel and GL.iNet retain concrete operational implications without becoming checklists."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Ran actual pinned brief.py check('2026-12-05') in a temporary isolated folder; output 'Script passes.' 1358 spoken words, 47 turns, three stings, jingle first, outro at first sign-off. Additional assertions on cue positions, URL mapping and memory passed. feedparser dependency was stubbed only for import (unused by checker). No synthesis or publishing."
+    }
+  ],
+  "limitations": [
+    "Controlled at story, date, and source-URL level. The original exact source excerpts were not persisted; independently reopened pages may differ from the first test's capture, so this is not a strict byte-identical input comparison.",
+    "Retrospective use of news available in the evening, not a 5 a.m. reenactment; vendor investigations ongoing.",
+    "No ElevenLabs voices synthesized or listened to. Runtime and delivery are inferred from text, not measured.",
+    "No earlier episode memory to test genuine cross-episode callbacks; intra-episode callback is not claimed as an earlier episode."
+  ]
+}

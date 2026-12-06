@@ -1,0 +1,366 @@
+{
+  "title": "Morning Brief for Saturday, December 5",
+  "summary": "Pipedream's breach disrupted connections inside AI assistants, Mixpanel changed authentication after a security incident, GL.iNet acknowledged remote connections during its breach response, and the FBI warned about automated attacks.",
+  "rundown": [
+    "Welcome and lead: Pipedream's attack exposes the hidden connections between AI tools and third-party apps",
+    "Story 2: Mixpanel's security incident changes access to analytics",
+    "Story 3: GL.iNet's response connections raise questions about remote management",
+    "Story 4: FBI guidance on automated intrusions and machine authority",
+    "Takeaway and sign-off"
+  ],
+  "callback": "none",
+  "facts": [
+    {
+      "fact": "On December 5, Pipedream reported that an intruder breached its developer environment on December 2 and obtained a copy of some code; it says the vulnerability was mitigated that day.",
+      "source": "Pipedream",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "fact": "On December 3, a separate invitation-system flaw let the attacker enter a limited number of workspaces, steal some static API keys and act on behalf of end users in requests to outside systems.",
+      "source": "Pipedream",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "fact": "Pipedream removed known attacker access, began credential replacement and took its service offline December 4 after further suspicious attempts.",
+      "source": "Pipedream",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "fact": "Pipedream reports coordinating revocation with affected customers and vendors and assesses the tactics and speed as consistent with agentic attacks without naming a model.",
+      "source": "Pipedream",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "fact": "Perplexity disabled connectors powered by Pipedream while its principal services remained available.",
+      "source": "Perplexity",
+      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE"
+    },
+    {
+      "fact": "Perplexity confirmed unauthorized access to a small number of customer Slack API keys and left the Slack integration disabled.",
+      "source": "Perplexity",
+      "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF"
+    },
+    {
+      "fact": "Tasklet's December 5 incident update advises replacing credentials for applications connected through Pipedream.",
+      "source": "Tasklet",
+      "url": "https://trust.tasklet.ai/updates"
+    },
+    {
+      "fact": "Mixpanel announced a security incident impacting some customers involving vulnerable third-party open-source software in its web app.",
+      "source": "Mixpanel",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "fact": "Its December 5 update places the initial exploitation of the media upload function at November 26 UTC, discovery of suspicious activity on November 30 and mitigation of the cause on December 1.",
+      "source": "Mixpanel",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "fact": "BleepingComputer reported December 5 that Mixpanel declined to answer questions about the exploited vulnerability, number of impacted customers or data theft.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/"
+    },
+    {
+      "fact": "Mixpanel says customers for whom it has evidence of impact were notified.",
+      "source": "Mixpanel",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "fact": "Mixpanel signed out users, changed internal credentials, revoked third-party OAuth connections and ended project API secret authentication for export and query APIs; those APIs now accept service accounts.",
+      "source": "Mixpanel",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "fact": "Mixpanel warned customers to watch for phishing.",
+      "source": "Mixpanel",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "fact": "GL.iNet's December 4 update says a cloud messaging permissions error in GoodCloud let an unauthorized party send commands to some connected routers and remote KVMs; malware was found on some.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "GL.iNet says reverse-shell activity matching a specified destination, ports and time window came from its own incident response; this does not cover all suspicious connections, and GL.iNet acknowledged late communication.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "BleepingComputer reported on December 5 that GL.iNet had not clarified the connection mechanism or customer authorization.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+    },
+    {
+      "fact": "GL.iNet's update says some KVM models have cloud enabled before a cloud account is linked. The number of affected devices and possible access to attached computers remain unresolved.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "The vendor advises firmware updates and replacement of potentially exposed credentials, including clean firmware reinstall without retained settings when compromise is suspected.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "The FBI issued a December 5 alert about AI-assisted attacks including reconnaissance and credential operations.",
+      "source": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "fact": "FBI recommends reducing reachable paths to sensitive systems, automating containment as appropriate, and replacing permanent machine credentials with tightly scoped short-lived tokens.",
+      "source": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    },
+    {
+      "fact": "The FBI recommends human validation before sensitive actions by AI systems that process untrusted outside inputs such as invoices or email.",
+      "source": "FBI Internet Crime Complaint Center",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Pipedream",
+      "title": "Outage incident report, December 4–5, 2026",
+      "url": "https://status.pipedream.com/incidents/b0z0nrj3gdk9"
+    },
+    {
+      "name": "Perplexity",
+      "title": "Third-party Computer connectors unavailable",
+      "url": "https://status.perplexity.com/incidents/01M915PACNW98P5015NZ4NTQHE"
+    },
+    {
+      "name": "Perplexity",
+      "title": "Slack integrations unavailable",
+      "url": "https://status.perplexity.com/incidents/01M910J9KVFNZVQ1SESSS2VFZF"
+    },
+    {
+      "name": "Tasklet",
+      "title": "Updates on Pipedream incident, December 4–5",
+      "url": "https://trust.tasklet.ai/updates"
+    },
+    {
+      "name": "Mixpanel",
+      "title": "Security Update, December 4 and 5",
+      "url": "https://trust.mixpanel.com/updates"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Mixpanel discloses new security breach impacting customers",
+      "url": "https://www.bleepingcomputer.com/news/security/mixpanel-discloses-new-security-breach-impacting-customers/"
+    },
+    {
+      "name": "GL.iNet",
+      "title": "GoodCloud Security Incident: Timeline and Update",
+      "url": "https://www.gl-inet.com/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "GL.iNet admits using reverse shells on routers during breach response",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+    },
+    {
+      "name": "FBI Internet Crime Complaint Center",
+      "title": "Cyber Actors Use Super Intelligence to Automate Attacks Against US Government and Private Sector",
+      "url": "https://www.ic3.gov/PSA/2026/PSA261205"
+    }
+  ],
+  "memorable": [
+    "That's quite a guest list.",
+    "It's hard to revoke access you didn't even realize you'd granted.",
+    "Let it read the invoice. Don't let the invoice approve itself."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "cue": "jingle",
+      "text": "Good morning! It's Saturday, December fifth. Welcome to the Morning Brief. I'm Mark, here with Riya. We've got a security incident at a company you may never have heard of, and it's disrupting connections inside some of those AI assistants everyone is talking about."
+    },
+    {
+      "speaker": "riya",
+      "text": "Morning, Mark! Pipedream, a company that helps applications work together, has shut down its platform after an attacker obtained credentials used to access other services."
+    },
+    {
+      "speaker": "mark",
+      "text": "And here's the awkward part. You could be affected by this and have never even signed up for Pipedream."
+    },
+    {
+      "speaker": "riya",
+      "text": "Other companies use Pipedream to build connections inside their own products. Say your AI assistant can send a message for you. Some assistants rely on Pipedream to make that connection."
+    },
+    {
+      "speaker": "mark",
+      "text": "So I choose one assistant, but I'm also trusting a company behind it that I've probably never heard of. That's quite a guest list."
+    },
+    {
+      "speaker": "riya",
+      "text": "And look at how this unfolded. Pipedream says the attacker got into its development environment on Wednesday and obtained a copy of some code. It fixed that vulnerability the same day. On Thursday, the attacker was back through a different flaw."
+    },
+    {
+      "speaker": "mark",
+      "text": "Where this time?"
+    },
+    {
+      "speaker": "riya",
+      "text": "The system that handles workspace invitations. The attacker joined some Pipedream workspaces and stole static API keys, credentials that software uses to authenticate with other services. Pipedream says the attacker also made requests to outside services on behalf of some end users."
+    },
+    {
+      "speaker": "mark",
+      "text": "Now they've got something more than access to a workspace. You can throw them out, but a stolen key may still work."
+    },
+    {
+      "speaker": "riya",
+      "text": "Until it's invalidated by the service that accepts it. Pipedream removed the access it knew about and began replacing credentials. When more suspicious attempts to get back in appeared on Friday, it took the platform offline."
+    },
+    {
+      "speaker": "mark",
+      "text": "Who's caught up in this?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Perplexity, the AI search company, has a product called Computer that can automate tasks across apps. Perplexity has disabled the connections that depend on Pipedream. It says attackers obtained a small number of its customers' access keys for Slack, the workplace messaging service."
+    },
+    {
+      "speaker": "mark",
+      "text": "Perplexity says its main AI services remain available. It's those integrations that are affected."
+    },
+    {
+      "speaker": "riya",
+      "text": "Tasklet, another AI automation service, is asking users to replace keys for apps connected through Pipedream. Pipedream is working with customers and other vendors to invalidate exposed credentials. It says the attack bears similarities to AI-assisted operations, without identifying a specific AI tool."
+    },
+    {
+      "speaker": "mark",
+      "text": "So the thing I'd want to know before I reconnect an assistant is, where else did my credentials go? It's hard to revoke access you didn't even realize you'd granted."
+    },
+    {
+      "speaker": "riya",
+      "cue": "sting",
+      "text": "Another company working behind the scenes has disclosed a security incident. Mixpanel is an analytics platform that helps businesses understand what visitors do inside their websites and apps. Some customers have been affected, and today we have more of the timeline."
+    },
+    {
+      "speaker": "mark",
+      "text": "So an app developer might use Mixpanel to figure out why people abandon the sign-up process. Most users wouldn't know it's there."
+    },
+    {
+      "speaker": "riya",
+      "text": "Right. The company says the problem came from a flaw in open-source software that its own web application uses. Its latest update puts the start of exploitation at November twenty-sixth, through a feature that handles media uploads. Four days later, Mixpanel spotted suspicious activity."
+    },
+    {
+      "speaker": "mark",
+      "text": "And Mixpanel says it dealt with the underlying flaw on December first. What do we know about what was exposed?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Not nearly as much. The cybersecurity news outlet BleepingComputer asked what the specific vulnerability was, how many customers were affected, and whether anyone stole data. Mixpanel didn't answer those questions. It says it's notifying customers where it has evidence of impact."
+    },
+    {
+      "speaker": "mark",
+      "text": "Here's what customers might notice, though. Mixpanel signed everybody out, changed internal credentials, and cut access for third-party apps that were connected through OAuth."
+    },
+    {
+      "speaker": "riya",
+      "text": "And there's a particularly interesting change for developers. Programs retrieving Mixpanel analytics used to be able to authenticate with a project API secret. Now they have to use a service account, an identity assigned to software rather than a person."
+    },
+    {
+      "speaker": "mark",
+      "text": "Imagine coming in on Monday and your reporting dashboard is empty, but your own application is running perfectly. That old authentication method no longer works."
+    },
+    {
+      "speaker": "riya",
+      "text": "Because it's a security measure, I'd use the new authentication method rather than try to recover the old access. And be careful with incident notifications. Mixpanel itself has warned about phishing."
+    },
+    {
+      "speaker": "mark",
+      "text": "Oh, that's the perfect time for a fake message saying you need to reset your password."
+    },
+    {
+      "speaker": "mark",
+      "cue": "sting",
+      "text": "GL.iNet, a company that makes routers and devices for remotely controlling computers, has released an update on its November breach. Here's something I didn't expect, Riya. The company says it was behind some of the suspicious remote connections from its customers' routers."
+    },
+    {
+      "speaker": "riya",
+      "text": "Wow. Let's separate those connections from the original attack. The breach involved GoodCloud, the company's service for managing devices over the internet."
+    },
+    {
+      "speaker": "mark",
+      "text": "So the trouble started with the remote management service, not necessarily a weakness in the individual router."
+    },
+    {
+      "speaker": "riya",
+      "text": "No. GL.iNet says there was a permissions mistake in the cloud messaging system. An unauthorized party could send commands through it to some connected routers and remote KVM devices. A KVM lets you see a computer's screen and control its keyboard and mouse from another location. The company found malicious software on some of these devices."
+    },
+    {
+      "speaker": "mark",
+      "text": "Which makes a strange connection in your network logs a very serious thing to see."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's what security researchers and customers found. They saw reverse shells, where a device starts a connection that lets someone else issue commands to it. What we learned on Friday is that GL.iNet says some of those connections were actually part of its own investigation and repair work."
+    },
+    {
+      "speaker": "mark",
+      "text": "Oh! I'm sure a security team would have preferred a heads-up before that appeared in its logs."
+    },
+    {
+      "speaker": "riya",
+      "text": "The manufacturer acknowledges its communication was late. But its explanation applies only to connections matching particular times, ports and a destination address. BleepingComputer reports that GL.iNet hasn't explained how it initiated those connections or whether customers authorized them."
+    },
+    {
+      "speaker": "mark",
+      "text": "You can accept that the company was trying to fix a problem and still question how it went about doing it."
+    },
+    {
+      "speaker": "riya",
+      "text": "There's another wrinkle. On some KVM models the cloud services are turned on by default. You might never have linked your device to a cloud account, and it could still have connected to GoodCloud. The company hasn't yet determined the full device count or whether computers attached to affected KVMs were accessed."
+    },
+    {
+      "speaker": "mark",
+      "text": "For owners, the security notice has instructions for each model, including firmware updates and replacing potentially exposed credentials. If you suspect compromise, GL.iNet recommends reinstalling the official firmware without keeping the old settings. That's more than a routine update."
+    },
+    {
+      "speaker": "riya",
+      "cue": "sting",
+      "text": "And finally, the FBI, America's federal law enforcement agency, issued a cybersecurity advisory today about automated attacks. It describes AI systems speeding up stages of network intrusions, including reconnaissance and credential abuse."
+    },
+    {
+      "speaker": "mark",
+      "text": "What I like about its advice is that it isn't simply telling us to patch the biggest vulnerability on the list. It's asking us to look at combinations of smaller flaws that could lead to a critical system. A permissions error on one service might not look dramatic until you discover it puts a powerful account within reach."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the attacker may be combining those steps faster than a human defender can respond. The FBI recommends automating certain containment actions, and limiting the lifetime and privileges of credentials issued to machines."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's an interesting recommendation for people building their own AI assistants, too."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. If your assistant reads an outside email or an invoice, the text in that document could contain hidden instructions. You don't want those instructions to be able to make your assistant send a payment or change an important setting. The FBI recommends requiring human validation before it can carry out sensitive actions."
+    },
+    {
+      "speaker": "mark",
+      "text": "Let it read the invoice. Don't let the invoice approve itself."
+    },
+    {
+      "speaker": "riya",
+      "text": "[chuckles] Precisely. Doing the paperwork and having authority to move money are different jobs."
+    },
+    {
+      "speaker": "mark",
+      "text": "And that brings us back to those app connections. When I give a service the power to act as me, who else gets that power along the way?"
+    },
+    {
+      "speaker": "riya",
+      "text": "That's worth asking before you click connect."
+    },
+    {
+      "speaker": "mark",
+      "cue": "outro",
+      "text": "That's our Morning Brief for today. Thank you for joining us. I'm Mark."
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Enjoy your Saturday!"
+    }
+  ]
+}
