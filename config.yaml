@@ -64,20 +64,21 @@ audio:
   # Speeds up the finished episode without changing pitch. 1.0 = as rendered.
   tempo: 1.0
   # Pauses longer than this (seconds) are shortened so turns pick up quickly.
-  max_pause_s: 0.5
+  max_pause_s: 0.8
   mp3_bitrate: 128k
   # Show music: assets/theme.flac, assets/sting.wav, assets/bumper.wav.
   # Music level when it plays alone; the voice sits at -16.
   cue_lufs: -18
   # Trim opening music to this many seconds; fade out gracefully.
-  intro_max_s: 11
-  intro_gap_s: 0.35
+  intro_max_s: 8
+  intro_overlap_s: 2.5
+  music_under_db: -14
   sting_max_s: 2
   bumper_max_s: 3
-  # Seconds of the theme's ending, played after the sign-off.
+  # Seconds of the theme's ending, overlapping the sign-off.
   outro_tail_s: 9
-  # Gap between the last word and the theme.
-  outro_gap_s: 0.5
+  # Seconds of music under the final words.
+  outro_overlap_s: 3
   jingle_at_end: true
 
 feed:
