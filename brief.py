@@ -78,7 +78,7 @@ def _article_text(url: str) -> str:
     page = re.sub(r"(?is)<(script|style|noscript)\b.*?</\1>", " ", page)
     text = re.sub(r"(?s)<[^>]+>", " ", page)
     text = re.sub(r"\s+", " ", html.unescape(text)).strip()
-    return text[:4000]
+    return text[:6000]
 
 
 def fetch(limit: int) -> Path:
@@ -159,15 +159,19 @@ def check_script(script: dict) -> tuple[list[str], list[str]]:
             len(previous_tail) >= k and previous_tail[-k:] == words[:k] for k in range(2, 6)
         )
         if echoed and not interrupts:
-            errors.append(f"line {number}: repeats the end of the previous line")
+            warnings.append(f"line {number}: possible echo; check whether it is a natural question or repetition")
         previous_tail = words
 
     if tagged * 4 > len(turns) + 3:
         warnings.append(f"{tagged} of {len(turns)} lines have tags; aim for one in four or fewer")
     if script.get("rundown"):
         spoken = sum(len(TAG.sub("", str(t.get("text", ""))).split()) for t in turns)
-        if not 1200 <= spoken <= 1800:
-            warnings.append(f"{spoken} spoken words; a ten-minute episode is about 1,400 to 1,600")
+        if not 1250 <= spoken <= 1450:
+            warnings.append(f"{spoken} spoken words; target 1,250–1,450 for roughly ten minutes, shorter if evidence is thin")
+        if turns[0].get("cue") != "jingle":
+            warnings.append("new format starts with a jingle on the first turn")
+        if not any(t.get("cue") == "outro" for t in turns):
+            warnings.append("missing sign-off outro cue")
     return errors, warnings
 
 
@@ -977,7 +981,7 @@ def _parse_model_json(text: str) -> dict:
 
 def _stories_for_writer(day: str) -> list[dict]:
     """Stories with the article text capped, so the writer model can hold the whole day."""
-    cap = int((load_yaml(ROOT / "config.yaml").get("writer") or {}).get("story_chars", 900))
+    cap = int((load_yaml(ROOT / "config.yaml").get("writer") or {}).get("story_chars", 2400))
     path = day_dir(day) / "candidates.json"
     stories = json.loads(path.read_text(encoding="utf-8")).get("stories") or []
     return [

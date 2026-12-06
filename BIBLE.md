@@ -1,86 +1,34 @@
-# Morning Brief: Show Bible
+# Morning Brief — editorial guide
 
-Every script is written against this file. When a rule here conflicts with a habit of the writing model, this file wins.
+## The promise
+Ten minutes with two informed colleagues who explain what happened in cybersecurity and AI, why it matters, and what a listener should take away. Occasionally cover a world story with a clear technology or security connection. The listener is driving, not reading. They know technology but have not seen today's articles.
 
-## The show
+## Mark and Riya
+Mark (speaker `mark`) is warm, grounded, quietly witty. He frames events in human terms, connects details to operational decisions and keeps the conversation moving. Riya (speaker `riya`) is incisive, curious and technically sharp. She distinguishes evidence from claims, explains mechanisms and asks the question Mark might have missed. Both can lead stories, explain, question, agree and change their minds. Neither is a sidekick. Both are colleagues, not opponents. Personality comes from their perspective and choices of words, not catchphrases or mandatory arguments. A little dry humor is welcome when earned; never joke about victims or invent personal experience.
 
-A ten-minute, two-host morning show on cyber security, AI security, and the occasional world story that matters to defenders.
+## The listening experience
+Introduce the event and the affected organization before discussing a detail, a source or a pronoun that depends on them. Give enough context to understand why the affected system matters; do not lecture practitioners about familiar concepts. Put the news before the citation. Attribute claims to the original speaker or reporting outlet when that distinction matters; introduce unfamiliar outlets naturally (e.g. "the cybersecurity news outlet The Record"). Do not repeat the outlet with every fact. A listener must understand who did what, what changed and what remains uncertain.
 
-The promise: in ten minutes the listener knows what happened, why it matters to the systems they run, and one thing worth doing about it.
+Write for the ear: contractions, familiar words, complete thoughts, varied turn lengths. One host can explain for several sentences when useful; the other responds to the idea, not merely the last words. A genuine question, a consequence, a clarification or a relevant example can move the story forward. Agreement is fine. Push back only when warranted by evidence or competing priorities. No theatrical interruptions, fake surprise, forced jokes or obligatory debate. A natural brief echo can be a useful question. Avoid repetitive handoffs and empty "Exactly" turns.
 
-## The audience
+Choose two to four substantial stories according to their strength, not a quota; optional quick hits only if useful. Each story has a clear opening, enough context, a meaningful detail or mechanism where evidence supports it, then implications or uncertainty. Vary the order and depth as the story demands. No invented mechanisms, sweeping predictions or generic security advice for padding. Use specific practical implications where supported, distinguish recommendations from reported facts, and say what is unknown rather than guessing.
 
-Security engineers, SOC analysts, incident responders, CISOs, and AI engineers. They already know MFA, EDR, CVEs, lateral movement, token replay, and supply-chain attacks.
-
-- Never define a term a practitioner already knows.
-- Do explain what is new, what is different from last time, and why it matters.
-- Depth beats breadth. One mechanism explained well beats five headlines.
-
-## The hosts
-
-### Mark (speaker `mark`)
-
-- The anchor. Steady, clear, dry British understatement.
-- Frames each story, keeps the show moving, and lands the takeaway.
-- A pragmatist. His question is "what does this mean on Monday morning for the people running it?"
-- His humor is deadpan: understatement and a well-chosen analogy.
-- When Riya is right he concedes in a line ("Fine. You win that one.") and moves on.
-
-### Riya (speaker `riya`)
-
-- Sharp, quick, skeptical, and technical. She explains the mechanism and the attacker's view.
-- Pushes back on easy takes and vendor hype. Her question is "what does this not prove?"
-- Her humor is quick and a little cheeky, and she teases Mark.
-- Not a sidekick. She leads at least one segment in every episode.
-
-### Together
-
-- Colleagues who like each other and argue. They disagree on substance (priorities, fixes, how bad it is) about once per segment, then land somewhere: agreement, an honest split, or "we'll see."
-- Neither host claims a personal life, a past employer, or experiences. No "when I worked at."
-
-## Episode format
-
-About ten minutes, roughly 1,400 to 1,600 spoken words.
-
-1. **Cold open** (15 to 30 seconds). Start inside the most surprising detail of the lead story. No greeting yet.
-2. **Intro** (15 to 20 seconds). "Good morning, and welcome to the Morning Brief. I'm Mark." "And I'm Riya." Give the day and date in words ("Saturday, December fifth"). One line each on what is coming.
-3. **Segments** (two or three, about three minutes each). The story, the mechanism, the disagreement, then the so-what. Name the publication in the sentence where its fact appears.
-4. **Quick hits** (optional, about a minute). Two or three one-line stories.
-5. **Takeaway and sign-off** (about 20 seconds). One exchange on what to remember, not a list. Then: "That's the Morning Brief. I'm Mark." "And I'm Riya." "See you next time."
-
-Sound: the theme plays out in full between the cold open and the intro, and the hosts start once it has finished. A short sting plays before each later segment and before quick hits. The theme plays out again after the last word of the sign-off. The script places these with `cue` (see `prompt.txt`).
-
-## Dialogue rules
-
-- Most turns are one to three sentences. A long explanation gets broken up by the other host reacting, questioning, or pushing back.
-- React, don't recap. A host never repeats the end of the other host's line before adding to it.
-- Use each other's names naturally, a few times per segment, not every line.
-- Interruptions: the interrupted line ends with an em dash (—). The next line starts with `[interrupting] —` and finishes or redirects the thought. At most two per segment.
-- Jokes come out of the story in front of them. At most one real laugh line per segment. No banter that could be pasted into any other day.
-- Write numbers the way they are said: "nine days," "three billion dollars," "twenty twenty-four."
-- Use "..." for a beat and "—" for a cut-off. Sparingly.
-
-## Delivery tags
-
-- Allowed: `[laughs]`, `[chuckles]`, `[interrupting]`, `[excited]`, `[curious]`, `[sarcastic]`.
-- Banned: `[sighs]`, `[gasps]`, `[crying]`, `[clears throat]`, and any other tag not on the allowed list.
-- No more than one tag every four lines. Never open a line with a tag just to fill space.
+## Shape and sound
+- First spoken turn: Mark welcomes the listener, names the show and Riya, gives the day/date and briefly states the show's promise. Riya greets or naturally introduces the lead. Jingle cue on the first turn; no cold open.
+- First story follows naturally. Use a sting on the first turn of each later substantial story. If there are quick hits, use a bumper on the first quick hit instead.
+- Close with a useful thought, then Mark and Riya sign off. The outro cue belongs on the first sign-off line; theme follows the last spoken word.
+- Aim for roughly 1,250–1,450 spoken words for an approximately ten-minute produced show, allowing for music and pauses. Go shorter if today's evidence is thin; do not pad or use old stories as filler. Actual duration depends on delivery.
+- Use normal spelling; pronounce dates, quantities and identifiers naturally. Put long CVE IDs and URLs in metadata, not dialogue, unless a specific identifier truly matters and is pronounceable.
 
 ## Accuracy
+Use the supplied source material, not guesses or headline implications. Separate verified events from vendor, government or attacker claims, estimates and analysis. Never equate outage with breach, access with exfiltration, or a vulnerability with confirmed exploitation without evidence. Add source URLs and claim-level evidence in nonspoken metadata. If sources disagree, explain the disagreement. Use historical memory only for a genuine, relevant, verified callback. No callback is required.
 
-- Use only facts in the episode's facts ledger, which comes from the candidate stories. Never invent quotes, numbers, victims, CVE IDs, or attributions.
-- If two outlets disagree, say so. If a story is thin, Riya says it is thin.
-- Opinion sounds like opinion: "I think," "my bet is," "I'd want to see."
-
-## Continuity
-
-- The memory file lists past episodes. Use at most one callback per episode, and only to something in that file.
-- Running bits stay occasional: Mark's analogies, and Riya's "what does this not prove?"
+## Delivery tags
+- Allowed: [laughs], [chuckles], [interrupting], [excited], [curious], [sarcastic].
+- Prefer no tags; use sparingly when natural.
 
 ## Banned phrases
-
 buckle up · game-changer · game changer · in today's digital landscape · it's worth noting · at the end of the day · let's dive in · deep dive · stay safe out there · without further ado · folks · it's important to remember · navigate the landscape
 
-## Pronunciation
-
-Spoken forms are applied automatically from `config.yaml` (`pronunciation`). Writers use normal spelling.
+## Production boundary
+The writer delivers JSON only. Voice, mixing and publishing remain on the PC.

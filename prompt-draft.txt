@@ -1,0 +1,1 @@
+Historical draft retired by the editorial redesign. Use prompt.txt and BIBLE.md; use editor.txt for the separate review. Older wording remains available in Git history.

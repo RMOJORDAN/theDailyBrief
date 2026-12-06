@@ -1,0 +1,20 @@
+[
+  {
+    "date": "2026-12-05",
+    "title": "Morning Brief for Saturday, December 5",
+    "summary": "Unreleased-model tests at OpenAI and Anthropic found longstanding weaknesses in some internet cryptography, Cisco Talos mapped an AI-assisted scanning operation from an exposed server, and Microsoft traced a Python RAT to tampered SoftwareOK updaters.",
+    "stories": [
+      "Joint statement from OpenAI and Anthropic on recent advances in cryptography",
+      "NSA Urging Rapid Transition to Post-Quantum Cryptography",
+      "Countering AI with AI: Reconstructing UAT-10147\u2019s observed operational attack chain",
+      "The Good Chocolate",
+      "Unpacking the SoftwareOK attack chain: A Python RAT and native backdoor",
+      "CISA Adds Three Known Exploited Vulnerabilities to Catalog",
+      "Lawmakers Probe Data Security at ID Verification Firms"
+    ],
+    "memorable": [
+      "A target list is not a victim list.",
+      "A Monday change stops the additions. It does not drain the pile."
+    ]
+  }
+]
