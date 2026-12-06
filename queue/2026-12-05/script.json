@@ -1,0 +1,49 @@
+{
+  "title": "Morning Brief for Saturday, December 5",
+  "summary": "The American Bar Association's website is still down after what the group calls AI-powered malicious activity, and The Record says the outage is not yet a proven breach.",
+  "rundown": [
+    "Cold open: the American Bar Association site has been down since November twenty-fourth",
+    "Intro",
+    "Segment 1: ABA website outage (angle: a wave of AI-powered attacks, or a label that does not prove a breach)",
+    "Takeaway"
+  ],
+  "callback": "none",
+  "facts": [
+    {"fact": "The American Bar Association website has been disabled since November 24.", "source": "The Record"},
+    {"fact": "The landing page said the site was unavailable because of a high volume of AI-powered malicious activity.", "source": "The Record"},
+    {"fact": "The association said it would not have a definitive time frame until remediation and testing are completed.", "source": "The Record"},
+    {"fact": "The site is used to renew memberships for 150,000 paying members, and that service is suspended until the site is restored.", "source": "The Record"},
+    {"fact": "The association said other sites have confronted similar incidents, including the U.K. Department for Work and Pensions and the government of Canada.", "source": "The Record"},
+    {"fact": "The Record describes the ABA as the latest in a wave of AI-powered outages.", "source": "The Record"},
+    {"fact": "A spokesperson declined to say whether sensitive information was breached or whether there was a ransom demand.", "source": "The Record"}
+  ],
+  "sources": [
+    {
+      "name": "The Record",
+      "title": "American Bar Association: ‘AI-powered malicious activity’ has kept website down for 10 days",
+      "url": "https://therecord.media/american-bar-extended-website-outage-ai-attacks"
+    }
+  ],
+  "memorable": [
+    "AI-powered is a label. It does not say what failed."
+  ],
+  "turns": [
+    {"speaker": "mark", "text": "The American Bar Association's website has been down since November twenty-fourth."},
+    {"speaker": "riya", "text": "The Record says the page blames a high volume of AI-powered malicious activity."},
+    {"speaker": "mark", "cue": "jingle", "text": "Good morning, and welcome to the Morning Brief. I'm Mark, with Riya. It's Saturday, December fifth."},
+    {"speaker": "riya", "text": "Good morning. One story, and they still will not give a return date."},
+    {"speaker": "mark", "text": "The Record says that date waits until remediation and testing finish."},
+    {"speaker": "riya", "text": "So renewals stay suspended. The Record says one hundred fifty thousand paying members use that site to renew."},
+    {"speaker": "mark", "text": "The Record says the association pointed to similar incidents at other organizations."},
+    {"speaker": "riya", "text": "The Record names the U.K. Department for Work and Pensions and the government of Canada."},
+    {"speaker": "mark", "text": "The Record calls this a wave of AI-powered outages."},
+    {"speaker": "riya", "text": "The Record chose that word, Mark. The statement never says what failed."},
+    {"speaker": "mark", "text": "A spokesperson declined to tell The Record whether data was stolen."},
+    {"speaker": "riya", "text": "The spokesperson also declined to say whether anyone demanded a ransom."},
+    {"speaker": "mark", "text": "On Monday I would move renewals off that site until it returns."},
+    {"speaker": "riya", "text": "And I would not call it a breach. The Record does not show one."},
+    {"speaker": "mark", "cue": "outro", "text": "That's the Morning Brief. I'm Mark."},
+    {"speaker": "riya", "text": "And I'm Riya."},
+    {"speaker": "mark", "text": "See you next time."}
+  ]
+}
