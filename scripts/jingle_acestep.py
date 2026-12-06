@@ -66,6 +66,15 @@ SETTINGS = {
     # The turbo model is tuned for 8 steps; more steps muffle it.
     "inference_steps": 8,
     "shift": 3.0,
+    # DCW strengths copied from the settings of the earlier good songs. The API's own
+    # defaults push the low band harder and dull the top end.
+    "dcw_enabled": True,
+    "dcw_mode": "double",
+    "dcw_scaler": 0.02,
+    "dcw_high_scaler": 0.06,
+    # One-pass decode. The API's default splits the audio into chunks to save memory,
+    # which dulls the top end.
+    "use_tiled_decode": False,
     "audio_format": "wav",
 }
 
