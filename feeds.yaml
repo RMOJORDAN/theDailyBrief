@@ -1,4 +1,5 @@
-# High-signal sources only. The writer may use a story only if it appears here.
+# Starting sources for automated discovery; cloud writers may verify additional credible sources.
+# A feed entry is a candidate, not an endorsement or a guaranteed episode slot.
 # A dead feed is skipped. It does not fail the morning.
 
 cyber:
@@ -14,12 +15,18 @@ cyber:
     url: https://www.microsoft.com/en-us/security/blog/feed/
   - name: CISA advisories
     url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+  - name: BleepingComputer
+    url: https://www.bleepingcomputer.com/feed/
+  - name: SecurityWeek
+    url: https://www.securityweek.com/feed/
   - name: The Record
     url: https://therecord.media/feed
   - name: Ars Technica Security
     url: https://feeds.arstechnica.com/arstechnica/security
 
 ai:
+  - name: TechCrunch AI
+    url: https://techcrunch.com/category/artificial-intelligence/feed/
   - name: OpenAI News
     url: https://openai.com/news/rss.xml
   - name: Google AI Blog
