@@ -18,7 +18,7 @@ Choose two to four substantial stories according to their strength, not a quota;
 ## Shape and sound
 - First spoken turn: Mark gives a brief warm greeting, identifies himself and the Morning Brief, and offers a specific news hook (roughly 15–25 words, no cue). Then the short opening theme plays: put `cue: jingle` on the SECOND spoken turn, which resumes with the day/date and co-host introduction. Riya greets naturally and moves into the lead. Do not repeat the welcome verbatim. Keep the entire opening brisk; avoid stock slogans and exaggerated alarm.
 - First story follows naturally. Use a sting on the first turn of each later substantial story. If there are quick hits, use a bumper on the first quick hit instead.
-- Close with a useful thought, then Mark and Riya sign off. The outro cue belongs on the first sign-off line; theme follows the last spoken word.
+- Close with a useful thought, then Mark and Riya sign off. The outro cue belongs on the first sign-off line; theme ducks under the final words and rises after the last spoken word.
 - Aim for roughly 1,250–1,450 spoken words for an approximately ten-minute produced show, allowing for music and pauses. Go shorter if today's evidence is thin; do not pad or use old stories as filler. Actual duration depends on delivery.
 - Use normal spelling; pronounce dates, quantities and identifiers naturally. Put long CVE IDs and URLs in metadata, not dialogue, unless a specific identifier truly matters and is pronounceable.
 
