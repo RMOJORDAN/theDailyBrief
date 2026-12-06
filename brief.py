@@ -168,8 +168,10 @@ def check_script(script: dict) -> tuple[list[str], list[str]]:
         spoken = sum(len(TAG.sub("", str(t.get("text", ""))).split()) for t in turns)
         if not 1250 <= spoken <= 1450:
             warnings.append(f"{spoken} spoken words; target 1,250–1,450 for roughly ten minutes, shorter if evidence is thin")
-        if turns[0].get("cue") != "jingle":
-            warnings.append("new format starts with a jingle on the first turn")
+        if len(turns) < 2 or turns[0].get("cue") is not None or turns[1].get("cue") != "jingle":
+            warnings.append("broadcast format: short uncued opening, then jingle cue on second turn (older episodes still supported)")
+        elif len(TAG.sub("", str(turns[0].get("text", ""))).split()) > 30:
+            warnings.append("opening before jingle is longer than 30 words")
         if not any(t.get("cue") == "outro" for t in turns):
             warnings.append("missing sign-off outro cue")
     return errors, warnings
@@ -283,7 +285,7 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         length = _seconds(clean)
         if cue == "jingle" and theme:
             parts.append(_under_music(work / f"intro-{index:02d}.wav", clean, length, 0.0,
-                                      _audible_end(theme), False, audio))
+                                      min(_audible_end(theme), float(audio.get("intro_max_s", 11))), False, audio))
         elif cue == "outro" and theme:
             end = _audible_end(theme)
             start = max(0.0, end - tail)
@@ -294,7 +296,11 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
             if cue_file is not None and cue_file.exists():
                 leveled = work / f"cue-{index:02d}.wav"
                 gain = _gain_to(cue_file, float(audio.get("cue_lufs", -18)))
-                _ffmpeg("-i", str(cue_file), "-af", f"volume={gain}dB,{SAME}", str(leveled))
+                cue_length = min(_audible_end(cue_file), float(audio.get(f"{cue}_max_s", 3)))
+                fade = min(0.2, cue_length / 2)
+                _ffmpeg("-i", str(cue_file), "-af",
+                        f"atrim=duration={cue_length},asetpts=PTS-STARTPTS,volume={gain}dB,"
+                        f"afade=t=out:st={cue_length - fade}:d={fade},{SAME}", str(leveled))
                 parts.append(leveled)
             parts.append(clean)
 
@@ -929,7 +935,8 @@ def take_script(day: str) -> Path:
         raise SystemExit(
             f"No script for {day} on the remote yet, so nothing was voiced."
         )
-    newest = max(
+    preferred = f"refs/remotes/origin/production/chatgpt-{day}"
+    newest = preferred if preferred in found else max(
         found,
         key=lambda ref: subprocess.run(
             ["git", "log", "-1", "--format=%ct", ref], cwd=ROOT, capture_output=True, text=True,
@@ -944,6 +951,10 @@ def take_script(day: str) -> Path:
 
 def produce(day: str) -> None:
     """Voice, mix, and publish a script the morning writer already delivered. Does not write one."""
+    # A retry must not spend credits or replace an episode that is already public.
+    if (OUT / "public" / "episodes" / f"{day}.mp3").exists():
+        print(f"Episode {day} already published; skipping automatic production.")
+        return
     queued = take_script(day)
     folder = day_dir(day)
     folder.mkdir(parents=True, exist_ok=True)

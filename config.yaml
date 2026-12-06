@@ -69,8 +69,11 @@ audio:
   # Show music: assets/theme.flac, assets/sting.wav, assets/bumper.wav.
   # Music level when it plays alone; the voice sits at -16.
   cue_lufs: -18
-  # Gap between the end of the theme and the first word. The theme plays until it finishes.
-  intro_gap_s: 0.6
+  # Trim opening music to this many seconds; fade out gracefully.
+  intro_max_s: 11
+  intro_gap_s: 0.35
+  sting_max_s: 2
+  bumper_max_s: 3
   # Seconds of the theme's ending, played after the sign-off.
   outro_tail_s: 9
   # Gap between the last word and the theme.

@@ -16,7 +16,7 @@ Write for the ear: contractions, familiar words, complete thoughts, varied turn 
 Choose two to four substantial stories according to their strength, not a quota; optional quick hits only if useful. Each story has a clear opening, enough context, a meaningful detail or mechanism where evidence supports it, then implications or uncertainty. Vary the order and depth as the story demands. No invented mechanisms, sweeping predictions or generic security advice for padding. Use specific practical implications where supported, distinguish recommendations from reported facts, and say what is unknown rather than guessing.
 
 ## Shape and sound
-- First spoken turn: Mark welcomes the listener, names the show and Riya, gives the day/date and briefly states the show's promise with a lively, inviting hook tied to today's actual news, not a generic mission statement. Riya greets or naturally introduces the lead. Put a specific, compelling development or contrast in the opening exchange; by thirty seconds a listener should know what today's lead is and why it matters. Avoid a stock slogan, generic show definition, exaggerated alarm, or promising stories not covered. Jingle cue on the first turn; no cold open.
+- First spoken turn: Mark gives a brief warm greeting, identifies himself and the Morning Brief, and offers a specific news hook (roughly 15–25 words, no cue). Then the short opening theme plays: put `cue: jingle` on the SECOND spoken turn, which resumes with the day/date and co-host introduction. Riya greets naturally and moves into the lead. Do not repeat the welcome verbatim. Keep the entire opening brisk; avoid stock slogans and exaggerated alarm.
 - First story follows naturally. Use a sting on the first turn of each later substantial story. If there are quick hits, use a bumper on the first quick hit instead.
 - Close with a useful thought, then Mark and Riya sign off. The outro cue belongs on the first sign-off line; theme follows the last spoken word.
 - Aim for roughly 1,250–1,450 spoken words for an approximately ten-minute produced show, allowing for music and pauses. Go shorter if today's evidence is thin; do not pad or use old stories as filler. Actual duration depends on delivery.
@@ -34,3 +34,6 @@ buckle up · game-changer · game changer · in today's digital landscape · it'
 
 ## Production boundary
 The writer delivers JSON only. Voice, mixing and publishing remain on the PC.
+
+## Editorial continuity and insight
+The listener should leave each main story with one concrete insight beyond the headline: a useful implication, an overlooked distinction, or a surprising mechanism. Tie it to verified evidence and label interpretation as such. Avoid ending every story with generic defensive advice. Vary the subject matter when competing stories are comparably strong, without quotas. Check published prior-day episode summaries and available scripts; do not treat unpublished drafts as history. Avoid repeating memorable jokes or examples from recent episodes unless a genuine callback is explicitly acknowledged. Never reuse style-demonstration lines as recurring catchphrases.
