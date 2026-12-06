@@ -185,7 +185,11 @@ def encode_mp3(folder: Path, wav_path: Path, bitrate: str) -> Path:
     return mp3_path
 
 
-SOUNDS = {"jingle": ROOT / "assets" / "jingle.mp3", "sting": ROOT / "assets" / "sting.mp3"}
+SOUNDS = {
+    "jingle": ROOT / "assets" / "jingle.flac",
+    "sting": ROOT / "assets" / "sting.mp3",
+    "outro": ROOT / "assets" / "outro.flac",
+}
 
 
 def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: str) -> Path:
@@ -196,8 +200,8 @@ def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: 
         if cue and SOUNDS[cue].exists():
             order.append(("cue", SOUNDS[cue]))
         order.append(("voice", wav))
-    if audio.get("jingle_at_end") and SOUNDS["jingle"].exists():
-        order.append(("cue", SOUNDS["jingle"]))
+    if audio.get("jingle_at_end") and SOUNDS["outro"].exists():
+        order.append(("cue", SOUNDS["outro"]))
 
     same = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"
     voice = ",".join(voice_filters() + ["loudnorm=I=-16:TP=-1.5:LRA=11"])
@@ -756,7 +760,10 @@ def remix(day: str) -> Path:
 
 
 def make_sounds() -> None:
-    """Generate the show jingle and segment sting once. Skips files that already exist."""
+    """Generate the segment sting with ElevenLabs once. Skips it if it exists.
+
+    The jingle and outro are cut from an ACE-Step take (scripts/jingle_acestep.py).
+    """
     def balance() -> int | None:
         try:
             sub = json.loads(_eleven_request("/user/subscription"))
@@ -767,26 +774,17 @@ def make_sounds() -> None:
     before = balance()
     if before is not None:
         print(f"Credits left: {before:,}")
-    SOUNDS["jingle"].parent.mkdir(parents=True, exist_ok=True)
-    if not SOUNDS["jingle"].exists():
-        SOUNDS["jingle"].write_bytes(_eleven_request("/music", {
-            "prompt": (
-                "Short, upbeat intro jingle for a daily cyber security news podcast. "
-                "Punchy modern drums, deep synth bass, bright electric piano stabs, confident and "
-                "energetic, polished like a morning news show. A warm vocal group sings "
-                "\"The Morning Brief\" once near the end, then a clean, tight button ending."
-            ),
-            "music_length_ms": 8000,
-        }))
-        print(f"wrote {SOUNDS['jingle']}")
+    SOUNDS["sting"].parent.mkdir(parents=True, exist_ok=True)
     if not SOUNDS["sting"].exists():
         SOUNDS["sting"].write_bytes(_eleven_request("/sound-generation", {
             "text": (
-                "Short podcast segment transition: a quick bright synth whoosh rising into a "
-                "soft clean digital chime. Modern tech news style. No voice."
+                "Crisp modern podcast segment transition: a quick clean synth swoosh that "
+                "resolves into a bright, punchy electric piano chord hit. High fidelity, "
+                "studio quality, upbeat news show, C major."
             ),
-            "duration_seconds": 1.5,
-            "prompt_influence": 0.5,
+            "duration_seconds": 2.0,
+            "prompt_influence": 0.6,
+            "model_id": "eleven_text_to_sound_v3",
         }))
         print(f"wrote {SOUNDS['sting']}")
     after = balance()
