@@ -121,8 +121,8 @@ def check_script(script: dict) -> tuple[list[str], list[str]]:
         text = str(turn.get("text") or "").strip()
         if turn.get("speaker") not in speakers:
             errors.append(f"line {number}: unknown speaker {turn.get('speaker')!r}")
-        if turn.get("cue") not in (None, "jingle", "sting"):
-            errors.append(f"line {number}: cue must be jingle or sting")
+        if turn.get("cue") not in (None, "jingle", "sting", "outro"):
+            errors.append(f"line {number}: cue must be jingle, sting, or outro")
         if not text:
             errors.append(f"line {number}: empty")
             continue
@@ -186,41 +186,105 @@ def encode_mp3(folder: Path, wav_path: Path, bitrate: str) -> Path:
 
 
 SOUNDS = {
-    "jingle": ROOT / "assets" / "jingle.flac",
+    "theme": ROOT / "assets" / "theme.flac",
     "sting": ROOT / "assets" / "sting.mp3",
-    "outro": ROOT / "assets" / "outro.flac",
 }
+SAME = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"
+
+
+def _ffmpeg(*args: str) -> str:
+    done = subprocess.run(["ffmpeg", "-y", "-hide_banner", *args], check=True, capture_output=True,
+                          text=True, encoding="utf-8", errors="replace")
+    return done.stderr
+
+
+def _seconds(path: Path) -> float:
+    import soundfile as sf
+    return sf.info(str(path)).duration
+
+
+def _gain_to(path: Path, lufs: float) -> float:
+    """Static gain in dB that brings a file's integrated loudness to `lufs`."""
+    report = _ffmpeg("-i", str(path), "-af", "ebur128", "-f", "null", "-")
+    measured = float(re.findall(r"I:\s+(-?[\d.]+) LUFS", report)[-1])
+    return lufs - measured
+
+
+def _under_music(out: Path, voice: Path, voice_len: float, start: float, lead: float,
+                 tail: float, audio: dict) -> Path:
+    """Theme from `start`: alone for `lead` s, under the voice at bed level, then either
+    fading away (intro) or swelling back up for `tail` s after the last word (outro)."""
+    theme = SOUNDS["theme"]
+    gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
+    bed = 10 ** (float(audio.get("bed_db", -15)) / 20)
+    ramp = 0.8
+    down = lead if lead > 0 else -ramp
+    up = lead + voice_len if tail > 0 else 1e9
+    level = (
+        f"if(lt(t,{down}),1,if(lt(t,{down + ramp}),1-(1-{bed})*(t-{down})/{ramp},"
+        f"if(lt(t,{up}),{bed},if(lt(t,{up + ramp}),{bed}+(1-{bed})*(t-{up})/{ramp},1))))"
+    )
+    music = [f"atrim=start={start}", "asetpts=PTS-STARTPTS", f"volume={gain}dB",
+             f"volume='{level}':eval=frame"]
+    if tail > 0:
+        music.append("afade=t=in:d=0.5")
+    else:
+        fade = float(audio.get("bed_fade_s", 4))
+        music += [f"afade=t=out:st={lead + 1}:d={fade}", f"atrim=end={lead + 1 + fade}"]
+    delay = int(lead * 1000)
+    _ffmpeg("-i", str(voice), "-i", str(theme), "-filter_complex",
+            f"[1:a]{','.join(music)},{SAME}[m];[0:a]adelay={delay}|{delay},{SAME}[v];"
+            "[m][v]amix=inputs=2:duration=longest:normalize=0[out]",
+            "-map", "[out]", str(out))
+    return out
 
 
 def mix_episode(folder: Path, sections: list[tuple[str | None, Path]], bitrate: str) -> Path:
-    """Join voice sections with the jingle and stings. Speech cleanup touches only the voice."""
+    """Clean each voice section, lay the theme and stings around them, master to one MP3.
+
+    Cues: "jingle" = theme opens, then fades under the hosts; "sting" = transition before the
+    section; "outro" = theme comes in under the sign-off and plays out after the last word.
+    """
     audio = load_yaml(ROOT / "config.yaml")["audio"]
-    order: list[tuple[str, Path]] = []
-    for cue, wav in sections:
-        if cue and SOUNDS[cue].exists():
-            order.append(("cue", SOUNDS[cue]))
-        order.append(("voice", wav))
-    if audio.get("jingle_at_end") and SOUNDS["outro"].exists():
-        order.append(("cue", SOUNDS["outro"]))
+    work = folder / "mix"
+    work.mkdir(exist_ok=True)
+    voice_chain = ",".join(voice_filters() + ["loudnorm=I=-16:TP=-1.5:LRA=11", SAME])
+    theme = SOUNDS["theme"] if SOUNDS["theme"].exists() else None
+    tail = float(audio.get("outro_tail_s", 8))
 
-    same = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"
-    voice = ",".join(voice_filters() + ["loudnorm=I=-16:TP=-1.5:LRA=11"])
-    cue = f"loudnorm=I={float(audio.get('cue_lufs', -19))}:TP=-1.5"
-    graph = []
-    for index, (kind, _) in enumerate(order):
-        chain = voice if kind == "voice" else cue
-        graph.append(f"[{index}:a]{chain},{same}[a{index}]")
-    joined = "".join(f"[a{index}]" for index in range(len(order)))
-    graph.append(f"{joined}concat=n={len(order)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]")
+    parts: list[Path] = []
+    for index, (cue, wav) in enumerate(sections):
+        clean = work / f"voice-{index:02d}.wav"
+        _ffmpeg("-i", str(wav), "-af", voice_chain, str(clean))
+        length = _seconds(clean)
+        if cue == "jingle" and theme:
+            parts.append(_under_music(work / f"intro-{index:02d}.wav", clean, length, 0.0,
+                                      float(audio.get("intro_music_s", 10.5)), 0.0, audio))
+        elif cue == "outro" and theme:
+            start = max(0.0, _seconds(theme) - length - tail)
+            parts.append(_under_music(work / f"outro-{index:02d}.wav", clean, length, start,
+                                      0.0, tail, audio))
+        else:
+            if cue == "sting" and SOUNDS["sting"].exists():
+                sting = work / "sting.wav"
+                gain = _gain_to(SOUNDS["sting"], float(audio.get("cue_lufs", -18)))
+                _ffmpeg("-i", str(SOUNDS["sting"]), "-af", f"volume={gain}dB,{SAME}", str(sting))
+                parts.append(sting)
+            parts.append(clean)
 
+    if theme and audio.get("jingle_at_end") and not any(cue == "outro" for cue, _ in sections):
+        end = work / "theme-end.wav"
+        gain = _gain_to(theme, float(audio.get("cue_lufs", -18)))
+        _ffmpeg("-sseof", f"-{tail + 2}", "-i", str(theme), "-af",
+                f"volume={gain}dB,afade=t=in:d=0.3,{SAME}", str(end))
+        parts.append(end)
+
+    inputs = [arg for path in parts for arg in ("-i", str(path))]
+    joined = "".join(f"[{index}:a]" for index in range(len(parts)))
     mp3_path = folder / "episode.mp3"
-    inputs = [arg for _, path in order for arg in ("-i", str(path))]
-    subprocess.run(
-        ["ffmpeg", "-y", *inputs, "-filter_complex", ";".join(graph), "-map", "[out]",
-         "-codec:a", "libmp3lame", "-b:a", bitrate, str(mp3_path)],
-        check=True,
-        capture_output=True,
-    )
+    _ffmpeg(*inputs, "-filter_complex",
+            f"{joined}concat=n={len(parts)}:v=0:a=1,loudnorm=I=-16:TP=-1.5:LRA=11[out]",
+            "-map", "[out]", "-codec:a", "libmp3lame", "-b:a", bitrate, str(mp3_path))
     return mp3_path
 
 

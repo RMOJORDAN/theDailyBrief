@@ -58,9 +58,16 @@ audio:
   # Pauses longer than this (seconds) are shortened so turns pick up quickly.
   max_pause_s: 0.5
   mp3_bitrate: 128k
-  # assets/jingle.mp3 and assets/sting.mp3 (python brief.py make-sounds).
-  # Loudness of the jingle and sting; the voice sits at -16, so -19 is a little under it.
-  cue_lufs: -19
+  # Show music: assets/theme.flac (one full theme, everything is cut from it) and assets/sting.mp3.
+  # Music level when it plays alone; the voice sits at -16.
+  cue_lufs: -18
+  # Theme level under the hosts, relative to cue_lufs (podcasts sit beds 15-20 dB under speech).
+  bed_db: -15
+  # Seconds of theme before the hosts start, then how long it takes to fade away under them.
+  intro_music_s: 10.5
+  bed_fade_s: 4
+  # Seconds of theme after the last word of the sign-off.
+  outro_tail_s: 8
   jingle_at_end: true
 
 feed:

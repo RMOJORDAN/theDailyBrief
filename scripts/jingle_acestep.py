@@ -1,12 +1,19 @@
-"""Make jingle and sting candidates with the local ACE-Step API (free, runs on this GPU).
+"""Make Morning Brief theme candidates with the local ACE-Step API (free, runs on this GPU).
 
-Start the API first (ACE-Step-1.5 folder: uv run acestep-api, port 8001), then:
-    .venv\\Scripts\\python scripts\\jingle_acestep.py
-Candidates land in out/sounds/. Copy the one you like to assets/jingle.mp3 or assets/sting.mp3.
+One full theme per take; the intro, bed, outro, and stings are all cut from the chosen take,
+so the show has one consistent sound.
+
+Start the API first, from the ACE-Step-1.5 folder (turbo model, port 8001):
+    uv run acestep-api
+Then:
+    .venv\\Scripts\\python scripts\\jingle_acestep.py [takes]
+Takes land in out/sounds/ as WAV, each with a .json of the exact settings and seed.
+Copy the chosen one to assets/theme.flac (see PIPELINE.md).
 """
 
 import json
 import shutil
+import sys
 import time
 import urllib.request
 from pathlib import Path
@@ -15,27 +22,51 @@ from urllib.parse import parse_qs, unquote, urlparse
 API = "http://127.0.0.1:8001"
 OUT = Path(__file__).resolve().parent.parent / "out" / "sounds"
 
-STYLE = (
-    "upbeat modern pop news jingle, punchy drums, synth bass, bright electric piano, "
-    "confident and energetic, crisp, radio-ready, high fidelity"
+CAPTION = (
+    "Bright, confident modern pop-funk theme song for a daily tech and cyber security news "
+    "podcast. Punchy live drums with a crisp snare, tight synth bass, bright Rhodes electric "
+    "piano chords, clean funky guitar, sparkling synth brass stabs. Energetic mixed male and "
+    "female group vocals, clear English, catchy chant hook. Polished, wide, radio-ready "
+    "studio production."
 )
 
-# Vocals need room: generate 30 s and cut the best 8 to 10 s afterwards.
-TAKES = {
-    "jingle-sung": dict(
-        prompt=STYLE + ", powerful female and male pop vocals, clear English words, catchy hook",
-        lyrics=(
-            "[Intro]\n\n[Chorus]\nThe Morning Brief!\nThe Morning Brief!\n"
-            "Wake up, catch up, the Morning Brief!\n\n[Outro]\nThe Morning Brief!"
-        ),
-        duration=30,
-    ),
-    "jingle-instrumental": dict(prompt=STYLE, lyrics="[instrumental]", duration=15),
-    "sting": dict(
-        prompt="short bright synth riser into a clean electric piano hit, news transition",
-        lyrics="[instrumental]",
-        duration=5,
-    ),
+LYRICS = """[Intro - instrumental, punchy drums and brass]
+
+[Chorus - group vocals, anthemic]
+THE MORNING BRIEF!
+(Wake up, catch up)
+THE MORNING BRIEF!
+All you need before the day begins
+
+[Instrumental - bright synth brass break]
+
+[Chorus - group vocals, anthemic]
+THE MORNING BRIEF!
+(Wake up, catch up)
+THE MORNING BRIEF!
+
+[Outro - big final hit]
+The Morning Brief!
+"""
+
+SETTINGS = {
+    "task_type": "text2music",
+    "prompt": CAPTION,
+    "lyrics": LYRICS,
+    "vocal_language": "en",
+    # Short requests come out muddy; make a full piece and cut stings and the intro from it.
+    "audio_duration": 45,
+    "bpm": 118,
+    "key_scale": "C major",
+    "time_signature": "4",
+    # The language model plans the song (this is what makes the lyrics get sung), but it
+    # must not rewrite the caption.
+    "thinking": True,
+    "use_cot_caption": False,
+    # The turbo model is tuned for 8 steps; more steps muffle it.
+    "inference_steps": 8,
+    "shift": 3.0,
+    "audio_format": "wav",
 }
 
 
@@ -47,38 +78,34 @@ def post(path: str, payload: dict) -> dict:
         return json.loads(response.read())
 
 
-def generate(name: str, prompt: str, lyrics: str, duration: float, variants: int = 3) -> list[Path]:
-    task = post("/release_task", {
-        "prompt": prompt, "lyrics": lyrics, "audio_duration": duration, "bpm": 120,
-        "key_scale": "C major", "vocal_language": "en", "seed": -1, "use_random_seed": True,
-        "batch_size": variants, "audio_format": "mp3", "task_type": "text2music",
-        # The language model plans the song and is what makes the lyrics get sung.
-        # The turbo model is tuned for 8 steps; more steps muffle it.
-        "thinking": True, "inference_steps": 8,
-    })["data"]["task_id"]
+def generate(take: int) -> Path:
+    task = post("/release_task", {**SETTINGS, "use_random_seed": True, "batch_size": 1})["data"]["task_id"]
     while True:
-        time.sleep(3)
+        time.sleep(5)
         result = post("/query_result", {"task_id_list": [task]})["data"][0]
         if result["status"] >= 3:
-            raise SystemExit(f"{name} failed: {result.get('progress_text')}")
+            raise SystemExit(f"take {take} failed: {result.get('progress_text')}")
         items = json.loads(result["result"]) if result.get("result") else []
         if items and all(item.get("stage") == "succeeded" for item in items):
             break
-    saved = []
-    for index, item in enumerate(items, start=1):
-        query = parse_qs(urlparse(item["file"]).query)
-        source = Path(unquote(query["path"][0])) if "path" in query else Path(item["file"])
-        dest = OUT / f"{name}-{index}.mp3"
-        shutil.copyfile(source, dest)
-        saved.append(dest)
-        print(dest)
-    return saved
+    item = items[0]
+    query = parse_qs(urlparse(item["file"]).query)
+    source = Path(unquote(query["path"][0])) if "path" in query else Path(item["file"])
+    stamp = time.strftime("%m%d-%H%M")
+    dest = OUT / f"theme-{stamp}-{take}.wav"
+    shutil.copyfile(source, dest)
+    record = {"settings": SETTINGS, "seed": item.get("seed_value"), "dit_model": item.get("dit_model"),
+              "lm_model": item.get("lm_model"), "metas": item.get("metas"),
+              "generation_info": item.get("generation_info")}
+    dest.with_suffix(".json").write_text(json.dumps(record, indent=2), encoding="utf-8")
+    print(dest, item.get("dit_model"), f"seed {item.get('seed_value')}", flush=True)
+    return dest
 
 
 def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
-    for name, take in TAKES.items():
-        generate(name, **take)
+    for take in range(1, int(sys.argv[1]) + 1 if len(sys.argv) > 1 else 5):
+        generate(take)
 
 
 if __name__ == "__main__":

@@ -52,4 +52,4 @@ Output only this JSON, with nothing around it:
 
 speaker is only "mark" or "riya".
 
-Sound cues: add "cue": "jingle" to the first intro line (right after the cold open), and "cue": "sting" to the first line of each segment after the first and to the first line of quick hits. Example: {"speaker": "riya", "cue": "sting", "text": "..."}. No other cue values.
+Sound cues: add "cue": "jingle" to the first intro line (right after the cold open), "cue": "sting" to the first line of each segment after the first and to the first line of quick hits, and "cue": "outro" to the first sign-off line ("That's the Morning Brief..."). Example: {"speaker": "riya", "cue": "sting", "text": "..."}. No other cue values.
