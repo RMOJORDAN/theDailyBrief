@@ -525,9 +525,15 @@ def publish(day: str) -> Path:
     shutil.copyfile(mp3, target)
 
     cover_src = ROOT / feed_cfg.get("cover", "assets/cover.jpg")
+    cover_name = "cover.jpg"
     if cover_src.exists():
-        cover_dest = public / "cover.jpg"
-        shutil.copyfile(cover_src, cover_dest)
+        shutil.copyfile(cover_src, public / "cover.jpg")
+        # A new filename makes Apple and Spotify fetch the art instead of a cached cover.
+        cover_name = f"cover-{int(cover_src.stat().st_mtime)}.jpg"
+        shutil.copyfile(cover_src, public / cover_name)
+        for old_cover in public.glob("cover-*.jpg"):
+            if old_cover.name != cover_name:
+                old_cover.unlink()
 
     catalog_path = public / "catalog.json"
     catalog = json.loads(catalog_path.read_text(encoding="utf-8")) if catalog_path.exists() else []
@@ -590,7 +596,7 @@ def publish(day: str) -> Path:
     language = xml_escape.escape(feed_cfg.get("language", "en-us"))
     email = xml_escape.escape(feed_cfg.get("email", ""))
     explicit = feed_cfg.get("explicit", "false")
-    cover_url = f"{base}/cover.jpg"
+    cover_url = f"{base}/{cover_name}"
     rss = (
         "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n"
         "<rss version=\"2.0\" "
