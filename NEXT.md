@@ -12,4 +12,4 @@ See `VOICES.md`. Priority: Dia2 → Qwen3-TTS → CosyVoice3 → Sesame (if appr
 ## Pipeline
 
 See `PIPELINE.md`. Command sketch: `python brief.py run`  
-Still to wire: LLM script writer, Dia2/Qwen speak, episode art, Cursor Automation schedule.
+Still to wire: LLM script writer, Dia2/Qwen speak, episode art. The Monday, Wednesday, and Friday clocks are in `PIPELINE.md`.

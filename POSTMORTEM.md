@@ -34,7 +34,7 @@ One evening test of the two-step morning. A Cursor cloud agent wrote the script.
 
 - Model for the daily cloud run: High Fast is selectable (Cloud Agents, Default Model, hover "Grok 4.7 High Fast", set Fast and effort). Fast bills at twice the token rate and is the faster tier. Extra high bills the same per token as High and thinks longer. A coding benchmark averaged 28.5 minutes at extra high and 25.4 minutes at High. Nothing published says what Fast would do to this 31-minute writing run. Keep extra high if the script quality mattered more than the clock. Use High Fast only if a measured rerun is actually shorter.
 - Leave at least 40 minutes between the cloud start and the PC task. This test needed 31 minutes plus a few minutes of spin-up.
-- Daily shape, once the times are chosen: cloud run around 5:00 AM, PC `produce` around 6:30 AM. Neither is scheduled yet. The 6:30 note in `PIPELINE.md` is still only a note.
+- The clocks chosen after this December 5 note are in `PIPELINE.md`: the cloud writer at 4:00 a.m. Central and PC production at 5:00 a.m., Monday, Wednesday, and Friday.
 - Episode art stays a later stage. The feed already uses `assets/cover.jpg`.
 - Spotify for Creators already shows the December 5 episode as published. Apple Podcasts Connect, as of 8:28 PM, still listed only December 2. Apple polls on its own and also has Refresh Feed on the show page. The listener Spotify app cannot subscribe from the feed URL. Use the Share button on the Creators page, then Follow.
 

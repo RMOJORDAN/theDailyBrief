@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Task version="1.3" xmlns="http://schemas.microsoft.com/windows/2004/02/mit/task">
   <RegistrationInfo>
-    <Description>Every five minutes, check the Morning Brief Docker engine, feed, tunnel, and public RSS. Restart only the Morning Brief containers, with a cooldown. Never voices audio.</Description>
+    <Description>Every 15 minutes, check the Morning Brief Docker engine, feed, tunnel, and public RSS. Restart only a stopped or disconnected Morning Brief container, with a cooldown. Never voices audio.</Description>
     <URI>\MorningBrief-Watchdog</URI>
   </RegistrationInfo>
   <Principals>
@@ -13,7 +13,7 @@
   <Settings>
     <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
     <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
-    <ExecutionTimeLimit>PT4M</ExecutionTimeLimit>
+    <ExecutionTimeLimit>PT8M</ExecutionTimeLimit>
     <MultipleInstancesPolicy>IgnoreNew</MultipleInstancesPolicy>
     <StartWhenAvailable>true</StartWhenAvailable>
     <IdleSettings>
@@ -26,7 +26,7 @@
     <CalendarTrigger>
       <StartBoundary>2026-12-07T07:40:00-06:00</StartBoundary>
       <Repetition>
-        <Interval>PT5M</Interval>
+        <Interval>PT15M</Interval>
         <Duration>P1D</Duration>
         <StopAtDurationEnd>false</StopAtDurationEnd>
       </Repetition>

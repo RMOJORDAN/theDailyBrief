@@ -14,8 +14,8 @@
 | Layer | Role |
 |-------|------|
 | **This PC (Docker + `brief.py`)** | Must own TTS + RSS. GPU + tunnel live here. |
-| **Cloud writer (4:00 a.m. Central, Monday / Wednesday / Friday)** | Writes and validates the script, commits it to GitHub. This clock is still the user's to switch. |
-| **Windows Task Scheduler** | `MorningBrief-Produce` at 5:00 a.m. Central on Monday, Wednesday, and Friday. `MorningBrief-Watchdog` every five minutes. |
+| **Cloud writer (4:00 a.m. Central, Monday / Wednesday / Friday)** | Writes and validates the V3.4 script and commits it to GitHub. This schedule is already configured. |
+| **Windows Task Scheduler** | `MorningBrief-Produce` at 5:00 a.m. Central on Monday, Wednesday, and Friday. `MorningBrief-Watchdog` every 15 minutes, all week. |
 
 The ChatGPT automation is the writing orchestration layer.
 The render still happens locally — same as ComfyUI / CapCut on this box.
@@ -25,7 +25,7 @@ The render still happens locally — same as ComfyUI / CapCut on this box.
 1. A ChatGPT automation, running in the cloud, writes `queue/<date>/script.json` and pushes a branch. It does not voice or publish. The ElevenLabs key never leaves this PC.
 2. This PC is already on for the feed. `MorningBrief-Produce` runs `brief.py produce` at 5:00 a.m. Central on Monday, Wednesday, and Friday. It voices only after the feed is actually reachable. A missing script, a failed script check, or a feed that cannot be restored stops the run before ElevenLabs. An episode that is already published is left untouched.
 
-The cloud writer has to start at 4:00 a.m. on those same three days. A 5:00 a.m. writing run finishes after the PC has already looked for the script.
+The cloud writer runs at 4:00 a.m. Central on Monday, Wednesday, and Friday. Production runs at 5:00 a.m. on those same days.
 
 ## When the laptop is locked, signed out, or restarted
 
@@ -35,7 +35,7 @@ The cloud writer has to start at 4:00 a.m. on those same three days. A 5:00 a.m.
 
 The task definitions are in `scheduler/MorningBrief-Produce.xml` and `scheduler/MorningBrief-Watchdog.xml`. GitHub keeps the backup. Windows Task Scheduler on this PC is what actually runs them. Restore with `schtasks /Create /TN "\MorningBrief-Produce" /XML scheduler\MorningBrief-Produce.xml /F` and the same command for the watchdog file. If Task Scheduler rejects the file, save that copy as Unicode first.
 
-`MorningBrief-Watchdog` runs every five minutes while you are signed in, including when the screen is locked. It checks the Docker engine, the feed container, the tunnel container, and the public RSS feed. It restarts only a container that is stopped or unhealthy, and it will try at most three times before waiting fifteen minutes. A notice goes to `out/alerts.log` and a Windows balloon. The same failure is not announced again for six hours. A successful recovery is logged and not announced.
+`MorningBrief-Watchdog` runs every 15 minutes while you are signed in, including when the screen is locked. It checks the Docker engine, the feed container, the tunnel readiness port, and the public RSS feed. A stopped or unhealthy feed is restarted on its own. A stopped tunnel, or a tunnel whose readiness port says it is disconnected while the internet is up, is restarted on its own. A connected tunnel is left alone when the failure is an internet outage or a Cloudflare HTTP error. Recovery waits 90 seconds after a restart before trying that container again, tries at most three times, then waits 15 minutes. The watchdog and production share one lock, so they cannot restart the same container at the same time. A notice goes to `out/alerts.log` and a Windows balloon. Each failure type has its own six-hour cooldown. A successful recovery is logged and not announced.
 
 ## Writing-only test
 
