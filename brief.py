@@ -990,11 +990,23 @@ def produce(day: str) -> None:
     if (OUT / "public" / "episodes" / f"{day}.mp3").exists():
         print(f"Episode {day} already published; skipping automatic production.")
         return
-    queued = take_script(day)
+    from infra import ensure_serving, notify
+
+    try:
+        queued = take_script(day)
+    except SystemExit as exc:
+        notify("produce:script", f"Morning Brief did not produce {day}: {exc}")
+        raise
     folder = day_dir(day)
     folder.mkdir(parents=True, exist_ok=True)
     shutil.copyfile(queued, folder / "script.json")
-    check(day)
+    try:
+        check(day)
+    except SystemExit as exc:
+        notify("produce:script", f"Morning Brief did not produce {day}: the script failed its check.")
+        raise
+    # The public feed has to be answerable before any voice credit is spent.
+    ensure_serving(purpose="produce")
     speak_auto(day)
     publish(day)
     remember(day)

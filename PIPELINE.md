@@ -14,8 +14,8 @@
 | Layer | Role |
 |-------|------|
 | **This PC (Docker + `brief.py`)** | Must own TTS + RSS. GPU + tunnel live here. |
-| **ChatGPT Automation (5 AM Central)** | Writes and validates the daily script in the cloud, commits it to GitHub. |
-| **Windows Task Scheduler** | PC production via `brief.py produce` after the writing test is accepted; no schedule change in this redesign. |
+| **Cloud writer (4:00 a.m. Central, Monday / Wednesday / Friday)** | Writes and validates the script, commits it to GitHub. This clock is still the user's to switch. |
+| **Windows Task Scheduler** | `MorningBrief-Produce` at 5:00 a.m. Central on Monday, Wednesday, and Friday. `MorningBrief-Watchdog` every five minutes. |
 
 The ChatGPT automation is the writing orchestration layer.
 The render still happens locally — same as ComfyUI / CapCut on this box.
@@ -23,7 +23,19 @@ The render still happens locally — same as ComfyUI / CapCut on this box.
 ## A morning, in two steps
 
 1. A ChatGPT automation, running in the cloud, writes `queue/<date>/script.json` and pushes a branch. It does not voice or publish. The ElevenLabs key never leaves this PC.
-2. This PC is already on for the feed. A scheduled task runs `brief.py produce`, which takes that script, voices it, mixes it, and publishes it. If the script has not arrived, it stops before any credits are spent.
+2. This PC is already on for the feed. `MorningBrief-Produce` runs `brief.py produce` at 5:00 a.m. Central on Monday, Wednesday, and Friday. It voices only after the feed is actually reachable. A missing script, a failed script check, or a feed that cannot be restored stops the run before ElevenLabs. An episode that is already published is left untouched.
+
+The cloud writer has to start at 4:00 a.m. on those same three days. A 5:00 a.m. writing run finishes after the PC has already looked for the script.
+
+## When the laptop is locked, signed out, or restarted
+
+- **Locked.** Docker, the feed, the tunnel, the watchdog, and the 5:00 a.m. job keep running. This power plan is set never to sleep, so locking the screen overnight does not stop the feed.
+- **Signed out.** Docker Desktop runs in the signed-in session. Signing out stops the feed and both scheduled tasks. They do not run again until you sign in.
+- **Restarted.** Docker Desktop is set to start when you sign in (`AutoStart` in Docker's settings). The feed and tunnel are `restart: unless-stopped`, so they come back with the engine. That startup setting has not been proven by a reboot. The watchdog, once the session is signed in, starts Docker and those two containers if they are down. It never touches any other container.
+
+The task definitions are in `scheduler/MorningBrief-Produce.xml` and `scheduler/MorningBrief-Watchdog.xml`. GitHub keeps the backup. Windows Task Scheduler on this PC is what actually runs them. Restore with `schtasks /Create /TN "\MorningBrief-Produce" /XML scheduler\MorningBrief-Produce.xml /F` and the same command for the watchdog file. If Task Scheduler rejects the file, save that copy as Unicode first.
+
+`MorningBrief-Watchdog` runs every five minutes while you are signed in, including when the screen is locked. It checks the Docker engine, the feed container, the tunnel container, and the public RSS feed. It restarts only a container that is stopped or unhealthy, and it will try at most three times before waiting fifteen minutes. A notice goes to `out/alerts.log` and a Windows balloon. The same failure is not announced again for six hours. A successful recovery is logged and not announced.
 
 ## Writing-only test
 

@@ -12,6 +12,12 @@ services:
       - ./out:/app/out
       - ./local.yaml:/app/local.yaml
       - ./config.yaml:/app/config.yaml:ro
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8765/feed.xml', timeout=5).read(32)"]
+      interval: 30s
+      timeout: 8s
+      retries: 3
+      start_period: 20s
 
   tunnel:
     image: cloudflare/cloudflared:latest
@@ -19,6 +25,10 @@ services:
     restart: unless-stopped
     depends_on:
       - feed
-    command: tunnel --config /etc/cloudflared/config.yml run
+    # Metrics stay on localhost. /ready is 200 only when the tunnel is connected.
+    # The image has no shell, so the watchdog reads that port from the host.
+    command: ["--metrics", "0.0.0.0:20241", "tunnel", "--config", "/etc/cloudflared/config.yml", "run"]
+    ports:
+      - "127.0.0.1:20241:20241"
     volumes:
       - ./cloudflare:/etc/cloudflared:ro
