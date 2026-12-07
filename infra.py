@@ -344,7 +344,9 @@ def recover(actions: list[str]) -> list[str]:
                 notes.append("Docker Desktop did not become ready within 90 seconds")
             if engine_up() is True:
                 for name in (FEED, TUNNEL):
-                    notes.append(_restart(name))
+                    status, _ = container_state(name)
+                    if status in {"exited", "created", "dead"}:
+                        notes.append(_restart(name))
         elif action == "restart-feed":
             notes.append(_restart(FEED))
         elif action == "restart-tunnel":
@@ -378,8 +380,26 @@ def _guard(wait: float):
     try:
         import msvcrt
     except ImportError:
-        handle.close()
-        yield True
+        import fcntl
+        deadline = time.monotonic() + max(0, wait)
+        try:
+            while True:
+                try:
+                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    acquired = True
+                    break
+                except BlockingIOError:
+                    if time.monotonic() >= deadline:
+                        break
+                    time.sleep(0.2)
+            if acquired:
+                _held.depth = 1
+            yield acquired
+        finally:
+            if acquired:
+                _held.depth = 0
+                fcntl.flock(handle, fcntl.LOCK_UN)
+            handle.close()
         return
     try:
         while True:
@@ -482,14 +502,17 @@ def _allowed(state: dict) -> bool:
 
 
 def _blocks_production(report: dict, finding: dict) -> bool:
-    """External HTTP failures do not block voicing when the local feed and tunnel are up."""
-    if finding["actions"] or finding["kind"] in {"engine", "docker-timeout", "error"}:
-        return True
-    if not report.get("local_feed"):
-        return True
-    if report.get("tunnel_status") != "running":
-        return True
-    return False
+    """Voice credits require positively verified public and local RSS."""
+    return not (
+        finding["kind"] == "ok"
+        and not finding["actions"]
+        and report.get("engine") is True
+        and report.get("local_feed") is True
+        and report.get("public_feed") is True
+        and _public_status(report) == 200
+        and report.get("feed_status") == "running"
+        and report.get("tunnel_status") == "running"
+    )
 
 
 def _warming(report: dict, finding: dict) -> bool:
@@ -508,10 +531,7 @@ def ensure_serving(purpose: str = "watchdog", public_feed: str = PUBLIC_FEED) ->
             if not acquired:
                 _log(f"{purpose} skipped; another recovery holds the lock")
                 if purpose == "produce":
-                    report, finding = _classified(_safe_snapshot(public_feed), _load())
-                    if _blocks_production(report, finding):
-                        notify(finding["kind"], f"Morning Brief production waited for recovery. {finding['detail']}")
-                        raise SystemExit(f"Feed is not serving ({finding['detail']}). No audio was generated.")
+                    raise SystemExit("Infrastructure recovery is busy. No audio was generated.")
                 return {}
             return _ensure_locked(purpose, public_feed)
     except SystemExit:
@@ -545,7 +565,7 @@ def _ensure_locked(purpose: str, public_feed: str) -> dict:
             _log(f"{purpose} ok")
         else:
             _log(f"{purpose} {finding['kind']}: {finding['detail']}")
-            if finding["kind"] in {"internet", "cloudflare", "docker-timeout", "tunnel"}:
+            if purpose == "produce" or finding["kind"] != "starting":
                 notify(finding["kind"], f"Morning Brief {finding['kind']}: {finding['detail']}")
             if purpose == "produce" and _blocks_production(report, finding):
                 raise SystemExit(f"Feed is not serving ({finding['detail']}). No audio was generated.")
@@ -563,6 +583,8 @@ def _ensure_locked(purpose: str, public_feed: str) -> dict:
         if purpose == "produce":
             raise SystemExit("Infrastructure check timed out. No audio was generated.")
         return report
+    if int(state.get("attempts") or 0) >= MAX_ATTEMPTS:
+        state["attempts"] = 0
     state["attempts"] = int(state.get("attempts") or 0) + 1
     state["last_attempt"] = _now().isoformat()
     _mark_restarted(state, actions)
@@ -573,12 +595,12 @@ def _ensure_locked(purpose: str, public_feed: str) -> dict:
     while True:
         report = snapshot(public_feed)
         report, finding = _classified(report, state, honor_grace=False)
-        if not finding["actions"] or _warming(report, finding) or time.monotonic() >= deadline:
+        if finding["kind"] == "ok" or time.monotonic() >= deadline:
             break
         if time.monotonic() - started > RUN_BUDGET:
             break
         time.sleep(3)
-    if not finding["actions"]:
+    if finding["kind"] == "ok":
         state = _load()
         state["attempts"] = 0
         state["last_ok"] = _now().isoformat()
@@ -588,8 +610,10 @@ def _ensure_locked(purpose: str, public_feed: str) -> dict:
             raise SystemExit(f"Feed is not serving ({finding['detail']}). No audio was generated.")
     elif _warming(report, finding):
         _log(f"{purpose} started; waiting for the startup window. {finding['detail']}")
+        if purpose == "produce":
+            raise SystemExit("Infrastructure is still starting. No audio was generated.")
     else:
-        detail = "; ".join(notes) or reason
+        detail = finding["detail"] + "; " + ("; ".join(notes) or reason)
         notify(finding["kind"], f"Morning Brief could not be restored ({finding['kind']}). {detail}")
         if purpose == "produce":
             raise SystemExit(f"Feed is not serving ({detail}). No audio was generated.")
@@ -635,6 +659,15 @@ def decision_tests() -> None:
     assert waiting["actions"] == [] and waiting["kind"] == "starting"
     expired = {"restarted": {FEED: (_now() - timedelta(minutes=5)).isoformat()}}
     assert diagnose(dict(healthy, feed_status="exited", local_feed=False), expired)["actions"] == ["restart-feed"]
+    for bad in (
+        dict(healthy, public_feed=False, public_status=530),
+        dict(healthy, public_feed=False, public_status=0, internet=False),
+        dict(healthy, feed_health="starting", local_feed=False),
+        dict(healthy, tunnel_ready=503, internet=False),
+        dict(healthy, engine=None),
+    ):
+        assert _blocks_production(bad, diagnose(bad))
+    assert not _blocks_production(healthy, diagnose(healthy))
     print("decision tests passed")
 
 
@@ -721,6 +754,12 @@ def protection_tests() -> None:
             report = ensure_serving("watchdog")
             assert calls["recover"] == 0
             assert report["public_status"] == 530
+            try:
+                ensure_serving("produce")
+            except SystemExit as exc:
+                assert "No audio was generated." in str(exc)
+            else:
+                raise AssertionError("public outage must block production")
         finally:
             globals()["snapshot"] = original_snapshot
             globals()["recover"] = original_recover
