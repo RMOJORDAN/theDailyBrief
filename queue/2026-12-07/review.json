@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-07",
+  "prompt_commit": "1d4abd05bb4b47a98a791e291a359b1151db701c",
+  "word_count": 1360,
+  "turn_count": 43,
+  "source_count": 8,
+  "fact_count": 14,
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Trimmed greeting, introduced Exchange and each subsequent affected organization before mechanisms."
+    },
+    {
+      "item": 2,
+      "result": "pass",
+      "note": "Reopened Exchange team technical post, Transnet statement and Reuters update, Principal report and GL.iNet statement plus independent reporting; MSRC direct open failed but indexed full advisory and Exchange team corroborate. Distinguished temporary mitigation from update, recovery expectation from achieved recovery, and no identified customer impact from proof of no breach."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Shortened repetition and dense explanations; 1360 words."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Both hosts explain and react; no recycled jokes or unsupported callback given live RSS error."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Reconsidered competing headlines; prioritized active Exchange exploitation, operational port impact and fresh financial incident plus distinct GL.iNet responder-accountability angle. AI candidates older or duplicates."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Current main brief.py check --date 2026-12-07 printed Script passes, exit 0, no warnings; unused feedparser import stubbed because dependency unavailable, no change to checker. First turn 23 words uncued, jingle second, three stings, outro first sign-off."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-07",
+    "result": "Script passes.",
+    "errors": [],
+    "warnings": [],
+    "dependency_note": "feedparser import stubbed solely for check; checker code unchanged"
+  }
+}

@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-07",
+  "research_cutoff": "2026-12-07T04:00:00-06:00",
+  "prompt_commit": "1d4abd05bb4b47a98a791e291a359b1151db701c",
+  "method": "Broad web scan of cyber and AI reporting, primary advisories and company updates. RSS returned 530 twice; prior Sunday script and previously observed public feed used to avoid repeats, no spoken callback. Feed publishers searched via web rather than all RSS feeds individually.",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "maximum_score": 44,
+  "ranked_shortlist": [
+    {
+      "development": "Exchange zero-day",
+      "date": "2026-12-06",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: active exploitation and immediate operational decision.",
+      "source_urls": [
+        "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588",
+        "https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693",
+        "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+      ]
+    },
+    {
+      "development": "Transnet container terminal recovery",
+      "date": "2026-12-07",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Critical logistics and substantive early Monday recovery update; distinct physical consequence.",
+      "source_urls": [
+        "https://www.transnet.net/getFile.ashx?id=36220#page=1",
+        "https://www.marketscreener.com/news/south-africa-s-transnet-expects-full-port-terminal-operations-to-resume-after-cyberattack-ce7851d3d88bf325"
+      ]
+    },
+    {
+      "development": "OpenAI/Anthropic cryptography disclosure",
+      "date": "2026-12-05",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 40,
+      "decision": "skipped",
+      "rationale": "Prior memory already covers event; no distinct update verified.",
+      "source_urls": [
+        "https://apnews.com/article/bd8ee8d5cfe695f147b2acd85f62b592"
+      ]
+    },
+    {
+      "development": "GL.iNet response disclosure",
+      "date": "2026-12-04",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "selected",
+      "rationale": "Weekend coverage Dec 5 of new disclosure, distinct accountability insight; not a repeat.",
+      "source_urls": [
+        "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04",
+        "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+      ]
+    },
+    {
+      "development": "Principal Financial shutdown confirmation",
+      "date": "2026-12-06",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "selected",
+      "rationale": "New confirmation from company, American financial services outages; no evidence of data theft.",
+      "source_urls": [
+        "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+      ]
+    },
+    {
+      "development": "Mixpanel breach timeline",
+      "date": "2026-12-05",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Strong alternative but overlaps Sunday Pipedream credential and connected-service incident.",
+      "source_urls": [
+        "https://trust.mixpanel.com/updates"
+      ]
+    },
+    {
+      "development": "Linux Netfilter firewall bypass",
+      "date": "2026-12-03",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 35,
+      "decision": "skipped",
+      "rationale": "Original disclosure outside preferred window, no newer primary finding verified.",
+      "source_urls": [
+        "https://sec.okta.com/articles/2026/12/linux-kernel-netfilter-flaw-cve-2026-139281/"
+      ]
+    },
+    {
+      "development": "DeepSeek open-weight risk policy",
+      "date": "2026-12-03",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 35,
+      "decision": "skipped",
+      "rationale": "Original policy older; weekend removal reports unresolved, no confirmed new model decision.",
+      "source_urls": [
+        "https://fe-static.deepseek.com/chat/transparency/b1175a43248a48eecf814aea5f31a97ee12a229b3f11fc782d68e3d89424752e.pdf#page=2",
+        "https://www.neoteo.com/en/deepseeks-open-weight-policy-summary-reportedly-vanishes-from-its-site"
+      ]
+    },
+    {
+      "development": "WP Rocket exploitation",
+      "date": "2026-12-01",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 1,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Outside freshness window; no material new development verified.",
+      "source_urls": [
+        "https://www.securityweek.com/critical-wordpress-wp-rocket-vulnerability-exploited-days-after-patching//"
+      ]
+    },
+    {
+      "development": "DoorDash AI breach",
+      "date": "2026-12-06",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 31,
+      "decision": "skipped",
+      "rationale": "Weekend article repeats previously disclosed incident without substantial new facts.",
+      "source_urls": [
+        "https://www.foxnews.com/tech/doordash-data-breach-exposes-personal-info-ai-attack"
+      ]
+    }
+  ]
+}

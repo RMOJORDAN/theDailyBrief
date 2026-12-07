@@ -1,0 +1,310 @@
+{
+  "title": "Morning Brief for Monday, December 7",
+  "summary": "An actively exploited Exchange flaw, South African container-terminal recovery, Principal Financial's cyber incident and GL.iNet's unusual router remediation disclosure.",
+  "rundown": [
+    "Welcome and lead: Exchange emergency mitigation",
+    "Transnet port disruption and recovery",
+    "Principal Financial shutdown and customer impact",
+    "GL.iNet remote remediation and accountability",
+    "Sign-off"
+  ],
+  "callback": "none — live RSS returned HTTP 530; prior production script checked only to avoid repetition",
+  "facts": [
+    {
+      "fact": "December 6 disclosure; detected exploitation; crafted email opened in Outlook Web Access under required conditions can execute JavaScript in the browser.",
+      "source": "Microsoft Exchange Team",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "fact": "Microsoft describes potential mailbox reading and sending as the user; severity 9.3; no attacker account required.",
+      "source": "Microsoft Security Response Center",
+      "url": "https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693"
+    },
+    {
+      "fact": "On-premises Subscription Edition affected at all update levels; Exchange Online unaffected; Exchange 2016/2019 unsupported.",
+      "source": "Microsoft Exchange Team",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "fact": "Earlier mitigation also covers this flaw; automatic service available on eligible June 2026 or newer servers, manual option available, Health Checker verification recommended.",
+      "source": "Microsoft Exchange Team",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "fact": "Internet Explorer and Edge IE mode lack mitigation's required policy support; permanent update forthcoming.",
+      "source": "Microsoft Exchange Team",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "fact": "December 6 force majeure after Friday malware detection, isolation of NAVIS and interruption at five container terminals; independent Durban Gateway uses separate systems.",
+      "source": "Transnet Port Terminals",
+      "url": "https://www.transnet.net/getFile.ashx?id=36220#page=1"
+    },
+    {
+      "fact": "Company says threat contained, refrigerated containers prioritized, business continuity measures underway, latest assessment indicates no company data compromise.",
+      "source": "Transnet Port Terminals",
+      "url": "https://www.transnet.net/getFile.ashx?id=36220#page=1"
+    },
+    {
+      "fact": "December 7 Reuters report before cutoff: ports CEO expects five terminals fully operating by end Monday; Durban Pier 1 resumed; five vessels waiting at two Durban terminals; financial losses not yet estimated.",
+      "source": "Reuters",
+      "url": "https://www.marketscreener.com/news/south-africa-s-transnet-expects-full-port-terminal-operations-to-resume-after-cyberattack-ce7851d3d88bf325"
+    },
+    {
+      "fact": "Principal confirmed Sunday suspicious activity late December 2, precautionary shutdown; web, portal, app and call center disruption; mitigation, monitoring and phased restoration.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+    },
+    {
+      "fact": "Principal says investigation has not identified customer data or account impact; attack type and entry route not reported; delays may persist.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+    },
+    {
+      "fact": "GoodCloud remote management permissions issue allowed unauthorized commands; malware found on some routers and KVMs; cloud configuration corrected.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "December 4 update attributes certain dated outbound connections including reverse shells to company investigation and repair; apologized for incomplete communication.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "fact": "Independent researchers expressed concern about unencrypted connections; no evidence third parties intercepted or hijacked them.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+    },
+    {
+      "fact": "Some KVM cloud services enabled before account linking; recommends exact model firmware, credential rotation and clean firmware reinstall without settings if compromise suspected.",
+      "source": "GL.iNet",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Microsoft Exchange Team",
+      "title": "Addressing the Exchange Server December 2026 vulnerability CVE-2026-145693",
+      "url": "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+    },
+    {
+      "name": "Microsoft Security Response Center",
+      "title": "Microsoft Exchange Server Spoofing Vulnerability",
+      "url": "https://msrc.microsoft.com/update-guide/en-US/advisory/CVE-2026-145693"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Microsoft warns of Exchange Server zero-day exploited in attacks",
+      "url": "https://www.bleepingcomputer.com/news/microsoft/microsoft-warns-of-exchange-server-zero-day-exploited-in-attacks/"
+    },
+    {
+      "name": "Transnet Port Terminals",
+      "title": "Transnet Port Terminals declares force majeure following cybersecurity incident",
+      "url": "https://www.transnet.net/getFile.ashx?id=36220#page=1"
+    },
+    {
+      "name": "Reuters",
+      "title": "South Africa's Transnet expects full port terminal operations to resume after cyberattack",
+      "url": "https://www.marketscreener.com/news/south-africa-s-transnet-expects-full-port-terminal-operations-to-resume-after-cyberattack-ce7851d3d88bf325"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Principal Financial Group cyberattack forces systems offline",
+      "url": "https://www.bleepingcomputer.com/news/security/principal-financial-group-cyberattack-forces-systems-offline/"
+    },
+    {
+      "name": "GL.iNet",
+      "title": "GoodCloud Security Incident: Timeline and Update",
+      "url": "https://www.gl-inet.com/en-us/blogs/blog/goodcloud-security-incident-timeline-and-update-2026-12-04"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "GL.iNet admits using reverse shells on routers during breach response",
+      "url": "https://www.bleepingcomputer.com/news/security/glinet-admits-using-reverse-shells-on-routers-during-breach-response/"
+    }
+  ],
+  "memorable": [
+    "The protection being offered is not the permanent security update.",
+    "Running again isn't the same as clearing the backlog.",
+    "A good incident explanation should tell you not only what the attacker did, but also what the responder did."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "Good morning! I'm Mark, and this is the Morning Brief. Microsoft has an emergency response for an email vulnerability attackers are already exploiting."
+    },
+    {
+      "speaker": "mark",
+      "cue": "jingle",
+      "text": "It's Monday, December seventh, and Riya is here with me. Morning!"
+    },
+    {
+      "speaker": "riya",
+      "text": "Morning, Mark. If your organization runs its own email servers using Microsoft Exchange, there's something to check before the morning meetings start."
+    },
+    {
+      "speaker": "mark",
+      "text": "Exchange is Microsoft's system for managing business email and calendars. On Sunday, Microsoft disclosed a critical vulnerability in the version businesses host themselves. The company says attacks have already been detected."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the affected part is Outlook on the web, which is the interface people use to read their Exchange mailbox in a browser. An attacker can send a specially constructed email. If the recipient opens it in that web interface and the necessary interaction conditions are met, malicious JavaScript can run inside the browser session."
+    },
+    {
+      "speaker": "mark",
+      "text": "So this isn't necessarily somebody stealing your password and logging in from another country."
+    },
+    {
+      "speaker": "riya",
+      "text": "Right. Microsoft says an attacker could read or send messages as the user. A fraudulent request from a colleague's actual account can be much harder to recognize."
+    },
+    {
+      "speaker": "mark",
+      "text": "What about Microsoft three sixty-five email?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Exchange Online is not affected. Microsoft identifies the self-hosted Subscription Edition as affected at any update level. Older Exchange twenty sixteen and twenty nineteen releases are unsupported; Microsoft says to consider them permanently vulnerable."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's a rather unusual detail in the emergency response. Microsoft is bringing back a mitigation it used for a different Exchange vulnerability earlier this year."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. If that earlier protection is still in place, Microsoft says it also mitigates the new vulnerability. For Subscription Edition servers updated to June or later with the Emergency Mitigation Service running, the company has made the protection available automatically. There's also a manual option for environments that can't use that service."
+    },
+    {
+      "speaker": "mark",
+      "text": "The word automatically is reassuring. It's also the word that makes me want to open the monitoring dashboard."
+    },
+    {
+      "speaker": "riya",
+      "text": "And Microsoft specifically recommends checking the applied mitigations with its Exchange Health Checker. Also, the temporary defense relies on browser security features that Internet Explorer and Edge in Internet Explorer mode don't support. So an old browser configuration can undermine it."
+    },
+    {
+      "speaker": "mark",
+      "text": "A useful distinction for the morning change review: the protection being offered is not the permanent security update. Microsoft says it's still working on that. Verify the temporary protection now, and keep track of the future update rather than marking the issue closed."
+    },
+    {
+      "speaker": "riya",
+      "cue": "sting",
+      "text": "Now to South Africa. A cybersecurity incident has interrupted container operations at five terminals run by Transnet Port Terminals, part of the country's state-owned freight and logistics operator. On Sunday, the company declared force majeure, invoking contractual provisions for events outside its reasonable control."
+    },
+    {
+      "speaker": "mark",
+      "text": "Force majeure is a phrase you expect after a storm. Here, the consequences have moved beyond the computer room."
+    },
+    {
+      "speaker": "riya",
+      "text": "Transnet says it detected malicious software on Friday and isolated Navis, a terminal operating system that helps coordinate the movement and handling of containers. It says the threat was contained, but the decision to isolate the system still disrupted work at all five affected facilities."
+    },
+    {
+      "speaker": "mark",
+      "text": "What makes this particularly interesting is that a nearby terminal wasn't affected. Durban Gateway Terminal operates independently and uses a separate system."
+    },
+    {
+      "speaker": "riya",
+      "text": "Which gives us a real-world example of the value of independent infrastructure. We can't conclude that every kind of separation would have prevented the incident, but in this case the operator explicitly attributes that terminal's continued availability to its separate technology."
+    },
+    {
+      "speaker": "mark",
+      "text": "Imagine an incoming ship loaded with containers. The software coordinates which box goes where and in what order, while humans and cranes carry out the work."
+    },
+    {
+      "speaker": "riya",
+      "text": "And not all cargo can wait equally long. Transnet says it's giving priority to refrigerated containers as recovery progresses. That's a practical illustration of why a recovery plan needs to understand the business itself, not simply which computer is easiest to restart."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's some encouraging news this morning. Reuters reports that Transnet's ports chief expects the five affected terminals to be operating fully by the end of Monday. One terminal in Durban has resumed operations, but there were still vessels waiting at two Durban facilities."
+    },
+    {
+      "speaker": "riya",
+      "text": "An expectation, not a guarantee. And running again isn't the same as clearing the backlog. Even once the computers are back, there's still physical work to catch up on."
+    },
+    {
+      "speaker": "mark",
+      "text": "Transnet says its assessment so far suggests that company data wasn't compromised. We don't know the financial cost yet. But this is a good reminder that you can have a major operational cyber incident without confirmed data theft."
+    },
+    {
+      "speaker": "riya",
+      "cue": "sting",
+      "text": "Another example of that distinction comes from an American financial services company. Principal Financial Group, which provides retirement, insurance and investment services, confirmed on Sunday that it shut down its systems after detecting suspicious activity late on December second."
+    },
+    {
+      "speaker": "mark",
+      "text": "Customers had been experiencing disruptions for several days. The website, account portals, mobile app and call centers were affected, according to reporting by the cybersecurity news site BleepingComputer."
+    },
+    {
+      "speaker": "riya",
+      "text": "Principal told the outlet it took the systems offline as a precaution, has addressed the suspicious activity and is monitoring while restoring services. It also said its investigation hadn't uncovered any effect on customers' accounts or data."
+    },
+    {
+      "speaker": "mark",
+      "text": "For clarity, this isn't a statement that funds were stolen or retirement accounts accessed."
+    },
+    {
+      "speaker": "riya",
+      "text": "Nor is it a final guarantee. The company hasn't described the type of intrusion or the route in. The appropriate conclusion is that there's a confirmed security incident with significant service interruption and no customer data impact identified in the investigation so far."
+    },
+    {
+      "speaker": "mark",
+      "text": "If a customer needs urgent help with a retirement or insurance matter, the availability of a call center matters as much as the website."
+    },
+    {
+      "speaker": "riya",
+      "text": "Business continuity plans need to cover the other channels a customer turns to when the first fails. Principal says delays may persist. We shouldn't speculate about ransomware without evidence."
+    },
+    {
+      "speaker": "mark",
+      "cue": "sting",
+      "text": "And finally, a rather uncomfortable question about who should have access to the hardware in your home. Networking equipment maker GL.iNet has issued a detailed update about a November compromise of its remote management service, GoodCloud."
+    },
+    {
+      "speaker": "riya",
+      "text": "GoodCloud lets owners administer connected routers and remote keyboard, video and mouse devices. The latter let you work with a computer from somewhere else, even when you can't sit in front of it. GL.iNet says a mistake in access permissions in its cloud messaging system let unauthorized commands reach some devices, and malware was discovered."
+    },
+    {
+      "speaker": "mark",
+      "text": "But the new part of the story is that some suspicious connections customers noticed in their logs actually came from the manufacturer's own remediation work."
+    },
+    {
+      "speaker": "riya",
+      "text": "The company confirmed in its December fourth update that particular connections, including reverse shells, were part of its response. A reverse shell is a connection initiated by the device that allows someone at the other end to issue commands. Security responders and malicious actors can both use that technique."
+    },
+    {
+      "speaker": "mark",
+      "text": "And if you're monitoring your own router, you don't get a little notification saying, don't worry, this one's from the good guys."
+    },
+    {
+      "speaker": "riya",
+      "text": "The manufacturer apologized for not explaining the activity sooner. BleepingComputer reports that independent researchers raised concerns about the security of those connections, and the researchers say they have no evidence that someone else actually intercepted or took over those sessions."
+    },
+    {
+      "speaker": "mark",
+      "text": "The manufacturer's confirmation applies to specific connections and times. Not every suspicious connection can be written off as remediation."
+    },
+    {
+      "speaker": "riya",
+      "text": "There's another wrinkle. GL.iNet says some remote computer control devices have cloud services enabled even before an account is linked. So not having created an account isn't necessarily proof the device was never connected."
+    },
+    {
+      "speaker": "mark",
+      "text": "The company recommends installing current firmware for the exact model and changing potentially exposed credentials. Where compromise is suspected, it recommends reinstalling official firmware without retaining the old configuration. The broader lesson for manufacturers is to make emergency access visible and accountable to the people whose equipment they're fixing."
+    },
+    {
+      "speaker": "riya",
+      "text": "And for customers, a good incident explanation should tell you not only what the attacker did, but also what the responder did. Those are two very different things, even when the network logs look similar."
+    },
+    {
+      "speaker": "mark",
+      "cue": "outro",
+      "text": "That's the Morning Brief for Monday. I'm Mark. Thanks for making us part of your morning."
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Have a good start to the week. We'll see you next time."
+    }
+  ]
+}
