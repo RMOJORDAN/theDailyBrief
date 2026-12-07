@@ -15,3 +15,6 @@ Rewrite entire passages where necessary. Preserve strong lines, not the old stru
 Return only JSON:
 {"review":[{"item":1,"result":"pass","note":"Specific observation or change"}],"script":{...full revised script with same production fields...}}
 Use result "pass" for items that already work and "fixed" for those you repaired. If material is insufficient for a meaningful episode, say so in the review; do not fabricate content.
+
+## V3.4 final editorial gate (apply before returning JSON)
+Independently assess and repair: (a) freshness and immediate listener stakes of the opening compared with recent available scripts; (b) host chemistry and distinct voices, especially recurring questioner/explainer roles; (c) one-listen comprehension of dense technical passages; (d) credible AI and cybersecurity contenders and rationale for any single-topic lineup; (e) varied story payoffs and memorable specific insight. In the existing review notes for items 1, 3, 4 and 5, record concrete observations or repairs, not merely pass labels. Preserve the established cue order, schema, factual safeguards and production boundary. Do not invent prior openings, news or banter to satisfy this gate.
