@@ -17,6 +17,10 @@ import argparse
 import datetime as dt
 import json
 import html
+import hashlib
+import tempfile
+import xml.etree.ElementTree as ET
+from contextlib import contextmanager
 import os
 import re
 import secrets
@@ -508,6 +512,70 @@ def feed_base_url(config: dict) -> str:
     return f"http://{lan_ip()}:{port}"
 
 
+def _atomic_write(path: Path, data: bytes) -> None:
+    """Readers see either the previous complete file or the new complete file."""
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as handle:
+        temp = Path(handle.name)
+        try:
+            handle.write(data)
+        except BaseException:
+            handle.close()
+            temp.unlink(missing_ok=True)
+            raise
+    try:
+        os.replace(temp, path)
+    finally:
+        temp.unlink(missing_ok=True)
+
+
+def _is_published(day: str) -> bool:
+    public = OUT / "public"
+    try:
+        root = ET.parse(public / "feed.xml").getroot()
+        for item in root.findall("./channel/item"):
+            if item.findtext("guid") != day:
+                continue
+            enclosure = item.find("enclosure")
+            if enclosure is None:
+                continue
+            name = enclosure.get("url", "").rsplit("/", 1)[-1]
+            if not name.startswith(day + "-") or not name.endswith(".mp3"):
+                continue
+            file = public / "episodes" / name
+            size = int(enclosure.get("length", "0"))
+            if size > 0 and file.stat().st_size == size:
+                return True
+    except (OSError, ET.ParseError, ValueError):
+        pass
+    return False
+
+
+@contextmanager
+def _production_lock():
+    """Separate from infrastructure recovery, so the watchdog can still run."""
+    OUT.mkdir(parents=True, exist_ok=True)
+    with (OUT / "production.lock").open("a+b") as handle:
+        if handle.seek(0, os.SEEK_END) == 0:
+            handle.write(b"\\0")
+            handle.flush()
+        handle.seek(0)
+        try:
+            import msvcrt
+        except ImportError:
+            import fcntl
+            try:
+                fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:
+                raise SystemExit("Another production run is active. No audio was generated.")
+        else:
+            try:
+                msvcrt.locking(handle.fileno(), msvcrt.LK_NBLCK, 1)
+            except OSError:
+                raise SystemExit("Another production run is active. No audio was generated.")
+        yield
+        # Closing the handle releases the OS lock, including on exceptions.
+
+
 def publish(day: str) -> Path:
     """Publish a public directory-ready RSS feed (Apple / Spotify)."""
     config = load_yaml(ROOT / "config.yaml")
@@ -522,13 +590,10 @@ def publish(day: str) -> Path:
         raise SystemExit(f"No audio at {mp3}. Run speak first.")
     script = json.loads(script_path.read_text(encoding="utf-8")) if script_path.exists() else {}
     target = episodes / f"{day}.mp3"
-    shutil.copyfile(mp3, target)
+    _atomic_write(target, mp3.read_bytes())
     # Cloudflare caches the public MP3 for hours. A new filename is what Spotify fetches.
     published_name = f"{day}-{int(target.stat().st_mtime)}.mp3"
-    shutil.copyfile(target, episodes / published_name)
-    for old_episode in episodes.glob(f"{day}-*.mp3"):
-        if old_episode.name != published_name:
-            old_episode.unlink()
+    _atomic_write(episodes / published_name, target.read_bytes())
 
     cover_src = ROOT / feed_cfg.get("cover", "assets/cover.jpg")
     cover_name = "cover.jpg"
@@ -565,12 +630,9 @@ def publish(day: str) -> Path:
     )
     catalog.sort(key=lambda item: item["day"], reverse=True)
     keep = int(feed_cfg["keep_episodes"])
-    for old in catalog[keep:]:
-        stale = episodes / old["file"]
-        if stale.exists():
-            stale.unlink()
+    expired = catalog[keep:]
     catalog = catalog[:keep]
-    catalog_path.write_text(json.dumps(catalog, indent=2), encoding="utf-8")
+    _atomic_write(catalog_path, json.dumps(catalog, indent=2).encode("utf-8"))
 
     base = feed_base_url(config)
     items = []
@@ -631,7 +693,9 @@ def publish(day: str) -> Path:
         + "\n  </channel>\n</rss>\n"
     )
     feed_path = public / "feed.xml"
-    feed_path.write_text(rss, encoding="utf-8")
+    _atomic_write(feed_path, rss.encode("utf-8"))
+    for old in expired:
+        (episodes / old["file"]).unlink(missing_ok=True)
     print(f"{base}/feed.xml")
     return feed_path
 
@@ -985,31 +1049,46 @@ def take_script(day: str) -> Path:
 
 
 def produce(day: str) -> None:
-    """Voice, mix, and publish a script the morning writer already delivered. Does not write one."""
-    # A retry must not spend credits or replace an episode that is already public.
-    if (OUT / "public" / "episodes" / f"{day}.mp3").exists():
-        print(f"Episode {day} already published; skipping automatic production.")
-        return
+    """Voice, mix, and publish a script the morning writer already delivered."""
     from infra import ensure_serving, notify
 
-    try:
-        queued = take_script(day)
-    except SystemExit as exc:
-        notify("produce:script", f"Morning Brief did not produce {day}: {exc}")
-        raise
-    folder = day_dir(day)
-    folder.mkdir(parents=True, exist_ok=True)
-    shutil.copyfile(queued, folder / "script.json")
-    try:
-        check(day)
-    except SystemExit as exc:
-        notify("produce:script", f"Morning Brief did not produce {day}: the script failed its check.")
-        raise
-    # The public feed has to be answerable before any voice credit is spent.
-    ensure_serving(purpose="produce")
-    speak_auto(day)
-    publish(day)
-    remember(day)
+    with _production_lock():
+        if _is_published(day):
+            print(f"Episode {day} already published; skipping automatic production.")
+            return
+        folder = day_dir(day)
+        marker = folder / "production-state.json"
+        audio = folder / "episode.mp3"
+        script = folder / "script.json"
+        try:
+            if marker.exists():
+                state = json.loads(marker.read_text(encoding="utf-8"))
+                if (state.get("stage") != "voiced" or not audio.exists()
+                        or not script.exists()
+                        or state.get("script_sha256") != hashlib.sha256(script.read_bytes()).hexdigest()
+                        or state.get("audio_sha256") != hashlib.sha256(audio.read_bytes()).hexdigest()):
+                    raise SystemExit("Previous voice attempt is incomplete or changed; review before retrying. No new audio was generated.")
+                ensure_serving(purpose="produce")
+            else:
+                # Legacy or manually generated audio is ambiguous: never automatically pay again.
+                if audio.exists() or (OUT / "public" / "episodes" / f"{day}.mp3").exists():
+                    raise SystemExit("Existing audio is not confirmed published; review and publish it manually. No new audio was generated.")
+                queued = take_script(day)
+                shutil.copyfile(queued, script)
+                check(day)
+                ensure_serving(purpose="produce")
+                state = {"stage": "voicing", "script_sha256": hashlib.sha256(script.read_bytes()).hexdigest()}
+                _atomic_write(marker, json.dumps(state).encode("utf-8"))
+                speak_auto(day)
+                state.update(stage="voiced", audio_sha256=hashlib.sha256(audio.read_bytes()).hexdigest())
+                _atomic_write(marker, json.dumps(state).encode("utf-8"))
+            publish(day)
+            if not _is_published(day):
+                raise SystemExit("Publication could not be verified locally; audio is retained.")
+            remember(day)
+        except (Exception, SystemExit) as exc:
+            notify("produce:" + day, f"Morning Brief production {day}: {exc}")
+            raise
 
 
 def run_daily(day: str, limit: int) -> None:
