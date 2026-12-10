@@ -1,0 +1,296 @@
+{
+  "title": "Morning Brief for Thursday, December 10",
+  "summary": "Active exploitation of Microsoft's web server flaw, F5's exposed remote-access configuration, India's AI guidance for finance and Britain's draft advanced AI safety practices.",
+  "rundown": [
+    "Welcome and lead: Microsoft IIS vulnerabilities and the difference between patching and secret recovery",
+    "F5 BIG-IP APM: configuration and traffic-plane exposure",
+    "Reserve Bank of India: accountable AI agents",
+    "UK AI Security Institute: drafts on oversight and evidence",
+    "Sign-off"
+  ],
+  "callback": "none; RSS confirmed December 6 and 7 episodes; avoid repetitive hooks and reused examples",
+  "facts": [
+    {
+      "fact": "Microsoft released IIS-related .NET Framework and Windows updates on December 8; separate code execution and information disclosure vulnerabilities are described.",
+      "source": "CERT-EU",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
+    },
+    {
+      "fact": "Britain's NCSC warned December 9 of active exploitation of the ASP.NET vulnerability.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/uk-warns-active-exploitation-critical-microsoft-software-flaw-2026-12-09/"
+    },
+    {
+      "fact": "CVE-2026-142748 involves generated-code compilation; no custom ASP.NET application is required for affected server configurations.",
+      "source": "CERT-EU",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
+    },
+    {
+      "fact": "CVE-2026-145705 can expose cached web.config contents under specific conditions; explicit machine keys may be exposed.",
+      "source": "CERT-EU",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
+    },
+    {
+      "fact": "CERT-EU recommends both updates, compromise investigation and rotation of exposed secrets; changing keys can invalidate sessions and affect old encrypted data.",
+      "source": "CERT-EU",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
+    },
+    {
+      "fact": "F5 disclosed exploited CVE-2026-145717, an unauthenticated code execution issue with APM provisioned and a VDI profile configured; data plane only.",
+      "source": "F5",
+      "url": "https://my.f5.com/s/article/K000163963"
+    },
+    {
+      "fact": "CERT-EU recommends prioritizing internet-facing affected devices, matching engineering hotfixes to current builds and investigating for compromise.",
+      "source": "CERT-EU",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-025/pdf#page=1"
+    },
+    {
+      "fact": "RBI published principle-based guidance on December 10 covering AI governance, third-party dependencies, customer protection, resilience and oversight; regulations may follow.",
+      "source": "Reserve Bank of India",
+      "url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170"
+    },
+    {
+      "fact": "RBI guidance is voluntary; define agent autonomy, restrict access, define approval requirements and ensure independent override or termination.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+    },
+    {
+      "fact": "Financial institutions remain accountable for third-party AI use and outcomes.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+    },
+    {
+      "fact": "AISI issued three draft voluntary practices December 10; they cover intervention, transparency and risk assessment/documentation; no new legal obligations.",
+      "source": "UK Cabinet Office and AI Security Institute",
+      "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+    },
+    {
+      "fact": "Drafts followed engagement with AI developers and are intended to inform dialogue ahead of the G20 summit.",
+      "source": "UK Cabinet Office and AI Security Institute",
+      "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+    }
+  ],
+  "sources": [
+    {
+      "name": "CERT-EU",
+      "title": "Critical Vulnerabilities in Microsoft IIS, .NET Framework and HTTP.sys",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-024"
+    },
+    {
+      "name": "Reuters",
+      "title": "UK warns of active exploitation of critical Microsoft software flaw",
+      "url": "https://www.reuters.com/world/uk-warns-active-exploitation-critical-microsoft-software-flaw-2026-12-09/"
+    },
+    {
+      "name": "F5",
+      "title": "BIG-IP APM vulnerability CVE-2026-145717",
+      "url": "https://my.f5.com/s/article/K000163963"
+    },
+    {
+      "name": "CERT-EU",
+      "title": "Critical Vulnerability in F5 BIG-IP Access Policy Manager",
+      "url": "https://cert.europa.eu/publications/security-advisories/2026-025/pdf#page=1"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security",
+      "title": "F5 security advisory (AV26-1249)",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249"
+    },
+    {
+      "name": "Reserve Bank of India",
+      "title": "Guidance on Responsible Adoption of Artificial Intelligence in the Financial Sector, 2026",
+      "url": "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170"
+    },
+    {
+      "name": "Reuters",
+      "title": "Indian central bank issues guidelines on financial sector AI adoption",
+      "url": "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+    },
+    {
+      "name": "UK Cabinet Office and AI Security Institute",
+      "title": "UK drives global conversation on AI safety as AISI sets out best practice",
+      "url": "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice"
+    },
+    {
+      "name": "Reuters",
+      "title": "Britain publishes draft AI safety standards before G20 talks",
+      "url": "https://www.reuters.com/world/britain-publishes-draft-ai-safety-standards-before-g20-talks-2026-12-10/"
+    }
+  ],
+  "memorable": [
+    "A patched website might still be using secrets an attacker already stole.",
+    "Identify the actual boundary of trust. Don't assume it's the boundary drawn on last year's diagram."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "A patched website might still be using secrets an attacker already stole. I'm Mark, and that's where today's Morning Brief starts."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Thursday, December tenth. Riya, two different web server vulnerabilities are giving administrators a rather unpleasant puzzle.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "They are. Microsoft released fixes on Tuesday for two flaws affecting Internet Information Services, or IIS. That's Microsoft's software for hosting websites and web applications on Windows. Yesterday, Britain's national cybersecurity agency warned that one of those vulnerabilities was already being exploited."
+    },
+    {
+      "speaker": "mark",
+      "text": "And this isn't a situation where someone needs to persuade an employee to click an attachment first. The vulnerable service itself is the target. An attacker can potentially cause a server to execute code without signing in."
+    },
+    {
+      "speaker": "riya",
+      "text": "The first flaw is in ASP.NET, a framework used for building web applications. Europe's cybersecurity response team, CERT-EU, describes a problem in the way ASP.NET generates and compiles code. The important distinction is that incoming data, which should stay data, can influence the code the server runs."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the European advisory says a vulnerable server needn't even host a custom ASP.NET application. It's not enough to ask whether your developers wrote vulnerable code; check what the platform exposes. Microsoft has issued updates."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's a second problem, in the Windows component that handles web traffic. Under certain configurations it can expose cached file contents, including information from a web application configuration file."
+    },
+    {
+      "speaker": "riya",
+      "text": "Think about why that's troublesome. A configuration file can hold credentials for other services, or a cryptographic key used to protect things like session information. Not every server stores those secrets in the same way, and the advisory describes specific conditions for the leak. We don't know that every vulnerable system has lost credentials."
+    },
+    {
+      "speaker": "mark",
+      "text": "But if a key was exposed yesterday, installing a patch today doesn't return yesterday's copy to you. It's like changing a faulty lock while leaving the missing key in circulation."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's why CERT-EU is recommending both the Windows and the framework updates, checking for evidence of an intrusion, and replacing secrets where you can't rule out exposure. And there's an operational cost. Changing certain keys can invalidate existing sessions or affect the application's ability to read data protected with the previous key."
+    },
+    {
+      "speaker": "mark",
+      "text": "So get the application owners involved, not just the Windows administrators. You may need to plan a coordinated key change across several servers that share the same application."
+    },
+    {
+      "speaker": "riya",
+      "text": "And don't collapse the two issues into one. One vulnerability can allow code execution directly, and the other can leak data in specific circumstances. If you're investigating a possible intrusion, that distinction helps you decide what evidence to look for and what credentials need attention."
+    },
+    {
+      "speaker": "mark",
+      "text": "A different vulnerability now puts remote access gateways in the spotlight.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "F5, a company that makes network traffic management and access products, disclosed yesterday that attackers have exploited a flaw in BIG-IP Access Policy Manager. That's software businesses can use to control access to applications and remote desktops."
+    },
+    {
+      "speaker": "riya",
+      "text": "And here the configuration matters a lot. F5 says the affected access module needs to be enabled and set up with a virtual desktop infrastructure profile. Someone connecting through an exposed vulnerable service can potentially execute code on the device without authenticating."
+    },
+    {
+      "speaker": "mark",
+      "text": "A virtual desktop setup lets someone use a workstation or application running somewhere else. So the access gateway itself is deliberately reachable by users who aren't sitting inside the office."
+    },
+    {
+      "speaker": "riya",
+      "text": "Which makes the location of the vulnerability especially important. There's a management side to a network appliance, where administrators change settings, and there's the traffic processing side, where it handles connections. The advisory puts this flaw on the latter side."
+    },
+    {
+      "speaker": "mark",
+      "text": "Meaning your engineers could have done an excellent job locking down the management interface and still have this exposure."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. A restricted management interface is good security practice. It just doesn't solve a flaw in the part that's accepting connections from the people you're trying to serve."
+    },
+    {
+      "speaker": "mark",
+      "text": "I'd want to know not only which version we're running, but which access features we've configured. The software inventory won't necessarily answer that second question."
+    },
+    {
+      "speaker": "riya",
+      "text": "F5 has issued engineering hotfixes, and CERT-EU today recommends prioritizing devices that face the internet and have the affected profile. It also advises checking for signs of compromise. There's a wrinkle: the fixes are engineering hotfixes rather than ordinary scheduled releases, so the vendor's specific build guidance matters."
+    },
+    {
+      "speaker": "mark",
+      "text": "A reminder that a vulnerability report saying your product is installed and a report saying the vulnerable feature is actually exposed are two different pieces of information. You need both when you're deciding what to tackle first."
+    },
+    {
+      "speaker": "riya",
+      "text": "Let's move from network access to another sort of permission problem: what happens when software is allowed to make decisions for a bank?",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "The Reserve Bank of India, the country's central bank, published new guidance today on responsible use of AI in financial services. It's asking institutions to think about autonomy, accountability and customer protection before they hand more work to AI systems."
+    },
+    {
+      "speaker": "mark",
+      "text": "This isn't an announcement that AI has just been banned in banking. It's guidance for organizations adopting the technology, and it's not a new binding regulation. The central bank says it could introduce specific rules later as adoption develops."
+    },
+    {
+      "speaker": "riya",
+      "text": "One element Reuters highlights is the scope of an AI agent's authority. Institutions should decide what information and tools it can access, what actions it can take on its own, and when approval must come from a human."
+    },
+    {
+      "speaker": "mark",
+      "text": "Imagine two assistants at a fictional bank. One summarizes the paperwork for a loan officer. The other is connected to the lending system and can actually approve an application. They might use the same underlying language model, but the consequences of a mistake aren't remotely the same."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the bank needs an independent way to override or halt that second system. Asking a malfunctioning AI politely to stop isn't much of a safeguard."
+    },
+    {
+      "speaker": "mark",
+      "text": "[chuckles] Especially if the AI is the thing that's malfunctioning. Another useful part of the guidance is that a financial institution remains responsible to its customers even if it buys its AI system from a third party."
+    },
+    {
+      "speaker": "riya",
+      "text": "That changes the conversation with vendors. An explanation of how a model performs in a demonstration is useful, but it doesn't tell you how your own organization will recover when a customer is affected by an error. Who can reverse a decision? Who investigates it? Where's the record of what the system actually did?"
+    },
+    {
+      "speaker": "riya",
+      "text": "There's a related development in Britain today, but this time the focus is on the developers of advanced models themselves.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "Britain's AI Security Institute, a government organization that examines the safety of advanced AI, has released initial drafts of three voluntary technical practices. The aim is to develop common approaches for keeping powerful AI systems under meaningful human oversight."
+    },
+    {
+      "speaker": "riya",
+      "text": "The government describes three areas: detecting and responding when a system behaves badly, making the progress of model development more visible, and recording and evaluating risks. The documents were developed with input from major AI companies, and they're meant to start a discussion ahead of next week's G20 summit."
+    },
+    {
+      "speaker": "mark",
+      "text": "I like the emphasis on noticing problems. Having a mechanism to interrupt a system is important, but it's not much use if the people operating it can't tell something is going wrong."
+    },
+    {
+      "speaker": "riya",
+      "text": "Or if there isn't enough information to work out whether an apparently successful result was produced by a process you would actually accept. That's a reason to think about evidence throughout development, not just run a demonstration on release day."
+    },
+    {
+      "speaker": "mark",
+      "text": "The proposals are exactly that, proposals. They don't create new legal requirements, and they aren't a guarantee that any individual model is safe. The interesting question is whether governments and developers can turn shared principles into practices that are specific enough to evaluate."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's the connection to the banking story. A model developer and the company deploying that model have different responsibilities. Neither can simply assume the other has solved every problem. Knowing how a model was assessed doesn't replace decisions about what it is allowed to do in your own systems."
+    },
+    {
+      "speaker": "mark",
+      "text": "And for today's two security stories, the same broader lesson applies in a different form. Identify the actual boundary of trust. Don't assume it's the boundary drawn on last year's diagram."
+    },
+    {
+      "speaker": "riya",
+      "text": "Especially when the service has changed and the diagram hasn't. That's a good place to leave it."
+    },
+    {
+      "speaker": "mark",
+      "text": "Thanks for joining us on the Morning Brief. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Enjoy the rest of your Thursday."
+    }
+  ]
+}

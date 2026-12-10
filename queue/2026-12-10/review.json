@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-10",
+  "prompt_commit": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "word_count": 1396,
+  "turn_count": 41,
+  "source_count": 9,
+  "fact_count": 12,
+  "review": [
+    {
+      "item": 1,
+      "result": "pass",
+      "note": "Opening starts with the concrete residual-credential risk rather than Monday's greeting-first announcement or Sunday's conditional FBI hook; 21 words, uncued. IIS introduced before exploit mechanics; F5 and RBI explained on first mention."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Compared CERT-EU 2026-024, Reuters NCSC report, CERT-EU F5 2026-025 and indexed vendor advisory, RBI release and Reuters details, and UK official draft announcement. Clarified second IIS flaw leaks cached file contents under specific conditions, not universal credential theft. Kept F5 exploitation attributed to F5; case-specific configuration, no victim counts. Distinguished nonbinding AI guidance from regulation. F5 direct open inaccessible; CERT-EU and Canadian advisory corroborate indexed vendor notice. Banking example explicitly fictional."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Removed redundant web-server explanation and a generic bank-policy transition; shortened sentences, distinguished application platform from custom code, avoided speaking long CVE identifiers and simplified data-plane language."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Mark explains credentials and F5 management boundary while Riya introduces RBI and leads the AI transition; both interpret evidence. Removed repeated exchange, checked December 6/7 hooks and memorable lines against RSS-confirmed scripts. No invented callback; one optional chuckle."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Eight credible contenders ranked with weighted rubric. Four chosen distinct topics: active IIS exploitation and secret rotation, F5 service-plane exposure, bank agent permissions, and development-stage AI assurance; rejected older cryptography and Fortra items, thin gVisor primary evidence, and prospective US committee. Each segment has distinct consequence rather than identical checklist."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Opening uncued, second turn jingle, three stings and outro sign-off. Both speakers represented; final machine check recorded below."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-10",
+    "result": "Script passes.",
+    "errors": [],
+    "warnings": [],
+    "additional_gate": "Passed: all production fields; Mark/Riya; required cue sequence; six concrete review entries; weighted candidate totals; source URL matching.",
+    "dependency_note": "Unused feedparser import stubbed for local offline check; repository validator code unchanged."
+  }
+}

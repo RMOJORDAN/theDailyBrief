@@ -1,0 +1,157 @@
+{
+  "date": "2026-12-10",
+  "research_cutoff": "2026-12-10T19:18:01.625Z",
+  "prompt_commit": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "method": "Bounded cyber and AI web search; verified primary advisories, official releases and corroborating reports. Live RSS retrieved with curl after web/urllib failed; December 6/7 are published. Manual Thursday edition; not the Friday script.",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "maximum_score": 44,
+  "ranked_shortlist": [
+    {
+      "development": "Microsoft IIS exploited flaw and configuration leak",
+      "date": "2026-12-09",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: observed exploitation, urgent service exposure, distinct credential recovery consequence.",
+      "source_urls": [
+        "https://cert.europa.eu/publications/security-advisories/2026-024",
+        "https://www.reuters.com/world/uk-warns-active-exploitation-critical-microsoft-software-flaw-2026-12-09/"
+      ]
+    },
+    {
+      "development": "F5 BIG-IP APM exploited flaw",
+      "date": "2026-12-10",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 43,
+      "decision": "selected",
+      "rationale": "Fresh CERT-EU advisory; distinct remote-access feature and traffic plane response.",
+      "source_urls": [
+        "https://my.f5.com/s/article/K000163963",
+        "https://cert.europa.eu/publications/security-advisories/2026-025/pdf#page=1",
+        "https://www.cyber.gc.ca/en/alerts-advisories/f5-security-advisory-av26-1249"
+      ]
+    },
+    {
+      "development": "RBI AI financial-sector guidance",
+      "date": "2026-12-10",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "Fresh authoritative practical guidance on agent autonomy and accountability.",
+      "source_urls": [
+        "https://rbi.org.in/scripts/BS_PressReleaseDisplay.aspx?prid=64170",
+        "https://www.reuters.com/technology/indian-central-bank-issues-guidelines-financial-sector-ai-adoption-2026-12-10/"
+      ]
+    },
+    {
+      "development": "UK frontier AI draft practices",
+      "date": "2026-12-10",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Timely and complementary; distinguishes model developer responsibility from deployment.",
+      "source_urls": [
+        "https://www.gov.uk/government/news/uk-drives-global-conversation-on-ai-safety-as-aisi-sets-out-best-practice",
+        "https://www.reuters.com/world/britain-publishes-draft-ai-safety-standards-before-g20-talks-2026-12-10/"
+      ]
+    },
+    {
+      "development": "Anthropic cryptography use restrictions",
+      "date": "2026-12-08",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Credible change but older and overlaps recent cryptography coverage; stronger same-day AI policy developments.",
+      "source_urls": [
+        "https://apnews.com/article/d5b36b40e9086d99e62387ff016e37dc"
+      ]
+    },
+    {
+      "development": "Fortra Cobalt Strike license revocation",
+      "date": "2026-12-08",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Meaningful older development; mechanism not established in available reporting; more urgent affected services selected.",
+      "source_urls": [
+        "https://therecord.media/fortra-revokes-cobalt-strike-licenses-ai-driven-incident"
+      ]
+    },
+    {
+      "development": "gVisor sandbox escape research",
+      "date": "2026-12-09",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 2,
+        "interest": 4
+      },
+      "total": 33,
+      "decision": "skipped",
+      "rationale": "Interesting technical issue; prior fix and insufficient primary evidence in this bounded scan.",
+      "source_urls": [
+        "https://anonhaven.com/en/news/gvisor-sandbox-escape-four-bugs-host-root/"
+      ]
+    },
+    {
+      "development": "US Senate Democrats propose AI committee",
+      "date": "2026-12-10",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 33,
+      "decision": "skipped",
+      "rationale": "Prospective committee needs wider support and approval; not yet operational, and overlaps governance stories.",
+      "source_urls": [
+        "https://www.washingtonpost.com/nation/2026/12/10/senate-democrats-move-create-joint-select-committee-ai/"
+      ]
+    }
+  ]
+}
