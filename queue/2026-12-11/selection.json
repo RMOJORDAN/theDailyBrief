@@ -1,0 +1,196 @@
+{
+  "date": "2026-12-11",
+  "guide": "V3.4",
+  "published_memory": "RSS returned December 7 and 6 only; December 10 queue compared solely for style.",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "candidates": [
+    {
+      "name": "State workforce cyber incidents",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: confirmed public-service impact and federal investigation; direct stakes beyond technical audience.",
+      "urls": [
+        "https://www.reuters.com/legal/litigation/unemployment-insurance-websites-down-several-us-states-after-suspected-2026-12-10/",
+        "https://apnews.com/article/b545275efc95e5df6670ea1ea192e53c",
+        "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+      ]
+    },
+    {
+      "name": "Microsoft emergency IIS update",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 43,
+      "decision": "selected",
+      "rationale": "Distinct emergency update after Tuesday patches; active exploitation, urgent action.",
+      "urls": [
+        "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+      ]
+    },
+    {
+      "name": "TurnTag research disclosure",
+      "date": "2026-12-09",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "New forensic findings on older attacks; powerful operational-technology lesson distinct from CVE patching.",
+      "urls": [
+        "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+      ]
+    },
+    {
+      "name": "UK AI Security Institute draft safety practices",
+      "date": "2026-12-10",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "selected",
+      "rationale": "Fresh primary documents and concrete internal deployment oversight; Thursday queue not published.",
+      "urls": [
+        "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+      ]
+    },
+    {
+      "name": "HashiCorp HCP Terraform suspension",
+      "date": "2026-12-09",
+      "lane": "cyber",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Strong contender, but service scope still under investigation and four distinct stories already selected.",
+      "urls": [
+        "https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844/1"
+      ]
+    },
+    {
+      "name": "OpenAI update-aware reasoning",
+      "date": "2026-12-08",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Interesting primary research but older and limited internal sample; fresh UK proposals rank higher.",
+      "urls": [
+        "https://openai.com/safety-alignment/update-aware-reasoning/"
+      ]
+    },
+    {
+      "name": "Fortinet FortiManager exploited flaw",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Discovery coverage only; emergency IIS already covers urgent patching; no primary verification completed.",
+      "urls": [
+        "https://www.bleepingcomputer.com/index.php"
+      ]
+    },
+    {
+      "name": "FortiGate ransomware staging server",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 2,
+        "interest": 4
+      },
+      "total": 35,
+      "decision": "skipped",
+      "rationale": "Interesting campaign but discovery only, not sufficient to displace verified stories.",
+      "urls": [
+        "https://www.bleepingcomputer.com/"
+      ]
+    },
+    {
+      "name": "Palo Alto PAN-OS targeting",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 2,
+        "interest": 2
+      },
+      "total": 33,
+      "decision": "skipped",
+      "rationale": "Discovery coverage only; no independent confirmation of impact.",
+      "urls": [
+        "https://www.bleepingcomputer.com/"
+      ]
+    },
+    {
+      "name": "US Senate Democrats AI committee proposal",
+      "date": "2026-12-10",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 32,
+      "decision": "skipped",
+      "rationale": "Proposal requires both chambers; uncertain support, less immediate than technical safety practices.",
+      "urls": [
+        "https://www.washingtonpost.com/nation/2026/12/10/senate-democrats-move-create-joint-select-committee-ai/"
+      ]
+    }
+  ]
+}

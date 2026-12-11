@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-11",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "pass",
+      "note": "Hook leads with human impact and federal investigation, not Monday's Microsoft greeting or Thursday's patched-site aphorism. 21 words; date and Riya after theme. Each organization and product introduced by function."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Compared actual Reuters, AP, Dragos and AISI reports against draft. Distinguishes eight unavailable sites from confirmed breaches, AI suspicion from proof, July incidents from December discovery, controller counts from facilities, and draft practices from regulation. No claim of universal physical impact."
+    },
+    {
+      "item": 3,
+      "result": "pass",
+      "note": "IIS expanded once; industrial controller explanation precedes device counts. No CVE numbers voiced; separated the two attack waves and linked physical consequences only to supported reports."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Compared Sunday/Monday/Thursday hooks and host roles. Both hosts explain and qualify; Riya opens industrial segment and asks about IIS, Mark explains access restrictions and controller consequences. No reused joke or invented callback."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Independently compared ranked lineup: federal public-service disruption leads over urgent IIS fix due immediate household stakes; industrial report earns slot for genuinely new findings; UK draft practices outrank older OpenAI study. Distinct payoffs: benefit trust, patch verification, physical exposure, internal AI controls."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Uncued opening, jingle second, three stings and outro on first sign-off; both speakers and clean text. Actual brief.py check passed with no warnings; unused feedparser import shim fails if called."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-11",
+    "result": "Script passes.",
+    "errors": [],
+    "warnings": [],
+    "environment_note": "feedparser absent; check-only import shim raises if feed parsing is attempted; actual repository check executed.",
+    "spoken_words": 1333
+  }
+}

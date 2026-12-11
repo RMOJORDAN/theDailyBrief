@@ -1,0 +1,257 @@
+{
+  "title": "Morning Brief for Friday, December 11",
+  "summary": "Cyber incidents disrupt state unemployment services, Microsoft issues an emergency web server fix, Dragos identifies industrial controller malware, and Britain proposes advanced AI safety practices.",
+  "rundown": [
+    "Welcome and state unemployment disruptions",
+    "Microsoft emergency IIS update",
+    "Dragos TurnTag industrial malware findings",
+    "UK AI Security Institute draft practices",
+    "Sign-off"
+  ],
+  "callback": "none",
+  "facts": [
+    {
+      "fact": "Texas and Maryland confirmed cyber incidents; Reuters observed unemployment systems unavailable in at least eight states Wednesday night; federal inspector general confirmed response.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/litigation/unemployment-insurance-websites-down-several-us-states-after-suspected-2026-12-10/"
+    },
+    {
+      "fact": "AP reported payroll and unemployment disruption; affected population, linkage and recovery timeline remained unclear; officials suspected AI in some incidents.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/b545275efc95e5df6670ea1ea192e53c"
+    },
+    {
+      "fact": "BleepingComputer reported claimant account hijacking reports in Texas and state confirmation of incident.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    },
+    {
+      "fact": "Microsoft announced emergency IIS fix December 10 for CVE-2026-105519, already exploited, discovered during investigation of prior flaw; access restrictions can be bypassed and consequences depend on application.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+    },
+    {
+      "fact": "Microsoft advised prompt installation prioritizing internet-facing and sensitive/business-critical servers, restart as needed, verify installation.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+    },
+    {
+      "fact": "Dragos December 9 report identified TurnTag from July attacks; first wave locked operators out of nearly 2,000 MicroLogix controllers; second targeted about 300 CompactLogix controllers, around 97% showed altered values.",
+      "source": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "fact": "Dragos reported manual operations, boil notices and shutdowns among earlier-wave victims; TurnTag needed neither exploit nor credentials and targeted internet-reachable controllers; recommends identifying external exposure and reviewing traffic.",
+      "source": "Dragos",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "fact": "December 10 AISI released three draft practices: monitoring high-risk internal deployments, transparency on AI research automation, risk documentation for high-stakes activities; not a safety certification.",
+      "source": "AI Security Institute",
+      "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Reuters",
+      "title": "Unemployment insurance websites down in several US states after suspected cyberattack",
+      "url": "https://www.reuters.com/legal/litigation/unemployment-insurance-websites-down-several-us-states-after-suspected-2026-12-10/"
+    },
+    {
+      "name": "Associated Press",
+      "title": "Cyberattacks are affecting unemployment claims and government paychecks in multiple states",
+      "url": "https://apnews.com/article/b545275efc95e5df6670ea1ea192e53c"
+    },
+    {
+      "name": "Reuters",
+      "title": "Microsoft issues emergency fix for critical flaw under active attack",
+      "url": "https://www.reuters.com/business/microsoft-issues-emergency-fix-critical-flaw-under-active-attack-2026-12-10/"
+    },
+    {
+      "name": "Dragos",
+      "title": "TURNTAG ICS Malware: What Asset Owners Should Do",
+      "url": "https://www.dragos.com/blog/turntag-ics-malware-struvite"
+    },
+    {
+      "name": "AI Security Institute",
+      "title": "Towards safer frontier AI development: our first technical best practices",
+      "url": "https://www.aisi.gov.uk/blog/towards-safer-frontier-ai-development-our-first-technical-best-practices"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Texas, Maryland confirm cyber incidents as unemployment sites go dark",
+      "url": "https://www.bleepingcomputer.com/news/security/texas-maryland-confirm-cyber-incidents-as-unemployment-sites-go-dark/"
+    }
+  ],
+  "memorable": [
+    "There are two clocks running here. One is the time the security team needs to investigate. The other is the time a family can afford to wait for money.",
+    "The sophistication of the malware isn't what determines the consequences."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "Morning, I'm Mark. On the Morning Brief today: unemployment websites are going offline across America, and federal investigators are now involved."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Friday, December eleventh. Riya, this is a particularly bad time of year for anyone waiting on a payment.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "Absolutely. Texas and Maryland have confirmed cybersecurity incidents affecting the systems that handle unemployment insurance. Those are the benefits people can claim when they lose their jobs and meet eligibility requirements. The disruption is not limited to those two states."
+    },
+    {
+      "speaker": "mark",
+      "text": "Reuters counted at least eight states where the benefit websites were unavailable on Wednesday night. That includes New Jersey, Wisconsin and Pennsylvania. The federal Labor Department's inspector general says authorities are investigating incidents involving state workforce agencies."
+    },
+    {
+      "speaker": "riya",
+      "text": "And we have to be careful here. Eight unavailable websites does not mean eight confirmed breaches. Some agencies described what was happening as maintenance or a technical problem. An agency might deliberately disconnect a system to protect it, even if the investigation hasn't established what an attacker actually accessed."
+    },
+    {
+      "speaker": "mark",
+      "text": "Right. If you're the person trying to file for unemployment, both explanations look exactly the same on your screen. You can't get into the website. But for the people responding to the incident, the distinction is enormous."
+    },
+    {
+      "speaker": "riya",
+      "text": "The Associated Press also reported disruption to government payroll systems. There isn't a reliable total yet for how many people have been affected, and investigators haven't established publicly whether all the incidents are connected. Some officials suspect AI was involved in some attacks, but that isn't proof of a single coordinated, AI-powered campaign."
+    },
+    {
+      "speaker": "mark",
+      "text": "So the practical dilemma isn't simply getting a website online. It's making sure that the service which comes back can still be trusted. Imagine you're relying on a benefit payment and somebody has changed the bank details associated with your account. Restoring the login page wouldn't fix that."
+    },
+    {
+      "speaker": "riya",
+      "text": "Exactly. That's a hypothetical example, but there were reports of hijacked claimant accounts in Texas before the outage, according to the cybersecurity publication BleepingComputer. Those reports don't establish the full scope of the incident. They do illustrate why investigators need to look beyond website availability."
+    },
+    {
+      "speaker": "mark",
+      "text": "And why alternative ways to file claims matter. People have deadlines even when government computers have problems. If you're affected, check the instructions from your own state workforce agency rather than assuming the procedure is the same everywhere."
+    },
+    {
+      "speaker": "riya",
+      "text": "There are two clocks running here. One is the time the security team needs to investigate. The other is the time a family can afford to wait for money. A good recovery plan has to account for both."
+    },
+    {
+      "speaker": "mark",
+      "text": "Microsoft put out an emergency security update yesterday, just two days after its regular monthly release. This one addresses another flaw in its Windows web server software, Internet Information Services, or IIS.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "Another one? What makes this different from the vulnerability disclosed on Tuesday?"
+    },
+    {
+      "speaker": "mark",
+      "text": "Microsoft told Reuters it discovered the new issue while investigating that earlier flaw. The new vulnerability can let someone who hasn't signed in bypass certain application access restrictions. Depending on the application, the consequences could range from exposing information to losing control of the server."
+    },
+    {
+      "speaker": "riya",
+      "text": "And attackers are already using it, according to Microsoft. That's why the company didn't wait until its next regular update cycle."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's an unfortunate assumption people sometimes make with monthly patching. They finish Tuesday's work, close the change ticket, and think that system is covered for another month. Yesterday's update is a good reason not to make that assumption."
+    },
+    {
+      "speaker": "riya",
+      "text": "It also helps to understand what's running on those servers. IIS may be hosting a public website, but it might also be running an internal application employees depend on. Being a web server doesn't necessarily mean it's facing the entire internet."
+    },
+    {
+      "speaker": "mark",
+      "text": "Microsoft's recommendation is to prioritize those exposed to the internet and systems hosting important or sensitive applications, then restart where needed and verify that the update actually installed."
+    },
+    {
+      "speaker": "riya",
+      "text": "I'd also separate patching from investigating. A patch deals with a software weakness. If somebody got through before the update was installed, you have a different job: establish whether they left anything behind or accessed sensitive information."
+    },
+    {
+      "speaker": "mark",
+      "text": "Which is why the emergency release deserves its own attention, even if Tuesday's update went perfectly. I wouldn't wait for next month's patch report to find out whether this one was applied."
+    },
+    {
+      "speaker": "riya",
+      "text": "Now, a new report from Dragos, a security company specializing in industrial equipment, describes malware that interfered directly with controllers used in water utilities and other industrial facilities.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "And the attacks themselves happened back in July. What's new is the detailed research released Wednesday, which identifies the malicious software and connects it to a larger campaign."
+    },
+    {
+      "speaker": "riya",
+      "text": "The software is called TurnTag. It targets the little industrial computers that tell equipment how to operate. A programmable logic controller might be responsible for opening a valve, running a pump or checking a sensor. These aren't ordinary office computers."
+    },
+    {
+      "speaker": "mark",
+      "text": "So a change to a number inside one of those devices can translate into a change in something physically happening outside the computer."
+    },
+    {
+      "speaker": "riya",
+      "text": "Exactly. Dragos describes two waves of attacks. In the first, operators lost access to nearly two thousand controllers made by industrial equipment supplier Rockwell Automation. In the second, roughly three hundred controllers were targeted with TurnTag. The researchers found altered values on around ninety-seven percent of those targeted in that second wave."
+    },
+    {
+      "speaker": "mark",
+      "text": "Those are controller counts, not numbers of water plants. And Dragos says some victims of the earlier wave reported operating manually, issuing boil water notices or shutting plants down. That doesn't establish that every modified controller caused a physical disruption."
+    },
+    {
+      "speaker": "riya",
+      "text": "Here's what surprised me. Dragos says the malware did not need to exploit a software vulnerability or use stolen credentials. The targeted devices were reachable over the internet."
+    },
+    {
+      "speaker": "mark",
+      "text": "That changes the defensive question. You can have a highly organized patching program and still miss the fact that a controller is accepting communications from places it should never need to hear from."
+    },
+    {
+      "speaker": "riya",
+      "text": "Dragos recommends identifying which controllers can be reached externally and reviewing the network traffic involving them. In an industrial setting, any corrective changes also have to be coordinated with the people responsible for running the physical process."
+    },
+    {
+      "speaker": "mark",
+      "text": "The striking part of that report is that the sophistication of the malware isn't what determines the consequences. A fairly simple program can have an enormous effect if it's allowed to change a critical machine."
+    },
+    {
+      "speaker": "mark",
+      "text": "Finally, Britain's AI Security Institute, the government research organization that evaluates advanced AI, released three draft safety practices yesterday. They're aimed at the companies developing the most capable systems.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "And they're not just about what happens once somebody downloads a chatbot. One of the proposals concerns monitoring high-risk systems while they're being used inside the AI companies themselves."
+    },
+    {
+      "speaker": "mark",
+      "text": "Another is about transparency around how AI is being used to automate AI research. The third focuses on how developers document risks for particularly consequential activities."
+    },
+    {
+      "speaker": "riya",
+      "text": "That internal focus matters. Think of a company using its newest unreleased model to help develop the next generation. It could be doing important work long before the company decides whether the public should have access to it."
+    },
+    {
+      "speaker": "mark",
+      "text": "You don't want the first serious safety assessment to happen only when the product is ready to ship. The institute is asking what the developer can observe and document during the development process itself."
+    },
+    {
+      "speaker": "riya",
+      "text": "And it's important not to mistake these documents for mandatory regulations or an official safety certificate. The institute describes them as initial proposals for discussion. It explicitly says following them alone wouldn't establish that a developer is safe."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's a useful distinction. A document describing controls is a starting point. The interesting question is whether those controls actually let somebody notice a problem and intervene before the consequences get out of hand."
+    },
+    {
+      "speaker": "riya",
+      "text": "Well, that seems like a reasonable expectation whether we're talking about advanced AI, a web server, or a water pump."
+    },
+    {
+      "speaker": "mark",
+      "text": "Quite right. That's our Friday Morning Brief. Thanks for spending part of your morning with us. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Have a good weekend. We'll catch you next time."
+    }
+  ]
+}
