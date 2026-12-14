@@ -1,0 +1,44 @@
+{
+  "date": "2026-12-14",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "pass",
+      "note": "First turn 22 words, concrete 30-day deadline before welcome; unlike Friday's greeting-first public outage hook and Monday Dec 7's generic greeting. First mentions identify agencies, payment provider, AI companies and G20."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Cross-checked memo sections 2–4 and Maryland statement against script. Kept deadlines separate from completed actions; attributed AI claims to state, distinguished APEXX and airline statements and Jet2 payment impact from Ryanair. Removed implication of a universal qualification rule from letter (asks for community access under safeguards); no claim of confirmed crypto break or G20 agreement."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Shortened hypothetical abandoned server and alternative-controls passages; expanded operational technology with physical example, explained booking reference phishing without technical jargon. Read each opening and long turn aloud mentally; no numerical CVEs or nested lists."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Compared Dec 6, 7, 10, 11 hooks and dialogue. Riya questions inventory while Mark explains, then leads cryptography story and clarifies boundaries; Mark asks about booking references. Friday callback confirmed in live feed, with genuinely new emergency declaration. No reused lines or jokes."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Second look at ten candidates: lead combines fresh national deadlines with new state coordination, airline story earns second slot for direct consumer impact; G20 meeting latest but less concrete than cryptographers' first-party position. Czech government outage duplicates public-service angle; older Plume Castle and Avant not used. Distinct payoffs: discovery versus remediation, reservation integrity, dual-use access, concrete collaboration versus meetings."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Opening uncued, second turn jingle, three stings, first sign-off outro, both speakers, no stage directions or invented delivery tags. Actual repository check passed with zero warnings."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-14",
+    "result": "Script passes.",
+    "errors": [],
+    "warnings": [],
+    "spoken_words": 1432,
+    "environment_note": "feedparser missing; check-only import shim raises if parse is called; repository's actual check executed."
+  }
+}

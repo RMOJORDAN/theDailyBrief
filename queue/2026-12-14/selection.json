@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-14",
+  "guide": "V3.4",
+  "published_memory": "Live RSS confirms 2026-12-11, 07, 06; December 10 queue only compared for style. No new script on any of 13 branches.",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "candidates": [
+    {
+      "name": "Federal directive and Maryland emergency response",
+      "date": "2026-12-11 to 13",
+      "lane": "cyber/AI",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: concrete federal deadlines and new Maryland emergency actions since Friday, not a repeat of portal outage; combine related but distinct developments.",
+      "urls": [
+        "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/",
+        "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc",
+        "https://www.cbsnews.com/baltimore/news/marylanders-still-unable-file-unemployment-state-seeks-alternatives/?intcid=CNR-01-0623",
+        "https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/"
+      ]
+    },
+    {
+      "name": "Ryanair and Jet2 APEXX payment provider breach",
+      "date": "2026-12-11 to 12",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "Material consumer impact and distinct booking-integrity controls; multiple named company statements.",
+      "urls": [
+        "https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd",
+        "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+      ]
+    },
+    {
+      "name": "Australia G20 AI executive talks",
+      "date": "2026-12-13",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 40,
+      "decision": "selected",
+      "rationale": "Most recent cross-border AI governance development; no implied agreement or attribution of attacks.",
+      "urls": [
+        "https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/"
+      ]
+    },
+    {
+      "name": "Plume Castle bootkit investigation",
+      "date": "2026-12-10",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 40,
+      "decision": "skipped",
+      "rationale": "Primary report slightly outside preferred weekend window; other fresh developments more urgent.",
+      "urls": [
+        "https://cloud.google.com/blog/topics/threat-intelligence/from-edge-appliances-to-fileless-windows-residency-plume-castle-deploys-flashhill-bootkit-and-coldstart-memory-only-framework?linkId=64625581"
+      ]
+    },
+    {
+      "name": "Cryptography researchers' open letter",
+      "date": "2026-12-11",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "selected",
+      "rationale": "Fresh response to earlier restrictions; concrete tension between legitimate research and misuse, direct primary sources.",
+      "urls": [
+        "https://cryptography-letter.ai/",
+        "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+      ]
+    },
+    {
+      "name": "Czech Interior Ministry service disconnection",
+      "date": "2026-12-11",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Strong government outage story, but overlaps public service disruption and lacks newer verified restoration development.",
+      "urls": [
+        "https://www.reuters.com/technology/czech-interior-ministry-faces-cyberattack-takes-websites-offline-2026-12-10/",
+        "https://mzv.gov.cz/toronto/en/visa_and_consular_services/miscellaneous/cyberattack_on_the_information_systems.html?force_format=mobile"
+      ]
+    },
+    {
+      "name": "Avant vendor credential breach",
+      "date": "2026-12-07",
+      "lane": "cyber",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 1,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 33,
+      "decision": "skipped",
+      "rationale": "Earlier incident reporting and insufficient verification of current count; no substantive fresh development established.",
+      "urls": [
+        "https://www.skillthropic.com/breach-tracker/avant-2026-12"
+      ]
+    },
+    {
+      "name": "orjson vulnerability research",
+      "date": "2026-12-13",
+      "lane": "cyber",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 1,
+        "interest": 3
+      },
+      "total": 32,
+      "decision": "skipped",
+      "rationale": "Discovery only, no verified original advisory before shortlist cutoff.",
+      "urls": [
+        "https://securitynewsfeed.com/archive/2026-12/"
+      ]
+    },
+    {
+      "name": "GitLab hidden AI agent instructions",
+      "date": "2026-12-13",
+      "lane": "AI/cyber",
+      "scores": {
+        "impact": 2,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 1,
+        "interest": 4
+      },
+      "total": 30,
+      "decision": "skipped",
+      "rationale": "Discovery only, lacking verified primary detail.",
+      "urls": [
+        "https://securitynewsfeed.com/archive/2026-12/"
+      ]
+    },
+    {
+      "name": "OpenAI mathematical manuscripts",
+      "date": "2026-12-11 to 13",
+      "lane": "AI",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 1,
+        "interest": 4
+      },
+      "total": 30,
+      "decision": "skipped",
+      "rationale": "Discovery only; claims not independently verified and not necessary for stronger lineup.",
+      "urls": [
+        "https://www.emerjable.com/ai-news-updates/"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,287 @@
+{
+  "title": "Morning Brief for Monday, December 14",
+  "summary": "A federal cybersecurity directive and Maryland emergency response, European airline payment-provider breach, cryptographers' appeal over AI research access, and Australia's G20 talks with AI executives.",
+  "rundown": [
+    "Welcome and federal cybersecurity directive, Maryland update",
+    "Airline payment provider breach and reservation security",
+    "Cryptography researchers challenge AI restrictions",
+    "Australia's G20 AI cybersecurity talks",
+    "Sign-off"
+  ],
+  "callback": "December 11 published episode: state unemployment portal disruptions; new Maryland emergency declaration and National Guard support.",
+  "facts": [
+    {
+      "fact": "December 11 memorandum directs federal civilian agencies to use advanced AI as authorized, appropriate and effective; 30-day maintained inventory of internet-facing IT and OT; 90-day risk assessments.",
+      "source": "White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    },
+    {
+      "fact": "Remediate when feasible, document alternative controls where timely remediation infeasible, remove unnecessary exposure; update incident playbooks for simultaneous cross-agency incidents.",
+      "source": "White House",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    },
+    {
+      "fact": "Independent reporting confirms the Friday directive and inventory deadline.",
+      "source": "Federal News Network",
+      "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/"
+    },
+    {
+      "fact": "Maryland declared state of emergency Dec 11; unemployment portal offline to safeguard data; state characterizes attacks as AI-driven, cites outside support backlogs and National Guard cyber support.",
+      "source": "Maryland Governor's Office",
+      "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+    },
+    {
+      "fact": "December 13 CBS report says state still sought alternative filing options.",
+      "source": "CBS Baltimore",
+      "url": "https://www.cbsnews.com/baltimore/news/marylanders-still-unable-file-unemployment-state-seeks-alternatives/?intcid=CNR-01-0623"
+    },
+    {
+      "fact": "Ryanair reports 500,000 passengers' names, contacts and booking references compromised at APEXX; Jet2 reports 75,000 affected including 23 with payment details accessed.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd"
+    },
+    {
+      "fact": "Ryanair says own IT and payment information unaffected, halted APEXX processing, limited changes to affected bookings and warned about targeted phishing; APEXX says contained and scope investigation ongoing.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "fact": "Anthropic December 8 policy restricts novel/improved methods to break widely used cryptography including post-quantum algorithms and vetted researchers; routine implementation fixes intended to remain allowed; legitimate math research may be flagged.",
+      "source": "Anthropic",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+      "fact": "December 11 letter asks Anthropic and OpenAI for research access under narrow safeguards; authors argue adversaries can use other models and defender restrictions may be counterproductive.",
+      "source": "Cryptography researchers",
+      "url": "https://cryptography-letter.ai/"
+    },
+    {
+      "fact": "Albanese met OpenAI, Anthropic and Alphabet executives Sunday at G20 in Florida, proposed cooperating with Australian intelligence and cybersecurity agencies; OpenAI says no evidence links its models to recent Australian attacks.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/"
+    },
+    {
+      "fact": "Reuters reports attacks across Australian retail, banking and services.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/"
+    }
+  ],
+  "sources": [
+    {
+      "name": "White House",
+      "title": "National Security Presidential Memorandum/NSPM-19",
+      "url": "https://www.whitehouse.gov/presidential-actions/2026/12/national-security-presidential-memorandum-nspm-19/"
+    },
+    {
+      "name": "Maryland Governor's Office",
+      "title": "Governor Moore Declares State of Emergency to Protect Marylanders Against Recent AI-Driven Cyber Incidents",
+      "url": "https://governor.maryland.gov/news/press-releases/governor-moore-declares-state-emergency-protect-marylanders-against-recent-ai-driven-cyber-inc"
+    },
+    {
+      "name": "CBS Baltimore",
+      "title": "Marylanders still unable to file for unemployment as state seeks alternatives",
+      "url": "https://www.cbsnews.com/baltimore/news/marylanders-still-unable-file-unemployment-state-seeks-alternatives/?intcid=CNR-01-0623"
+    },
+    {
+      "name": "Associated Press",
+      "title": "Airlines say data from over half a million customers has been compromised",
+      "url": "https://apnews.com/article/f55b74dd4ef656c81f7b755b0c1205fd"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Ryanair data breach at payment provider impacts 500,000 passengers",
+      "url": "https://www.bleepingcomputer.com/news/security/ryanair-data-breach-at-payment-provider-impacts-500-000-passengers/"
+    },
+    {
+      "name": "Cryptography researchers",
+      "title": "A Statement from Cryptography Researchers",
+      "url": "https://cryptography-letter.ai/"
+    },
+    {
+      "name": "Anthropic",
+      "title": "Updates to our Usage Policy and cyber safeguards for cryptanalysis",
+      "url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+    },
+    {
+      "name": "Reuters",
+      "title": "Australian prime minister urges human control of AI amid wave of cyberattacks",
+      "url": "https://www.reuters.com/world/asia-pacific/australian-prime-minister-urges-human-control-ai-amid-wave-cyberattacks-2026-12-13/"
+    },
+    {
+      "name": "Federal News Network",
+      "title": "Trump directs agencies to take fast action on cyber gaps in response to AI threats",
+      "url": "https://federalnewsnetwork.com/cybersecurity/2026/12/trump-directs-agencies-to-take-fast-action-on-cyber-gaps-in-response-to-ai-threats/"
+    }
+  ],
+  "memorable": [
+    "A reservation is something you can change, not just a record you can read.",
+    "A polished inventory document isn't going to protect a forgotten server by itself."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "The White House has given federal agencies thirty days to find their internet-facing systems. Morning, I'm Mark. This is the Morning Brief."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Monday, December fourteenth. Riya, I suspect a lot of government technology teams have a very different Monday morning planned now.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "I think so. President Trump signed a national security memorandum on Friday directing civilian federal agencies to identify and secure the technology they expose to the internet. And he's directing them to use advanced AI tools where their use is authorized, appropriate and effective."
+    },
+    {
+      "speaker": "mark",
+      "text": "The first deadline is thirty days to establish an inventory that stays up to date. That covers regular information technology, like web servers, and operational technology, like programmable equipment controlling a physical process."
+    },
+    {
+      "speaker": "riya",
+      "text": "Now, why start by making a list? Shouldn't these agencies already know what systems they have?"
+    },
+    {
+      "speaker": "mark",
+      "text": "They should. But imagine a team sets up an internet-facing server for a temporary project and forgets it when the project ends. That's why a list should stay up to date, rather than be a one-time survey."
+    },
+    {
+      "speaker": "riya",
+      "text": "Within ninety days, agencies are to assess the risks to each system identified in that first inventory. They're also directed to remove internet access that isn't needed, fix weaknesses where feasible, and put alternative protections in place where a timely fix isn't possible."
+    },
+    {
+      "speaker": "mark",
+      "text": "If a system is essential to a public service, taking it down immediately for repairs may not be possible. You need alternative protections while the permanent work gets done."
+    },
+    {
+      "speaker": "riya",
+      "text": "There's a separate directive to update federal incident response procedures to account for multiple agencies being attacked at the same time. That matters particularly in light of what we covered on Friday, when several states' unemployment benefit websites were unavailable."
+    },
+    {
+      "speaker": "mark",
+      "text": "Maryland's governor, Wes Moore, declared a state of emergency on Friday. His office says the state's unemployment insurance portal was disconnected for protection while the incident was investigated. Maryland describes the recent attacks as AI-driven, although the announcement doesn't establish which models or methods were used."
+    },
+    {
+      "speaker": "riya",
+      "text": "The Maryland National Guard is providing additional cyber expertise. The state says there's a shortage of available outside technical support because of demand. And as CBS Baltimore reported Sunday, Maryland was still working on alternatives for people who couldn't file claims."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's a particularly important detail. It's one thing to write an incident plan that assumes you can call a specialist when you need help. It's another when several organizations are calling that same specialist."
+    },
+    {
+      "speaker": "riya",
+      "text": "And on the federal side, these new deadlines are instructions, not evidence that the work is already done. The measure of success will be what agencies actually discover and correct. A polished inventory document isn't going to protect a forgotten server by itself."
+    },
+    {
+      "speaker": "mark",
+      "text": "Let's turn to travel. Two European airlines have disclosed data breaches at the same payment service provider, and one of them has restricted what passengers can change about their flights online.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "The Irish low-cost carrier Ryanair says information on around half a million passengers was compromised at APEXX Global, a company that handles payments for merchants. Ryanair says its own computer systems weren't breached."
+    },
+    {
+      "speaker": "mark",
+      "text": "The exposed data includes names, contact details and booking references. According to Ryanair, payment information was not compromised. But British budget airline Jet2 says about seventy-five thousand of its customers were affected by the same incident, and payment details were accessed for twenty-three of them."
+    },
+    {
+      "speaker": "riya",
+      "text": "So no payment information for Ryanair customers, but some payment information for Jet2 customers. That's a good example of why a supplier's breach doesn't necessarily have the same consequences for every business it serves."
+    },
+    {
+      "speaker": "mark",
+      "text": "The booking reference is what caught my attention. Most people think of a card number as sensitive. A flight reservation number might not sound quite as dangerous."
+    },
+    {
+      "speaker": "riya",
+      "text": "Until you get a message from someone who already knows it. Imagine receiving a text about your upcoming flight that includes your real booking reference and asks you to confirm a change through a link. You're much more likely to believe that message came from the airline. That's a hypothetical, but Ryanair specifically warns that the leaked information could make impersonation attempts more convincing."
+    },
+    {
+      "speaker": "mark",
+      "text": "And it's taking steps to protect reservations. According to the cybersecurity news outlet BleepingComputer, affected passengers can't make certain changes, such as changing their flight date or passenger name, through the usual online process. They have to contact customer service instead. Some other changes, like adding baggage, remain available."
+    },
+    {
+      "speaker": "riya",
+      "text": "A rather inconvenient security measure, but there's an actual purpose to it. A reservation is something you can change, not just a record you can read."
+    },
+    {
+      "speaker": "mark",
+      "text": "APEXX says the incident was contained and is still investigating its scope. Ryanair has stopped routing payments through that company for now. In other words, the supplier saying it's contained and the airline deciding when it's comfortable using the service again are two separate judgments."
+    },
+    {
+      "speaker": "riya",
+      "text": "If you're traveling and receive an unexpected booking message, especially one demanding payment, go to the airline's website or app yourself. The fact that a message contains accurate details about your flight is not proof that the sender is legitimate."
+    },
+    {
+      "speaker": "riya",
+      "text": "Meanwhile, cryptography researchers are objecting to restrictions that two AI companies have announced on using their most capable models to investigate the mathematics that protects our online systems.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "The companies are Anthropic, which makes Claude, and OpenAI, which makes ChatGPT. Last Tuesday, Anthropic updated Claude's usage rules to prohibit work on new or improved methods for breaking widely deployed cryptography. That includes algorithms intended to withstand quantum computers."
+    },
+    {
+      "speaker": "riya",
+      "text": "And on Friday, researchers published an open letter asking both companies to reconsider. Their argument is that testing the security of encryption is part of how we discover what needs to be repaired before somebody exploits it."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's a distinction between fixing an ordinary flaw in the way a program uses encryption and discovering a weakness in the mathematical design of the encryption itself. Anthropic says its new restrictions are not intended to stop the former. But they do cover developing improved methods to break the underlying algorithms, including for customers in its vetted cyber research program."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the boundary isn't always obvious. Suppose you're studying a mathematical problem that might eventually contribute to a better encryption design, but it also has implications for breaking an existing one. Anthropic acknowledges that some legitimate math research could be blocked by its safeguards."
+    },
+    {
+      "speaker": "mark",
+      "text": "The letter isn't asking for unrestricted access for everyone. The researchers want the cryptography community to have access with protections against misuse. They argue that attackers could turn to other models, leaving legitimate defenders at a disadvantage."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's their argument, not an established outcome. The other concern is that giving more people access to powerful code-breaking capabilities might increase the chance that somebody misuses them. The hard part is designing safeguards that take both possibilities seriously."
+    },
+    {
+      "speaker": "mark",
+      "text": "And there's no reason to conclude that the encryption on your bank account has suddenly become useless. The dispute is about access to research tools and how to respond to findings, not an announcement that all those systems have been defeated."
+    },
+    {
+      "speaker": "riya",
+      "text": "What I find interesting is that the same capability can be part of the threat and part of the process that makes the defenses stronger. Who gets access, and under what conditions, may matter just as much as the technical capability itself."
+    },
+    {
+      "speaker": "mark",
+      "text": "That same issue came up in Florida yesterday. On the sidelines of the G20 summit, a gathering of major world economies, Australia's prime minister Anthony Albanese met executives from leading AI companies.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "Australia has been dealing with cyberattacks affecting businesses in retail, banking and other services. Albanese says he proposed closer cooperation between the AI companies and his country's intelligence and cybersecurity agencies."
+    },
+    {
+      "speaker": "mark",
+      "text": "He spoke with the heads of OpenAI, Anthropic and Alphabet, Google's parent company. OpenAI told Reuters it had found no evidence connecting its models to the recent Australian attacks."
+    },
+    {
+      "speaker": "riya",
+      "text": "Notice how careful we have to be with that. There's a legitimate concern about AI making attacks easier. But a company's statement that it hasn't found a link to its own models doesn't tell us every tool that was used in those incidents."
+    },
+    {
+      "speaker": "mark",
+      "text": "And a meeting between executives and government officials isn't a new security system. We'll want to see whether it produces concrete cooperation, with rules for how information gets shared and how defensive work is carried out."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's the thread through today's news. The technology is moving quickly, but having someone accountable for how it's used is still essential."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's our Morning Brief for Monday. Thanks for making us part of your morning. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Have a good week. We'll be back with more."
+    }
+  ]
+}
