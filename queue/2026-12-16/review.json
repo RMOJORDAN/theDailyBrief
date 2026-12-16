@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-16",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Rechecked Monday's countdown-first hook, Friday's greeting-first outage hook, and December 7 greeting-first Microsoft lead. New hook asks a specific customer question about roadside assistance, names Mark and show in 20 words; second turn identifies the two-insurer lead and today's date. Added plain-language SEC description and defined Reuters on first mention."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Reopened both SEC filings, Anthropic report and Reuters coverage, plus AP article. Kept Allstate's AI attribution as company belief, not confirmed cause; no common attacker or data theft claimed. Replaced vague recruitment outcome answer with Anthropic's limited observed September figures (190 entered, 15 arrived, one recorded enlisted) and explicit scope. Removed Politico-specific claim because full text was inaccessible; AP supports earlier independent-testing proposal. No claims from unverified CISA tracker."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Replaced dense regulatory phrasing with release-testing example, explained the employee benefits portal in everyday terms, separated outage/restoration from confidentiality, and cut redundant clauses. Numbers are spoken in words; no tags or spoken citations."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Compared Friday/Monday Mark-as-operational-explainer passages; Riya now opens and explains the first two reporting blocks while Mark probes operational impact, then Mark opens the policy block and Riya offers an independent testing example. Replaced repetitive question-answer about regulation with a specific challenge about verification; no forced joke about victims or callbacks to unconfirmed episodes."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Independent lineup comparison: tied 44-point insurance and recruitment stories; insurance lead has immediate customer stakes and SEC disclosure contrast, recruitment second for personal and cross-platform harm; current Washington proposal follows without recycling Monday's G20 story. Deferred high-impact CISA tracker item because primary advisory specifics could not be verified, and December 10 Anthropic risk update because stale. Payoffs differ: continuity versus privacy, limits of provider takedowns, distinction between a proposed regulator and law. No filler or quick hits."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Executed repository's unchanged brief.py check --date 2026-12-16 against final script, with temporary fail-fast shim for missing feedparser import (unused by check); result Script passes., exit 0, no warnings. 1402 spoken words; 45 turns; two stings, second-turn jingle, first sign-off outro, both speakers, no tags. Supplementary shape/URLs/score checks executed before commit. No production functions called."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONPATH=$PWD/check-only python brief.py check --date 2026-12-16",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "warnings": [],
+    "dependency_note": "Local feedparser was absent; isolated fail-fast import shim permitted check only and would raise on any feed parse. No repository source was altered.",
+    "spoken_words": 1402,
+    "turns": 45,
+    "supplemental": {
+      "requiredFields": true,
+      "speakers": true,
+      "cues": true,
+      "hook": true,
+      "sourceLedger": true,
+      "review": true,
+      "selection": true,
+      "production": true
+    }
+  }
+}

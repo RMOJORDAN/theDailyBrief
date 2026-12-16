@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-16",
+  "edition": "V3.4",
+  "timezone": "America/Chicago",
+  "base": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "published_history": {
+    "rss": "https://brief.mydailybrief.us/feed.xml",
+    "confirmed": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14"
+    ],
+    "not_on_live_feed": [
+      "2026-12-10"
+    ],
+    "notes": "Live feed read and prior matching production scripts compared; December 10 used only as available hook comparison, not published callback. No callback used."
+  },
+  "candidates": [
+    {
+      "lane": "cybersecurity",
+      "headline": "Allstate service disruptions and MetLife benefits data exposure",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: primary filings, independently reported; combine the separate incidents for contrast without alleging linkage.",
+      "urls": [
+        "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm",
+        "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm",
+        "https://www.reuters.com/legal/government/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-2026-12-15/",
+        "https://www.reuters.com/legal/litigation/metlife-reveals-data-breach-cyber-hacks-surge-2026-12-15/"
+      ]
+    },
+    {
+      "lane": "AI/security",
+      "headline": "AI-assisted deceptive wartime recruitment exposed by Anthropic/OpenAI/Meta",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Fresh cross-platform investigation; substantial human stakes and a distinct security lesson.",
+      "urls": [
+        "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia",
+        "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+      ]
+    },
+    {
+      "lane": "AI",
+      "headline": "OpenAI proposes federal AI safety regulator",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 40,
+      "decision": "selected",
+      "rationale": "New Washington proposal distinct from Monday's G20 talks; regulatory uncertainty clearly explained.",
+      "urls": [
+        "https://apnews.com/article/14e2ef3f802a02e266c9feddda746e7a",
+        "https://www.politico.com/news/2026/12/15/sam-altman-says-federal-ai-safety-plan-should-target-model-development-01211674"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "CISA adds vCenter and ONLYOFFICE flaws to exploited catalog",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "High operational relevance but direct advisory and vendor details not retrieved; don't promote tracking summaries as primary evidence.",
+      "urls": [
+        "https://fsoc.feb2k.cloud/events/1356",
+        "https://agi.security/watch?from=2026-12-10&to=2026-12-16"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Trend Micro partner portal breach and IIS response",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "New disclosure but Friday already featured IIS; stronger fresh stories and insufficient separately corroborated mechanism.",
+      "urls": [
+        "https://www.trendmicro.com/ja_jp/about/announce/announces-20261215-01.html",
+        "https://success.trendmicro.com/en-US/solution/KA-0025508"
+      ]
+    },
+    {
+      "lane": "AI/security",
+      "headline": "Anthropic updates alignment and AI R&D risk assessment",
+      "date": "2026-12-10",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 1,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Six-day-old release; newsletter recap on Dec 15 not a new development.",
+      "urls": [
+        "https://www.anthropic.com/news/risk-report-updates?lctg=6763ed49909efa5935018297&stream=top",
+        "https://dailyaibrief.com/newsletters/ai-policy-brief/2026-12-15-anthropic-says-alignment-risk-has-risen-us-officials-discuss-tighter-oversight-of-frontier-ai-and-more-ai-policy-brief-99"
+      ]
+    },
+    {
+      "lane": "AI/security",
+      "headline": "Pentagon requests AI computing funding",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Important prospective spending, not a confirmed allocation; less directly actionable and single reporting source.",
+      "urls": [
+        "https://www.washingtonpost.com/national-security/2026/12/15/boost-ai-capacity-pentagon-requests-50-billion-computing-power/"
+      ]
+    },
+    {
+      "lane": "AI/privacy",
+      "headline": "French model privacy audit library PANAME",
+      "date": "2026-12-07",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 1,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Primary release older than eligibility window; no consequential current update.",
+      "urls": [
+        "https://www.cnil.fr/en/paname"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Apple fixes and reported exploited Chrome-related flaw",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 1,
+        "interest": 2
+      },
+      "total": 33,
+      "decision": "skipped",
+      "rationale": "Aggregator lead only; no primary security bulletin retrieved, so not suitable for warning listeners.",
+      "urls": [
+        "https://cybersecurity.feedwatch.news/?incidente=inc-2026-avant-19047f&lang=en&period=tutto"
+      ]
+    },
+    {
+      "lane": "AI/governance",
+      "headline": "UK chatbot safety consultation",
+      "date": "2026-12-08",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 29,
+      "decision": "skipped",
+      "rationale": "Older consultation; no new development retrieved and Friday already covered UK AI safety practices.",
+      "urls": [
+        "https://hansard.parliament.uk/pdf/Commons/2026-12-08#page=123"
+      ]
+    }
+  ],
+  "editorial_decision": "Three full stories, no quick hits. Separate AI and cyber lanes; no quota. Allstate/MetLife wins tied top score for personal service/benefit stakes and two primary disclosures. Recruitment is equally important and distinct; agency proposal beats less-supported CISA specifics and stale governance. No need to fill slots."
+}

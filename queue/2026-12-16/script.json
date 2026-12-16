@@ -1,0 +1,305 @@
+{
+  "title": "Morning Brief for Wednesday, December 16",
+  "summary": "Two American insurers disclose cyber incidents, AI providers reveal deceptive wartime recruitment, and OpenAI proposes federal oversight of advanced AI.",
+  "rundown": [
+    "Welcome and Allstate/MetLife: service interruption versus data exposure",
+    "Anthropic and other AI providers: deceptive wartime recruitment",
+    "OpenAI: proposed federal AI regulator and independent evaluation",
+    "Sign-off"
+  ],
+  "callback": "none",
+  "facts": [
+    {
+      "fact": "Allstate identified suspicious activity beginning November 18, believes it was AI-driven cyberattacks, and investigation is ongoing; full nature, scope and impact not yet known.",
+      "source": "SEC — Allstate",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
+    },
+    {
+      "fact": "Allstate took applications offline and restricted access, disrupting customer service, agent support and new sales; backup plans handled claims and roadside assistance.",
+      "source": "SEC — Allstate",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
+    },
+    {
+      "fact": "Allstate took steps to avoid coverage loss and late fees due to service interruption and does not currently expect material financial impact.",
+      "source": "SEC — Allstate",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
+    },
+    {
+      "fact": "Reuters reported Allstate CEO described sustained AI-driven attacks over several weeks.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/government/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-2026-12-15/"
+    },
+    {
+      "fact": "MetLife incident involved US group benefits portals November 18; certain systems offline less than a day, portals stable; data exposed, forensic experts engaged, police notified, no known fraudulent misuse, notifications as appropriate.",
+      "source": "SEC — MetLife",
+      "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm"
+    },
+    {
+      "fact": "MetLife filing does not specify exposed data categories or affected count; neither filing links the incidents.",
+      "source": "SEC — MetLife",
+      "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm"
+    },
+    {
+      "fact": "MetLife provides insurance and employee benefits; Reuters independently reported its disclosure.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/legal/litigation/metlife-reveals-data-breach-cyber-hacks-surge-2026-12-15/"
+    },
+    {
+      "fact": "Anthropic disclosed December 15 that its threat intelligence team disrupted a Russia-based deceptive recruitment operation using Claude, targeting vulnerable job seekers including in Zimbabwe, Botswana and Ecuador, seeking one-year Russian armed forces contracts.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    {
+      "fact": "Anthropic observed chatbots masquerading as humans and human recruiters; continues monitoring. September records showed about 190 people entered the process, at least 15 arrived in Russia and one was recorded as enlisted; these are observed records, not overall totals.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    {
+      "fact": "Reuters reported Anthropic, OpenAI and Meta products were misused in the operation.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+    },
+    {
+      "fact": "AP reported December 15 that Sam Altman and Greg Brockman were pitching a new federal AI regulator focused on powerful models with international counterpart, with political prospects uncertain.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/14e2ef3f802a02e266c9feddda746e7a"
+    },
+    {
+      "fact": "AP described lack of consensus and administration preference for lighter controls; proposal not a law.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/14e2ef3f802a02e266c9feddda746e7a"
+    },
+    {
+      "fact": "AP reports Altman and Anthropic CEO Dario Amodei previously called for independent testing of leading AI models before release.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/14e2ef3f802a02e266c9feddda746e7a"
+    }
+  ],
+  "sources": [
+    {
+      "name": "SEC — Allstate",
+      "title": "Allstate Form 8-K, December 15, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/899051/000089905126000166/all-20261215.htm"
+    },
+    {
+      "name": "SEC — MetLife",
+      "title": "MetLife Form 8-K, filed December 15, 2026",
+      "url": "https://www.sec.gov/Archives/edgar/data/1099219/000109921926000069/met-20261118.htm"
+    },
+    {
+      "name": "Reuters",
+      "title": "Allstate investigates AI-driven cyberattacks, sees no material financial impact",
+      "url": "https://www.reuters.com/legal/government/allstate-investigates-ai-driven-cyberattacks-sees-no-material-financial-impact-2026-12-15/"
+    },
+    {
+      "name": "Reuters",
+      "title": "MetLife reveals data breach as cyber hacks jump at life insurers",
+      "url": "https://www.reuters.com/legal/litigation/metlife-reveals-data-breach-cyber-hacks-surge-2026-12-15/"
+    },
+    {
+      "name": "Anthropic",
+      "title": "Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine",
+      "url": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    },
+    {
+      "name": "Reuters",
+      "title": "Russian firm used AI to lure foreign men to fight in Ukraine, AI companies say",
+      "url": "https://www.reuters.com/technology/russian-firm-used-ai-lure-foreign-men-fight-ukraine-ai-companies-say-2026-12-15/"
+    },
+    {
+      "name": "Associated Press",
+      "title": "OpenAI's leaders are pushing for a new federal agency to regulate AI tech",
+      "url": "https://apnews.com/article/14e2ef3f802a02e266c9feddda746e7a"
+    }
+  ],
+  "memorable": [
+    "So when someone tells you a service is back online, that answers one question. It doesn't answer whether the information behind that service is still private.",
+    "An industry leader asking for a regulator is news. It is not the regulator arriving."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "If your insurance company goes offline, can you still get a tow? I'm Mark, and this is the Morning Brief."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Wednesday, December sixteenth. Riya, good morning. We've got two major American insurers talking about cyberattacks, and their disclosures tell very different stories.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "Morning! Let's start with Allstate, the company that insures cars and homes. In a filing yesterday with the Securities and Exchange Commission, the federal markets regulator, it said it believes AI was behind attacks on its technology systems."
+    },
+    {
+      "speaker": "mark",
+      "text": "And that suspicion dates back to November eighteenth. So we're talking about something that began nearly a month ago, not a sudden outage yesterday."
+    },
+    {
+      "speaker": "riya",
+      "text": "Reuters, the news agency, also reported that Allstate's chief executive described sustained attacks over several weeks. But Allstate believes these were AI-driven attacks. Its investigation has not established their full scope or nature."
+    },
+    {
+      "speaker": "mark",
+      "text": "What did happen to customers? Because somebody stranded beside a highway doesn't much care what an incident looks like on a security dashboard."
+    },
+    {
+      "speaker": "riya",
+      "text": "Allstate says it deliberately shut down some applications and restricted access to systems while responding. That interrupted customer service, support for insurance agents, and sales of new policies. It switched to backup arrangements for handling claims and providing roadside assistance."
+    },
+    {
+      "speaker": "mark",
+      "text": "Ah. So it's not necessarily the attacker who switched every service off. Taking systems offline can be part of the defense."
+    },
+    {
+      "speaker": "riya",
+      "text": "Exactly. Imagine you're running the response team. You need to stop suspicious activity, but you also need that person on the side of the road to get help. Both jobs are yours, and they don't stop being yours just because the computers are down."
+    },
+    {
+      "speaker": "mark",
+      "text": "Allstate says it took steps to keep affected customers from losing coverage or being charged late fees because of the interruptions. That's a significant detail. The response includes deciding what happens when a customer can't do the thing the company normally requires them to do."
+    },
+    {
+      "speaker": "riya",
+      "text": "And Allstate doesn't currently expect a significant financial impact from the incident. That isn't the same thing as saying no customer experienced disruption. Those are different measures."
+    },
+    {
+      "speaker": "mark",
+      "text": "Which brings us to MetLife, another large insurer, but one that also provides benefits through people's employers. Its disclosure yesterday actually confirms that some information was exposed."
+    },
+    {
+      "speaker": "riya",
+      "text": "MetLife says it detected an incident involving its American group benefits portals on November eighteenth, the same date Allstate gave. But neither filing establishes a connection between these attacks."
+    },
+    {
+      "speaker": "mark",
+      "text": "If you've ever logged into a benefits website to manage your dental or insurance coverage through work, that's the kind of service we're talking about. The company says the affected systems were down for less than a day and are now operating normally."
+    },
+    {
+      "speaker": "riya",
+      "text": "It has hired outside investigators and notified law enforcement. It hasn't identified in this filing exactly which types of information were exposed or how many people were affected. It says it's unaware of fraudulent use and will notify affected customers as appropriate."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's an interesting contrast here. MetLife has relatively good news about getting its systems running, but a confirmed data exposure. Allstate describes disruption and its response to suspected AI attacks, but the filing doesn't establish what information, if any, was taken."
+    },
+    {
+      "speaker": "riya",
+      "text": "So when someone tells you a service is back online, that answers one question. It doesn't answer whether the information behind that service is still private."
+    },
+    {
+      "speaker": "mark",
+      "text": "And if you're a customer of either company, look for updates through the insurer's official channels. An unexpected message claiming you need to reverify your benefits isn't itself evidence that your account was affected."
+    },
+    {
+      "speaker": "riya",
+      "text": "Now let's talk about a different way AI can be used to hurt people. Anthropic, the company behind the AI assistant Claude, says it disrupted the use of its service in an operation deceptively recruiting foreign nationals for Russia's war against Ukraine.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "Recruiting people to fight a war? With a chatbot?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. The report came out yesterday. Anthropic says the operation was based in Russia and was particularly interested in people looking for work in economically vulnerable parts of the world. It identified targets in countries including Zimbabwe, Botswana and Ecuador."
+    },
+    {
+      "speaker": "mark",
+      "text": "And these aren't necessarily people who started out wanting to join a military. They may have been looking for employment abroad."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's the concern. Anthropic says people interacted with automated chat services that presented themselves as human beings. Human recruiters were also involved. According to the company, the organization was trying to get foreign nationals into yearlong contracts with the Russian armed forces."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's an important distinction. These were people running an operation and using AI as part of it, not a chatbot independently deciding to recruit people."
+    },
+    {
+      "speaker": "riya",
+      "text": "Exactly. Reuters reported yesterday that OpenAI and Meta, as well as Anthropic, identified misuse of their technology in the scheme. OpenAI makes ChatGPT, and Meta runs social platforms including Facebook and Instagram."
+    },
+    {
+      "speaker": "mark",
+      "text": "What do we know about how many people actually ended up going to fight?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Anthropic says it examined records showing about a hundred and ninety people entered the recruitment process in September. At least fifteen were recorded as having arrived in Russia, and one as having enlisted. Those figures describe the records investigators saw, not the overall number of recruits."
+    },
+    {
+      "speaker": "mark",
+      "text": "What strikes me is how different this is from the usual conversation about AI security. We're used to asking whether a computer can detect a malicious piece of software. Here, the person having the conversation might not even know they're talking to a computer."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the message doesn't have to be technically sophisticated to be harmful. If the promise is a chance to earn money and take care of your family, that's a very powerful reason to trust someone. Especially if the conversation seems personal."
+    },
+    {
+      "speaker": "mark",
+      "text": "Anthropic says it's continuing to monitor its service for the operation's return. But blocking accounts at one AI provider doesn't demonstrate that the entire recruitment operation has ended."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's the challenge for the companies. They can intervene on their own platforms. The people behind an operation can have a much wider presence than any single provider can see. The human consequences make cooperation especially important here."
+    },
+    {
+      "speaker": "mark",
+      "text": "Which takes us to Washington, where OpenAI wants the United States to create an entirely new agency to oversee its industry. The Associated Press reported yesterday that the company is taking that proposal to federal policymakers.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "An AI company asking the government for a new regulator. That is not the usual stereotype of a technology executive."
+    },
+    {
+      "speaker": "mark",
+      "text": "No. OpenAI's chief executive, Sam Altman, and its president, Greg Brockman, are proposing federal oversight focused on the most advanced AI systems, with a counterpart at the international level. The idea is to keep development within the bounds of what people can control."
+    },
+    {
+      "speaker": "riya",
+      "text": "Here's the part I want to know: who gets to examine a model before it's released? According to the Associated Press, Altman and the head of Anthropic had previously called for independent testing of the most advanced models before release."
+    },
+    {
+      "speaker": "mark",
+      "text": "And there's a big difference between that kind of proposal and an actual legal requirement. This isn't a law or an agency that's already been established."
+    },
+    {
+      "speaker": "riya",
+      "text": "Imagine the company announces that its next model passed every safety test. I'd want to know what it was tested on, and whether an independent team could check the results."
+    },
+    {
+      "speaker": "mark",
+      "text": "And you'd still need to monitor what happens after release. The recruitment report we just discussed is a vivid example of why testing an AI assistant isn't the end of the security job."
+    },
+    {
+      "speaker": "riya",
+      "text": "Right. If the organization building a product is also the only one deciding whether it meets a safety standard, that's a very different arrangement from independent assessment."
+    },
+    {
+      "speaker": "mark",
+      "text": "The Associated Press notes that there's no consensus on legislation, and President Trump's administration has favored relatively light restrictions on AI development. Whether this proposal gets political support remains unclear."
+    },
+    {
+      "speaker": "riya",
+      "text": "For now, what matters is what actually changes. Who would have authority to inspect the most powerful models? What happens when a company fails a safety evaluation? And would independent investigators get the information they need? Those are questions a real framework would have to answer."
+    },
+    {
+      "speaker": "mark",
+      "text": "We'll keep an eye on the proposal. Until then, the distinction is simple: an industry leader asking for a regulator is news. It is not the regulator arriving."
+    },
+    {
+      "speaker": "riya",
+      "text": "And that's quite enough to chew on for a Wednesday morning."
+    },
+    {
+      "speaker": "mark",
+      "text": "Thanks for spending part of your morning with us. I'm Mark, and this has been the Morning Brief.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "I'm Riya. Have a great Wednesday, and we'll see you next time."
+    }
+  ]
+}
