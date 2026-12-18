@@ -1,0 +1,213 @@
+{
+  "date": "2026-12-18",
+  "edition": "V3.4",
+  "timezone": "America/Chicago",
+  "base": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "published_history": {
+    "rss": "https://brief.mydailybrief.us/feed.xml",
+    "confirmed": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16"
+    ],
+    "not_on_live_feed": [
+      "2026-12-10"
+    ],
+    "notes": "First RSS request returned 403; explicit RSS Accept and User-Agent retry succeeded. Corresponding production scripts read. Dec 10 for wording comparison only."
+  },
+  "candidates": [
+    {
+      "lane": "cyber",
+      "headline": "Barracuda email gateway exploitation and patch",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: exploited security appliance; vendor and Canadian advisory confirm urgency; independent evidence angle.",
+      "urls": [
+        "https://trust.barracuda.com/security/cve-2026-151754",
+        "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275"
+      ]
+    },
+    {
+      "lane": "AI",
+      "headline": "State AG lawsuit seeking independent AI oversight and development halt",
+      "date": "2026-12-16",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Filed case is concrete change after Wednesday's policy proposal; allegations and requested injunction not judicial findings.",
+      "urls": [
+        "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/",
+        "https://rhodeislandcurrent.com/2026/12/16/rhode-island-ag-joins-3-other-ags-to-sue-high-risk-ai-companies-seeking-safeguards/"
+      ]
+    },
+    {
+      "lane": "cyber",
+      "headline": "US Justice Department emergency alert intrusion",
+      "date": "2026-12-16",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "Confirmed legacy system attack, new beyond prior IIS coverage; distinguish attributed data theft and technical cause.",
+      "urls": [
+        "https://www.reuters.com/world/us-justice-department-targeted-ai-powered-cyberattacks-forbes-reports-2026-12-16/",
+        "https://www.cybersecuritydive.com/news/justice-department-cyberattack-emergency-alert-system-nemesiis/886163/"
+      ]
+    },
+    {
+      "lane": "cyber",
+      "headline": "State Department potential security incident",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Grouped with DOJ; distinguish possible incident and unknown cause/impact. No separate segment.",
+      "urls": [
+        "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
+      ]
+    },
+    {
+      "lane": "cyber",
+      "headline": "Banks face AI-fueled cyberattacks; possible state actors",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "New WSJ reporting but scope and attribution uncertain; individual bank denial of cyber connection; thin evidence.",
+      "urls": [
+        "https://www.wsj.com/finance/banking/banks-facing-ai-fueled-cyberattacks-suspected-from-china-state-actors-043d9930"
+      ]
+    },
+    {
+      "lane": "AI safety",
+      "headline": "Retailers pull AI chatbot toys after consumer tests",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 4
+      },
+      "total": 37,
+      "decision": "skipped",
+      "rationale": "Strong human-interest candidate but full AP article inaccessible and underlying report not retrieved.",
+      "urls": [
+        "https://apnews.com/article/136f07eec327f3bedce3e30873ad2bfc"
+      ]
+    },
+    {
+      "lane": "cyber",
+      "headline": "Trend Micro Japanese server breach linked to IIS",
+      "date": "2026-12-16",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Earlier disclosure reviewed Wednesday; newer coverage not clearly substantive; DOJ is fresher.",
+      "urls": [
+        "https://www.techradar.com/pro/security/nemesiis-attacks-hit-trend-micro-security-firm-admits-japanese-operation-was-affected-in-widespread-attack"
+      ]
+    },
+    {
+      "lane": "AI governance",
+      "headline": "Microsoft and Amazon sign US AI safety accord",
+      "date": "2026-12-16",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Primary pact text not retrieved; less consequential than lawsuit and overlaps policy discussion.",
+      "urls": [
+        "https://indianexpress.com/article/technology/tech-news-technology/amazon-microsoft-sign-trumps-ai-safety-accord-what-does-it-require-of-ai-companies-11009778/"
+      ]
+    },
+    {
+      "lane": "AI governance",
+      "headline": "Trump open to AI guardrails talks but rejects broad international regulation",
+      "date": "2026-12-15",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 29,
+      "decision": "skipped",
+      "rationale": "Broad G20 governance covered Monday and oversight Wednesday; no fresh development.",
+      "urls": [
+        "https://apnews.com/article/352bf4ae9f84a5f7ffdd1d71f727cd84"
+      ]
+    },
+    {
+      "lane": "AI technology",
+      "headline": "Reuters retrospective: AI in 2026 five surprises",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 2,
+        "relevance": 3,
+        "urgency": 0,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 23,
+      "decision": "skipped",
+      "rationale": "Retrospective; new lawsuit evaluated separately.",
+      "urls": [
+        "https://www.reuters.com/technology/artificial-intelligence/ai-2026-five-surprises-that-defined-year-2026-12-17/"
+      ]
+    }
+  ],
+  "editorial_decision": "Three main stories, State Department grouped with DOJ. Barracuda and lawsuit tie at 44; Barracuda leads for immediate patch and evidence decisions; federal incidents next, AI legal change last. No lane quota or filler."
+}

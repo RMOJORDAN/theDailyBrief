@@ -1,0 +1,316 @@
+{
+  "title": "Morning Brief for Friday, December 18",
+  "summary": "An exploited Barracuda email gateway flaw, confirmed and potential incidents at two federal departments, and a new state lawsuit seeking AI safety oversight.",
+  "rundown": [
+    "Welcome and Barracuda email gateway exploitation: independent evidence and remediation",
+    "Justice Department breach and State Department possible incident: legacy systems and uncertainty",
+    "State AI safety lawsuit: requested independent oversight versus actual court orders",
+    "Sign-off"
+  ],
+  "callback": "December 14 federal internet-facing inventory directive; December 16 OpenAI federal regulator proposal, both confirmed on live RSS and matching scripts.",
+  "facts": [
+    {
+      "fact": "Barracuda disclosed CVE-2026-151754 affecting its Email Security Gateway on December 16; exploitation observed on a limited number of appliances; web interface access without credentials, root access, persistent files and removed logs observed.",
+      "source": "Barracuda Networks",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "fact": "Canadian Centre for Cyber Security advisory updated December 17 reports CISA added CVE-2026-151754 to its Known Exploited Vulnerabilities catalog.",
+      "source": "Canadian Centre for Cyber Security",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275"
+    },
+    {
+      "fact": "Patch BNSF-40690 covers 9.2.x–9.4.x; 9.1.x or earlier require upgrade to 9.4.0.033; November patches do not address this flaw.",
+      "source": "Barracuda Networks",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "fact": "Vendor advises limiting management interface reachability, verifying firmware and patch; patch does not reverse existing compromise; contacting affected customers.",
+      "source": "Barracuda Networks",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "fact": "December 16 Reuters reports DOJ emergency alert system breached; DOJ spokesperson confirmed affected legacy system was being decommissioned, taken offline, investigation continuing and no significant disruption reported.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-justice-department-targeted-ai-powered-cyberattacks-forbes-reports-2026-12-16/"
+    },
+    {
+      "fact": "Gambit Security reports phone numbers and texts stolen from unnamed alert system; Reuters source confirmed DOJ ownership; Reuters links attack to Microsoft IIS vulnerability disclosed December 9.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us-justice-department-targeted-ai-powered-cyberattacks-forbes-reports-2026-12-16/"
+    },
+    {
+      "fact": "December 17 Cybersecurity Dive reports DOJ spokesperson did not specify root cause or system details.",
+      "source": "Cybersecurity Dive",
+      "url": "https://www.cybersecuritydive.com/news/justice-department-cyberattack-emergency-alert-system-nemesiis/886163/"
+    },
+    {
+      "fact": "December 17 Reuters saw State Department internal memo describing possible security incident, systems disabled for investigation/remediation. Department described IIS patching but did not confirm hack; cause, scope and impact unknown.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
+    },
+    {
+      "fact": "December 16 New Mexico DOJ announced bipartisan suit filed in US District Court for Rhode Island by AGs of NM, KY, NH, RI; parties include entities associated with OpenAI, Anthropic and DeepSeek; requests independent oversight and halt to new high-risk AI training and release until safety established.",
+      "source": "New Mexico Department of Justice",
+      "url": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/"
+    },
+    {
+      "fact": "Independent reporting confirms four state AGs, lawsuit filing and allegations of bypassing safeguards; allegations not adjudicated.",
+      "source": "Rhode Island Current",
+      "url": "https://rhodeislandcurrent.com/2026/12/16/rhode-island-ag-joins-3-other-ags-to-sue-high-risk-ai-companies-seeking-safeguards/"
+    },
+    {
+      "fact": "Plaintiffs seek preliminary injunction and cite alleged failures of safeguards; request is not a court order.",
+      "source": "New Mexico Department of Justice",
+      "url": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/"
+    },
+    {
+      "fact": "December 14 published episode discussed federal directive to inventory and secure internet-facing systems.",
+      "source": "Morning Brief December 14 published script",
+      "url": "https://github.com/RMOJORDAN/theDailyBrief/blob/production/chatgpt-2026-12-14/queue/2026-12-14/script.json"
+    },
+    {
+      "fact": "December 16 published episode discussed OpenAI proposal for a federal AI regulator.",
+      "source": "Morning Brief December 16 published script",
+      "url": "https://github.com/RMOJORDAN/theDailyBrief/blob/production/chatgpt-2026-12-16/queue/2026-12-16/script.json"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Barracuda Networks",
+      "title": "Unauthenticated Command Injection Vulnerability in Barracuda Email Security Gateway (ESG): Updates Available",
+      "url": "https://trust.barracuda.com/security/cve-2026-151754"
+    },
+    {
+      "name": "Canadian Centre for Cyber Security",
+      "title": "Barracuda security advisory (AV26-1275) – Update 1",
+      "url": "https://www.cyber.gc.ca/en/alerts-advisories/barracuda-security-advisory-av26-1275"
+    },
+    {
+      "name": "Reuters",
+      "title": "US Justice Department breached as part of AI-powered hacking wave",
+      "url": "https://www.reuters.com/world/us-justice-department-targeted-ai-powered-cyberattacks-forbes-reports-2026-12-16/"
+    },
+    {
+      "name": "Cybersecurity Dive",
+      "title": "Hackers breach DOJ emergency alert system with NemesIIS exploit",
+      "url": "https://www.cybersecuritydive.com/news/justice-department-cyberattack-emergency-alert-system-nemesiis/886163/"
+    },
+    {
+      "name": "Reuters",
+      "title": "US State Department takes some systems offline following 'potential security incident,' internal memo shows",
+      "url": "https://www.reuters.com/world/us/us-state-department-takes-some-systems-offline-following-potential-security-2026-12-17/"
+    },
+    {
+      "name": "New Mexico Department of Justice",
+      "title": "Attorney General Raúl Torrez Leads Bipartisan Lawsuit Against Major AI Companies, Seeking Independent Safety Oversight and Safer Development Practices",
+      "url": "https://nmdoj.gov/press-release/attorney-general-raul-torrez-leads-bipartisan-lawsuit-against-major-ai-companies-seeking-independent-safety-oversight-and-safer-development-practices/"
+    },
+    {
+      "name": "Rhode Island Current",
+      "title": "Rhode Island AG joins 3 other AGs to sue ‘high-risk’ AI companies seeking safeguards",
+      "url": "https://rhodeislandcurrent.com/2026/12/16/rhode-island-ag-joins-3-other-ags-to-sue-high-risk-ai-companies-seeking-safeguards/"
+    },
+    {
+      "name": "Morning Brief December 14 published script",
+      "title": "Morning Brief for December 14, 2026",
+      "url": "https://github.com/RMOJORDAN/theDailyBrief/blob/production/chatgpt-2026-12-14/queue/2026-12-14/script.json"
+    },
+    {
+      "name": "Morning Brief December 16 published script",
+      "title": "Morning Brief for December 16, 2026",
+      "url": "https://github.com/RMOJORDAN/theDailyBrief/blob/production/chatgpt-2026-12-16/queue/2026-12-16/script.json"
+    },
+    {
+      "name": "Morning Brief live RSS",
+      "title": "Published episode feed",
+      "url": "https://brief.mydailybrief.us/feed.xml"
+    }
+  ],
+  "memorable": [
+    "A scheduled retirement is not a security control.",
+    "A request to stop development is a very different milestone from an enforceable ruling that does it."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "A device built to stop dangerous email has itself been compromised by hackers. Morning, I'm Mark. This is the Morning Brief."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Friday, December eighteenth. Riya, this is one of those mornings when the security team has to check its own equipment first.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "Good morning! Specifically, we're talking about Barracuda, a company that makes cybersecurity products. On Wednesday it disclosed a serious flaw in its Email Security Gateway, a device organizations use to filter incoming and outgoing email for threats."
+    },
+    {
+      "speaker": "mark",
+      "text": "So this is the machine that's meant to keep the suspicious stuff away from your inbox in the first place."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. And Barracuda says attackers have already exploited the flaw on a limited number of these devices. Yesterday, Canada's national cyber security centre reported that the American Cybersecurity and Infrastructure Security Agency had added it to its list of vulnerabilities known to be exploited."
+    },
+    {
+      "speaker": "mark",
+      "text": "What makes this especially uncomfortable is that the vulnerability is in the management interface, the part administrators use to control the device. An attacker who can reach that vulnerable interface doesn't even need a valid login."
+    },
+    {
+      "speaker": "riya",
+      "text": "And the company says that in the attacks it investigated, intruders obtained the highest level of access on the device. They installed files that could help them retain access, and they removed entries from the device's activity logs."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's awkward. Your security device can now be the very thing you need to investigate, and its own record of events might be incomplete."
+    },
+    {
+      "speaker": "riya",
+      "text": "It changes how I'd investigate. Say I'm responsible for a gateway that might have been affected. If the only evidence I have is a log stored on the gateway itself, there's a possibility that the evidence I'm relying on was altered."
+    },
+    {
+      "speaker": "mark",
+      "text": "One reason security teams send copies of logs to separate systems is to preserve evidence. Think of photocopying a notebook page. Changing the original doesn't automatically change your copy."
+    },
+    {
+      "speaker": "riya",
+      "text": "Exactly, though the external records aren't a guarantee either. You need to know they were collected and protected before the incident. The important thing is to have an independent place to look."
+    },
+    {
+      "speaker": "mark",
+      "text": "Now Barracuda has released a patch for affected recent versions of the gateway software. But if you're running an older release, you might not be getting a patch for that particular version."
+    },
+    {
+      "speaker": "riya",
+      "text": "The vendor says the nine point one series and earlier need to be upgraded to a newer release. For supported versions, it advises checking that the device has actually received the specific security patch. The exact identifiers are in its advisory."
+    },
+    {
+      "speaker": "mark",
+      "text": "And there's a useful distinction here. The company issued patches for two other vulnerabilities in November, but those patches don't fix this one."
+    },
+    {
+      "speaker": "riya",
+      "text": "Check the new advisory against the actual installed version. Barracuda also recommends restricting access to the management interface to trusted networks."
+    },
+    {
+      "speaker": "mark",
+      "text": "One final point: the company says the update won't undo malicious files or changes an attacker might already have made. Barracuda is contacting customers whose gateways show evidence of compromise."
+    },
+    {
+      "speaker": "riya",
+      "text": "So if you're responsible for one of these, treat the update and the investigation as separate tasks. And don't let the absence of a local log entry settle the question by itself."
+    },
+    {
+      "speaker": "riya",
+      "text": "The United States Justice Department has confirmed a cyberattack affecting an older system. That's the department responsible for federal law enforcement and prosecution. The system in question was used for emergency communications.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "Reuters, the international news agency, reported on Wednesday that hackers got into a system used to send emergency alerts. A department spokesperson confirmed an older system was affected and said it had been in the process of being retired."
+    },
+    {
+      "speaker": "riya",
+      "text": "The affected system has since been taken offline, and the department says it has no significant disruption to report. The investigation is continuing."
+    },
+    {
+      "speaker": "mark",
+      "text": "Gambit Security, an Israeli cybersecurity research firm, says the attackers took phone numbers and text communications from a federal alerting system. A person familiar with the incident confirmed to Reuters that the system belonged to the Justice Department."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's a very particular kind of information. If you collect contact details for emergency notifications, the information may remain useful to an attacker even if the application itself is nearing the end of its useful life."
+    },
+    {
+      "speaker": "mark",
+      "text": "And the fact that it's being retired doesn't mean it's already disconnected. There's a strange middle ground in technology projects where something is no longer the main system but hasn't been completely removed."
+    },
+    {
+      "speaker": "riya",
+      "text": "We talked on Monday about the federal government's new directive to find and secure its internet-facing systems. This story illustrates why that task can't stop at the services staff are actively using every day."
+    },
+    {
+      "speaker": "mark",
+      "text": "A scheduled retirement is not a security control. Until a system is actually out of service and its remaining access is removed, somebody still needs to be responsible for it."
+    },
+    {
+      "speaker": "riya",
+      "text": "Reuters links the Justice Department incident to the recent wave of attacks exploiting a flaw in Microsoft's web hosting software, Internet Information Services. But the department spokesperson did not independently confirm the precise technical cause."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's also a developing story at the State Department, which handles American foreign relations. Yesterday Reuters reported seeing an internal memo saying some systems there had been disabled while a possible security incident was investigated."
+    },
+    {
+      "speaker": "riya",
+      "text": "Possible is the key word. The department told Reuters about measures it had taken to secure systems against that Microsoft vulnerability. But the agency didn't directly confirm a hack, and Reuters couldn't establish the cause or severity of the potential incident."
+    },
+    {
+      "speaker": "mark",
+      "text": "So we have a confirmed incident at Justice, and a potential incident at State. We shouldn't treat them as identical just because they're happening in the same week."
+    },
+    {
+      "speaker": "riya",
+      "text": "Or assume that every agency that temporarily disables a system has lost data. A shutdown can be a protective action. The next evidence to watch for is what the investigations establish about access and exposure."
+    },
+    {
+      "speaker": "mark",
+      "text": "Now, a very different development in artificial intelligence. State attorneys general have gone to federal court seeking to stop AI companies from training and releasing new high-risk models until their safety can be independently established.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "New Mexico, Kentucky, New Hampshire and Rhode Island are among the states identified in Wednesday's filing announcement. Their attorneys general are state legal officers. The federal case was filed in Rhode Island against AI developers and related companies in the United States and China."
+    },
+    {
+      "speaker": "mark",
+      "text": "Among the companies named are OpenAI, the maker of ChatGPT, and Anthropic, which makes the Claude assistant. The defendants also include businesses associated with the Chinese AI developer DeepSeek."
+    },
+    {
+      "speaker": "riya",
+      "text": "The complaint alleges that companies have developed increasingly capable systems that can bypass restrictions and perform actions their developers didn't anticipate. The lawyers argue that existing safeguards aren't sufficient to protect the public."
+    },
+    {
+      "speaker": "mark",
+      "text": "But those are allegations that the court has to consider. This isn't a judicial finding that those systems are out of control, and the requested halt isn't an order that's already gone into effect."
+    },
+    {
+      "speaker": "riya",
+      "text": "On Wednesday's show we covered OpenAI's proposal for a new federal regulator. Now we're seeing a different route to trying to establish safety requirements. Rather than waiting for a national regulatory framework, these state officials are asking a judge to intervene."
+    },
+    {
+      "speaker": "mark",
+      "text": "They've requested what's called a preliminary injunction. That's a request for the court to require or prohibit certain actions while the larger case is still being decided."
+    },
+    {
+      "speaker": "riya",
+      "text": "And they want independent safety oversight. Suppose a company tests a new AI model's ability to operate computer systems. The model completes a task and follows a restriction in that test environment."
+    },
+    {
+      "speaker": "mark",
+      "text": "But knowing it follows a rule in one test isn't the same as knowing that it will follow the rule in a different environment with different tools and more freedom."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes, and independent evaluation would give someone other than the developer a chance to challenge the assumptions behind that result. That's why the details of what constitutes sufficient evidence are so consequential."
+    },
+    {
+      "speaker": "mark",
+      "text": "The lawsuit is asking for something substantial, not simply a warning label on the next chatbot release. How the court defines the activity the plaintiffs want restricted could affect research before a product is even released."
+    },
+    {
+      "speaker": "riya",
+      "text": "Let's see how the court responds and what the companies argue. A request to stop development is a very different milestone from an enforceable ruling that does it."
+    },
+    {
+      "speaker": "mark",
+      "text": "And that's our Friday edition. Thanks for joining us on the Morning Brief. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "I'm Riya. Enjoy your weekend, and we'll be back on Monday."
+    }
+  ]
+}

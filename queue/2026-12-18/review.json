@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-18",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared Dec 7 greeting-first Microsoft, Dec 11 unemployment opening, Dec 14 deadline-first and Dec 16 question-first hooks. Rewrote today's lead as a 21-word counterintuitive consequence: security device itself compromised. Second turn date/co-host; Riya identifies Barracuda and email filter role before mechanism; introduced DOJ, State, Gambit, Reuters, AI companies and attorneys general for first-time listeners."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Rechecked Barracuda actual advisory and Canada's Dec 17 update; no blanket assertion every gateway affected, credentials not required only if interface reachable. Vendor says patch doesn't undo changes. Reopened both Reuters reports and Cybersecurity Dive: confirmed DOJ legacy-system incident, Gambit-attributed data theft, Reuters linkage to IIS, not a department-confirmed mechanism; State incident only potential. Rechecked NM DOJ release and independent RI Current; state count differs in another Rhode Island release, so name four independently supported participants without claiming exhaustive count. Injunction requested, not granted. Verified both prior callbacks against live RSS and scripts."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Simplified logs/independent records example to notebook photocopy analogy, labeled as explanatory; kept CVE and patch identifier in metadata instead of dense spoken codes. Clarified preliminary injunction in plain English; omitted attack procedure and repetitive patches language."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Compared Dec 14 and Dec 16 Mark operational examples/Riya initial reporting. Here Mark explains management interface/independent evidence and opens AI court story; Riya opens federal story, delivers operational insight and challenges certainty. Reworked forced quip into grounded reaction about incomplete records. Both contribute beyond asking questions; no invented running jokes."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "10 ranked contenders in separate cyber and AI scans. Barracuda tied with lawsuit at 44; exploit and immediate remediation win lead. DOJ and uncertain State update grouped; fresh consequences distinguish from prior IIS coverage. Lawsuit changes earlier regulator discussion into court action. Deferred AI toys because AP full text unavailable, bank attribution because thin evidence, and older/stale stories. Payoffs: independent logs, ownership through retirement, legal request versus ruling; no quota or filler."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Executed actual unchanged brief.py check --date 2026-12-18 with isolated fail-fast feedparser import shim; Script passes. Exit 0, zero warnings. 1389 words, 44 turns; both voices, uncued first turn, jingle second, two stings and outro on first sign-off. All required fields, source ledger and cue shape confirmed by supplemental executable check."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONPATH=$PWD/check-only python brief.py check --date 2026-12-18",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "warnings": [],
+    "dependency_note": "Missing feedparser import in temporary workspace recovered with isolated fail-fast shim; actual checker called without changing repository code. Shim cannot parse any feeds.",
+    "spoken_words": 1389,
+    "turns": 44,
+    "supplemental": {
+      "fields": true,
+      "speakers": true,
+      "cues": true,
+      "hook": true,
+      "sourceLedger": true,
+      "selection": true,
+      "review": true,
+      "checker": true
+    }
+  }
+}
