@@ -1,0 +1,217 @@
+{
+  "date": "2026-12-21",
+  "edition": "V3.4",
+  "timezone": "America/Chicago",
+  "base": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "published_history": {
+    "rss": "https://brief.mydailybrief.us/feed.xml",
+    "confirmed": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18"
+    ],
+    "notes": "Compared matching production scripts for publication and hook, memorable lines and host patterns. No callback forced."
+  },
+  "candidates": [
+    {
+      "lane": "AI/national security",
+      "headline": "Senate passes advanced AI chip export-control legislation",
+      "date": "2026-12-20",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Newest major development, bipartisan passage, not enacted; ties hardware controls and national security to tangible policy.",
+      "urls": [
+        "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/",
+        "https://www.banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate/",
+        "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac",
+        "https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233"
+      ]
+    },
+    {
+      "lane": "AI safety",
+      "headline": "Anthropic expands Claude pretraining safeguards",
+      "date": "2026-12-18",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "New specific company policy, directly verified; complements hardware story through diffusion of knowledge, not recycled regulator talk.",
+      "urls": [
+        "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+        "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Renfe confirms passenger account data theft",
+      "date": "2026-12-18",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Confirmed data theft before holiday travel with clear primary notice and independent weekend reporting; clear actionable distinction for password hashes.",
+      "urls": [
+        "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas",
+        "https://www.rtve.es/noticias/20261218/renfe-ciberataque-robo-datos-usuarios/17366761.shtml",
+        "https://www.afp.com/es/node/3858869"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Citizen Lab documents suspected Candiru WeChat zero-click exploit",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 40,
+      "decision": "skipped",
+      "rationale": "Strong research but disclosed Thursday, fix already available, no fresh weekend development; do not present old exploit as current unpatched threat.",
+      "urls": [
+        "https://citizenlab.ca/research/candirus-zero-click-exploit-against-android-wechat-users/",
+        "https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "1Password extension autofill privacy leakage",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Credible research with partial fixes; disclosure on Thursday, independent report Friday, important but narrower and lower impact than new passenger breach; no need to add filler.",
+      "urls": [
+        "https://www.terra.security/blog/1leak-1password-autofill-leak",
+        "https://www.bleepingcomputer.com/news/security/side-channel-attack-could-leak-1password-vault-data-to-any-site/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "SonicWall SMA1000 vulnerability targeted in attacks",
+      "date": "2026-12-18",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Fresh and actionable, but customer compromise is not established; available government advisory and article do not substantiate broader claim; similar appliance angle to Friday.",
+      "urls": [
+        "https://digital.nhs.uk/cyber-alerts/2026/cc-4927",
+        "https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Orlen disconnects refinery and suspends gas trading",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Major critical-infrastructure incident; original Thursday disclosure beyond preferred weekend window, no substantive newer verified development; no speculation about attribution.",
+      "urls": [
+        "https://live.euronext.com/en/financial-news/cyberattack-hits-orlen-gas-trading-plus-czech-and-lithuanian-operations"
+      ]
+    },
+    {
+      "lane": "AI/cybersecurity",
+      "headline": "Microsoft CEO warns of AI-enabled attacks",
+      "date": "2026-12-21",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 35,
+      "decision": "skipped",
+      "rationale": "Current commentary but not a concrete new incident or control; repeated general theme from earlier episodes.",
+      "urls": [
+        "https://www.reuters.com/legal/litigation/microsofts-nadella-warns-ai-is-making-cyberattacks-easier-urges-cheaper-defences-2026-12-21/"
+      ]
+    },
+    {
+      "lane": "AI/cybersecurity",
+      "headline": "Mercor confirms November incident after customer pauses",
+      "date": "2026-12-17",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Thursday CEO confirmation; limited specifics or fresh follow-up; recent disclosure older than selected stories.",
+      "urls": [
+        "https://www.reuters.com/legal/litigation/ai-startup-mercor-confirms-second-cyberattack-this-year-after-anthropic-pause-2026-12-17/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "GLS Spanish subsidiary reports data exposure",
+      "date": "2026-12-19",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 2
+      },
+      "total": 32,
+      "decision": "skipped",
+      "rationale": "Credible AFP report but little detail and no primary notice retrieved; Renfe independently substantiated and distinct enough.",
+      "urls": [
+        "https://www.afp.com/es/node/3858869"
+      ]
+    }
+  ],
+  "editorial_decision": "Three full stories; no quota. Senate and Anthropic tie at 44; newest Senate action leads, then its conceptual link to Anthropic's knowledge controls, then Renfe's distinct personal security issue. Skipped Thursday candidates without confirmed substantial new follow-up, plus narrower or thinly supported stories. No recycled headlines."
+}

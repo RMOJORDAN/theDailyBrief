@@ -1,0 +1,304 @@
+{
+  "title": "Morning Brief for Monday, December 21",
+  "summary": "The US Senate passes advanced AI chip export-control measures, Anthropic announces restrictions on AI pretraining research, and Spain's Renfe confirms passenger account data theft.",
+  "rundown": [
+    "Welcome and Senate AI chip export-control package",
+    "Anthropic's new AI research safeguards and the difference between equipment and knowledge",
+    "Renfe passenger account breach and hashed passwords",
+    "Sign-off"
+  ],
+  "callback": "none",
+  "facts": [
+    {
+      "fact": "Senate passed export-control package Dec 20 including Overwatch advanced chip export restrictions, Chip Security mechanisms to prevent diversion and MATCH Act alignment with allies on semiconductor manufacturing equipment.",
+      "source": "US Senate Banking Committee",
+      "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/"
+    },
+    {
+      "fact": "Senator Jim Banks confirmed unanimous consent passage of Overwatch Act as part of Export Controls Modernization Act on Dec 20.",
+      "source": "Senator Jim Banks",
+      "url": "https://www.banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate/"
+    },
+    {
+      "fact": "AP reports Dec 20 Senate action after investigations into advanced Nvidia chips reaching China despite restrictions; House expected to consider similar legislation Monday; passage is not enactment.",
+      "source": "Associated Press",
+      "url": "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac"
+    },
+    {
+      "fact": "Reuters independently reported Senate passage Dec 20, chip tracking and allied manufacturing equipment restrictions, expected House consideration Monday.",
+      "source": "Reuters",
+      "url": "https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233"
+    },
+    {
+      "fact": "Anthropic announced Dec 18 next Opus model will block LLM pretraining research at all model sizes, including training data, tokenizers, architecture, optimizers and scaling; other ML and coding not targeted; imperfect blocks could affect legitimate work.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "fact": "Anthropic describes risk of algorithms making AI training more compute-efficient; separately changed training of public models to slow gains in LLM research capability.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "fact": "Anthropic says blocks will be visible; acknowledges June safeguard reduced quality invisibly before being changed to visible fallback.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "fact": "Reuters independently reported Dec 18/19 announcement and rationale of compute-efficiency improvements spreading as ideas.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/"
+    },
+    {
+      "fact": "Renfe detected unauthorized access Dec 14, suspected start Dec 11 and confirmed data exfiltration Dec 13; investigation ongoing.",
+      "source": "Renfe Viajeros",
+      "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas"
+    },
+    {
+      "fact": "Renfe lists email addresses, telephone numbers, hashed password records and loyalty card numbers; no known affected card data or identity documents and no known fraud.",
+      "source": "Renfe Viajeros",
+      "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas"
+    },
+    {
+      "fact": "Renfe recommends changing account password and any reused passwords; warns of phishing and guessing weak passwords.",
+      "source": "Renfe Viajeros",
+      "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas"
+    },
+    {
+      "fact": "RTVE reported Dec 18 disclosure with data categories and password changes.",
+      "source": "RTVE Noticias",
+      "url": "https://www.rtve.es/noticias/20261218/renfe-ciberataque-robo-datos-usuarios/17366761.shtml"
+    },
+    {
+      "fact": "AFP reported Dec 19 Renfe breach and no disclosed affected count.",
+      "source": "AFP",
+      "url": "https://www.afp.com/es/node/3858869"
+    },
+    {
+      "fact": "Anthropic says blocked requests will visibly fall back to an earlier Claude model automatically in its apps; API developers can opt in.",
+      "source": "Anthropic",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    }
+  ],
+  "sources": [
+    {
+      "name": "US Senate Banking Committee",
+      "title": "Warren Statement on Passage of Export Control Bills",
+      "url": "https://www.banking.senate.gov/newsroom/minority/warren-statement-on-passage-of-export-control-bills/"
+    },
+    {
+      "name": "Senator Jim Banks",
+      "title": "Banks’ Overwatch Act Passes the Senate",
+      "url": "https://www.banks.senate.gov/news/press-releases/banks-overwatch-act-passes-the-senate/"
+    },
+    {
+      "name": "Associated Press",
+      "title": "Congress rushes to tighten AI export controls in aftermath of Nvidia investigations",
+      "url": "https://apnews.com/article/154d0d0aa1d72b540fdd49ca5e1e7cac"
+    },
+    {
+      "name": "Reuters",
+      "title": "US Senate passes export-control legislation amid Nvidia concerns",
+      "url": "https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233"
+    },
+    {
+      "name": "Anthropic",
+      "title": "Expanding our safeguards on AI research",
+      "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+    },
+    {
+      "name": "Reuters",
+      "title": "Anthropic expands Claude safeguards on AI research",
+      "url": "https://www.reuters.com/business/anthropic-expands-claude-safeguards-block-pretraining-research-2026-12-19/"
+    },
+    {
+      "name": "Renfe Viajeros",
+      "title": "Notificación Personas Afectadas",
+      "url": "https://www.renfe.com/es/es/ayuda/notificacion-personas-afectadas"
+    },
+    {
+      "name": "RTVE Noticias",
+      "title": "Renfe detectó el lunes un ciberataque con un robo masivo de datos de usuarios que pudo comenzar el pasado viernes",
+      "url": "https://www.rtve.es/noticias/20261218/renfe-ciberataque-robo-datos-usuarios/17366761.shtml"
+    },
+    {
+      "name": "AFP",
+      "title": "Spain's rail operator hit by cyberattack",
+      "url": "https://www.afp.com/es/node/3858869"
+    }
+  ],
+  "memorable": [
+    "Knowing something about you is not the same as proving who I am.",
+    "A physical chip has to be manufactured and delivered. Knowledge can move in a paper, a piece of software, or even a conversation."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "The Senate wants to track advanced AI chips after export. Good morning, I'm Mark, and this is the Morning Brief."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Monday, December twenty-first. Riya, Congress has managed to agree on something involving artificial intelligence, and just before Christmas.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "Morning! Well, there's a real development from the weekend. Early Sunday, the United States Senate passed a package of legislation aimed at tightening export controls on advanced AI technology. The measures passed without objection."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's about which countries can buy certain American technology, not a restriction on what ordinary people can do with a chatbot."
+    },
+    {
+      "speaker": "riya",
+      "text": "Correct. The immediate backdrop is concern about advanced chips from Nvidia, the American company whose processors power many of the big AI training systems. The Associated Press, the news agency, reports that lawmakers are investigating how some of those chips reached China despite existing restrictions."
+    },
+    {
+      "speaker": "mark",
+      "text": "So there are already rules about shipments. What would the Senate's package add?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Elizabeth Warren, the senior Democrat on the Senate Banking Committee, outlined three main provisions in a statement yesterday. One would tighten restrictions on selling advanced AI chips to China and other countries of concern. Another would require security mechanisms to help monitor chips that are exported and prevent them being diverted."
+    },
+    {
+      "speaker": "mark",
+      "text": "Imagine a shipment is approved for a legitimate customer overseas. The paperwork might be perfectly in order when the chips leave the country. That doesn't necessarily guarantee where they're going to end up."
+    },
+    {
+      "speaker": "riya",
+      "text": "Precisely. And another provision concerns the equipment used to manufacture these chips. The aim is to coordinate export restrictions with other countries that supply important machinery for the semiconductor industry."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's a different point in the supply chain. You could restrict the sale of the finished processor, but if another country can buy everything it needs to make an equivalent processor itself, the restriction has a different effect."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's the thinking behind the proposal. Senator Jim Banks, a Republican from Indiana who sponsored one of the measures, also confirmed that it passed as part of the larger export controls package."
+    },
+    {
+      "speaker": "mark",
+      "text": "I want to underline the legislative status here. The Senate's acted. The House of Representatives is expected to consider legislation today, according to the Associated Press. That's not the same as saying the package has become law."
+    },
+    {
+      "speaker": "riya",
+      "text": "And when we talk about controlling advanced AI, controlling the chips is only part of the picture. It's partly a question of physical equipment, where it goes, and what a buyer can build with it. But what if the thing that gives a developer a major advantage is an idea rather than another truckload of hardware?"
+    },
+    {
+      "speaker": "mark",
+      "text": "Which brings us to a significant decision from Anthropic, the American AI company behind the Claude assistant. On Friday it announced new restrictions on using its models to help build future large language models.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "Starting with its next Opus model, one of Claude's advanced model families, Anthropic says it will block certain pretraining research. In its own apps, those requests will automatically switch to an earlier Claude model."
+    },
+    {
+      "speaker": "mark",
+      "text": "Pretraining is the early stage of building a large language model. That's when it learns patterns from large collections of data, before developers refine it for particular tasks."
+    },
+    {
+      "speaker": "riya",
+      "text": "The restriction isn't simply on somebody asking Claude to train a gigantic model. Anthropic says it will apply to questions about training data, model design, ways of optimizing training, and other related research, at all model sizes."
+    },
+    {
+      "speaker": "mark",
+      "text": "All sizes? So a researcher working on something small could also run into these limits?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. The company acknowledges the safeguards won't be perfect and could affect some legitimate work unintentionally. It says ordinary coding and research on other kinds of machine learning, like systems for detecting fraud or recommending products, are not the intended targets."
+    },
+    {
+      "speaker": "mark",
+      "text": "And the motivation is rather interesting. Anthropic is especially worried about improvements that let developers accomplish more with fewer computing resources."
+    },
+    {
+      "speaker": "riya",
+      "text": "Right. In the company's announcement, it describes the risk of AI helping discover increasingly efficient ways to build more AI. An advance in how we train a model could make an existing collection of chips do work that previously required a much bigger one."
+    },
+    {
+      "speaker": "mark",
+      "text": "Which is where this connects back to the Senate story. A physical chip has to be manufactured and delivered. Knowledge can move in a paper, a piece of software, or even a conversation. Once it's out, you can't put it back in a warehouse."
+    },
+    {
+      "speaker": "riya",
+      "text": "Anthropic says it has also changed how it trains its publicly available models to slow their progress in this particular area of research. That's separate from the request blocking. One determines whether the newest assistant handles your request. The other affects what the model itself knows."
+    },
+    {
+      "speaker": "mark",
+      "text": "And the company says the blocks in its next Opus model will be visible. It acknowledged that an earlier measure introduced in June reduced the quality of some responses without telling users, and that was a mistake."
+    },
+    {
+      "speaker": "riya",
+      "text": "That's an important issue for someone doing serious research. If the assistant tells you it's switched to an earlier model, at least you know which tool you're working with. A silent change could leave you wondering whether the problem is your research or the assistant."
+    },
+    {
+      "speaker": "mark",
+      "text": "We don't yet know how well the new restrictions will work in practice, or how often they'll interfere with legitimate research. It's Anthropic's own plan, not a universal restriction across the AI industry."
+    },
+    {
+      "speaker": "riya",
+      "text": "And it shows how difficult it is to control the pace of AI development. Restricting the hardware and restricting the assistance that helps people use that hardware more efficiently are two very different approaches."
+    },
+    {
+      "speaker": "riya",
+      "text": "Now to Spain, where the national passenger rail operator, Renfe, has confirmed that personal information belonging to customers registered on its website was stolen in a cyberattack.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "Not the kind of announcement you want to see if you've been arranging a trip for Christmas."
+    },
+    {
+      "speaker": "riya",
+      "text": "No. Spain's public broadcaster, RTVE, reported the disclosure on Friday. Renfe says the intrusion probably began on December eleventh, and investigators have confirmed information was taken two days later. The company detected the unauthorized access on December fourteenth and started its response."
+    },
+    {
+      "speaker": "mark",
+      "text": "The notice identifies email addresses, phone numbers and loyalty membership numbers among the affected data. It also includes password records, but those passwords were protected using a process called hashing."
+    },
+    {
+      "speaker": "riya",
+      "text": "So we're not saying somebody has a neat list of everyone's readable passwords. A hash is a mathematical representation of a password. A well-designed system uses it to verify what you type without having to keep the original password on file."
+    },
+    {
+      "speaker": "mark",
+      "text": "But the company is still advising customers to change their passwords. Why, if the original password wasn't stored?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Because an attacker who has the password records can try to work out which passwords produced them. Particularly weak passwords may be vulnerable to guessing. We don't have enough information from the notice to establish how resistant Renfe's particular password protection was against those attempts."
+    },
+    {
+      "speaker": "mark",
+      "text": "And the company advises customers who reused their Renfe password on another service to replace it there too. You could have a perfectly competent security team at a different website and still put that account at risk by using the same password somewhere else."
+    },
+    {
+      "speaker": "riya",
+      "text": "Renfe says it has no evidence at this point that credit card information or identity documents were affected. It also says it's unaware of fraudulent use of the stolen information. The company hasn't disclosed how many customers were affected."
+    },
+    {
+      "speaker": "mark",
+      "text": "So don't take that detail about credit cards as a reason to dismiss the incident. Even just having a customer's phone number and a loyalty account identifier could make a fraudulent customer service message sound more convincing."
+    },
+    {
+      "speaker": "riya",
+      "text": "Absolutely. If you're affected, make any password changes directly through the official Renfe website or app, not through a link in an unexpected text. And remember that a message containing accurate personal details isn't necessarily a genuine message from the company."
+    },
+    {
+      "speaker": "mark",
+      "text": "That's the thought I'd leave you with going into Christmas travel week. Knowing something about you is not the same as proving who I am."
+    },
+    {
+      "speaker": "mark",
+      "text": "Thanks for joining us on the Morning Brief. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "I'm Riya. Have a great Monday, and we'll see you next time."
+    }
+  ]
+}

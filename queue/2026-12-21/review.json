@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-21",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared Friday's counterintuitive compromised-device hook, Wednesday's tow question, Monday's deadline and Dec 11's greeting-first outage. Moved today's opening from generic tighter controls to a concrete export tracking proposal, 20 words before jingle. Next turn dates show and brings Riya in; within opening exchange explains Senate action, export-control scope and Nvidia's role. First mentions identify Anthropic/Claude, Renfe and RTVE."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Independently reopened Senate Banking statement and AP package details: Senate passed without objection; House expected to consider, not passed or enacted. Reopened Anthropic's actual Dec 18 notice, corrected generic refusal to visible blocking and earlier-model fallback in company apps; distinction between training changes and runtime blocks, no industry-wide claim. Reopened Spanish Renfe notice, RTVE and AFP; no known card/ID involvement or fraud, hashes not plaintext, count undisclosed. English Renfe notice refers to September incident and was excluded. No unsupported exploitation or attribution."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Shortened pretraining definition, replaced vague chip controls with hypothetical authorized shipment and manufacturing distinction, separated model capability from model selection; explained hashes by comparing verification rather than technical algorithm. No identifiers or unreadable citations spoken. No unsupported password cracking specifics."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Compared Friday and Wednesday where Riya opened both first news blocks. Riya leads Senate context then makes knowledge-versus-hardware connection; Mark launches Anthropic story and explains pretraining; Riya flags legitimate research and fallback, Mark supplies hardware contrast. Riya opens Renfe, Mark explains hash records and asks about reset advice. Light end-of-year aside is situation-specific, no victim jokes or prior repeated lines."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Ten contenders ranked across both lanes; Senate and Anthropic 44, Renfe 41, Citizen Lab 40 and 1Password/SonicWall 39. Senate lead newest concrete change; Anthropic's policy provides separate knowledge-control insight rather than repeating Friday's lawsuit. Renfe's fresh disclosure and primary customer notice beat Thursday research without fresh substantive updates. No quotas or extra quick hits. Payoffs: end-use monitoring distinct from export licensing, knowledge diffusion distinct from physical hardware, contact details do not authenticate a message. Prior live RSS and matching scripts verified; no callback forced."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Ran repository brief.py check --date 2026-12-21 in temporary workspace. Script passes. Exit 0, no warnings. 1350 words, 41 turns, both speakers, uncued hook, jingle turn two, two stings, outro at first sign-off, no tags. Temporary fail-fast import shim for missing feedparser only; no production functions run."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONPATH=$PWD/check-only python brief.py check --date 2026-12-21",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "warnings": [],
+    "dependency_note": "Missing feedparser import in temporary workspace recovered with isolated fail-fast shim; actual checker called without modifying repository code. Shim cannot parse feeds.",
+    "spoken_words": 1350,
+    "turns": 41,
+    "supplemental": {
+      "fields": true,
+      "speakers": true,
+      "cues": true,
+      "hook": true,
+      "sourceLedger": true,
+      "selection": true,
+      "review": true,
+      "checker": true
+    }
+  }
+}
