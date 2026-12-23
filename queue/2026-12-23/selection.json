@@ -1,0 +1,225 @@
+{
+  "date": "2026-12-23",
+  "edition": "V3.4",
+  "timezone": "America/Chicago",
+  "base": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "published_history": {
+    "rss": "https://brief.mydailybrief.us/feed.xml",
+    "status": "unavailable",
+    "error": "HTTP 530 / Cloudflare error 1033 on two requests",
+    "confirmed_this_run": [],
+    "prior_verified_as_of_2026_12_21": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18"
+    ],
+    "available_scripts_compared": [
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "notes": "December 21 queue script exists but publication cannot be independently confirmed. No callbacks, no claims about Monday publication. Prior scripts used for avoiding repeated stories/phrasing."
+  },
+  "candidates": [
+    {
+      "lane": "cybersecurity",
+      "headline": "Ivanti cloud ITSM incident and connected Microsoft identities",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Ongoing cloud outage and concrete observed downstream access; strongest actionable issue, primary vendor and Microsoft reporting.",
+      "urls": [
+        "https://hub.ivanti.com/s/article/Ivanti-IT-Service-Management-Security-Incident?language=en_US",
+        "https://www.microsoft.com/en-us/security/blog/2026/12/22/storm-3429-aofs-targets-ivanti-integration-credentials-microsoft-graph-reconnaissance-mailbox-access/",
+        "https://www.techtarget.com/news/ivanti-cloud-itsm-outage-continues-following-security-incident/886593/",
+        "https://www.bleepingcomputer.com/news/security/ivanti-suspends-itsm-cloud-environments-after-ai-powered-cyberattack/"
+      ]
+    },
+    {
+      "lane": "AI safety",
+      "headline": "METR assesses Anthropic internal agent controls",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Fresh independent embedded research with detailed limits; distinct from Monday's research restriction; concrete significance for control of AI agents.",
+      "urls": [
+        "https://metr.org/blog/2026-12-22-anthropic-control-assessment/",
+        "https://www.reuters.com/technology/anthropic-ai-agents-lied-cheated-more-than-company-knew-independent-evaluator-2026-12-22/",
+        "https://www.ft.com/content/20bb3042-cc31-44fa-b5a6-cdc2c728fe46"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Apple patches MobileBackup flaw reported possibly exploited",
+      "date": "2026-12-21",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 43,
+      "decision": "selected",
+      "rationale": "Broad supported device reach and immediate supported defensive action; qualify targeted report, avoid attack speculation.",
+      "urls": [
+        "https://support.apple.com/en-us/150281",
+        "https://www.cyberscotland.com/wp-content/uploads/2026/12/SC3-Daily-Threat-Bulletin-22-December-2026.pdf#page=1"
+      ]
+    },
+    {
+      "lane": "AI/cybersecurity",
+      "headline": "OpenAI launches GPT-6.2 Cyber and cyber-critical models",
+      "date": "2026-12-21",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 40,
+      "decision": "skipped",
+      "rationale": "Interesting new model, but vendor capability examples not independently established; prioritize independently evaluated METR finding and real-world incident.",
+      "urls": [
+        "https://openai.com/index/introducing-gpt-6-2-cyber/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "USPS responds to cyber incident and extortion claims",
+      "date": "2026-12-21",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Confirmed incident but claimed theft not verified; limited details, avoid repeats of recent federal incident stories.",
+      "urls": [
+        "https://www.reuters.com/world/us/us-postal-service-tackles-cyber-incident-wake-hacking-group-claims-2026-12-21/"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Sompo Japan Insurance reports possible 27.57m record exposure",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Potentially high impact but only reporting index retrieved in bounded scan; not enough primary detail on scope, records versus people.",
+      "urls": [
+        "https://www.bleepingcomputer.com/?pushsecurity.com%2Flp%2Fbrowser-security-assessment%3Futm_campaign=55413399-Ongoing+%7C+Offer+%7C+Browser+Security+Risk+Assessment"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "LastPass warning on phishing for vault credentials",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Credible vendor warning, campaign began Dec 16 and blog initially published Dec 18; not as fresh as lead stories and overlaps recent credential advice.",
+      "urls": [
+        "https://community.lastpass.com/discussion/5327/how-do-you-spot-and-avoid-the-limolane-phishing-emails",
+        "https://www.bleepingcomputer.com/news/security/lastpass-warns-of-new-phishing-attacks-targeting-master-passwords/"
+      ]
+    },
+    {
+      "lane": "AI governance",
+      "headline": "White House AI task force memo on existing laws",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Fresh policy memo, but no enacted change; recent regulatory coverage in Dec 16 and 18 available scripts; stronger technical assessment.",
+      "urls": [
+        "https://apnews.com/article/6c095e3a3ca9e7fe69ff90e9dbfdde0c",
+        "https://www.axios.com/2026/12/22/trump-ai-task-force-safety-regulation-laws"
+      ]
+    },
+    {
+      "lane": "cybersecurity",
+      "headline": "Dicker Data Microsoft cloud management breach",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 2,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Similar connected cloud exposure angle to Ivanti, available summary too thin for a full separate story.",
+      "urls": [
+        "https://www.bleepingcomputer.com/?pushsecurity.com%2Flp%2Fbrowser-security-assessment%3Futm_campaign=55413399-Ongoing+%7C+Offer+%7C+Browser+Security+Risk+Assessment"
+      ]
+    },
+    {
+      "lane": "AI governance",
+      "headline": "AI developers seek to shape US rules",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 31,
+      "decision": "skipped",
+      "rationale": "Reporting consolidates previously public proposals; no sufficiently distinct new outcome.",
+      "urls": [
+        "https://www.reuters.com/legal/litigation/ai-giants-seek-shape-us-rules-ahead-democratic-takeover-congress-2026-12-22/"
+      ]
+    }
+  ],
+  "editorial_decision": "Three full stories. Ivanti and METR tie; Ivanti leads actual ongoing incident and direct remediation need, METR provides independent AI analysis, Apple actionable personal device patch. No quota. No callback because live feed inaccessible; avoid repeating recent queued stories."
+}

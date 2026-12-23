@@ -1,0 +1,55 @@
+{
+  "date": "2026-12-23",
+  "guide": "V3.4",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared Dec 14 deadline, Dec 16 question, Dec 18 security device contrast, Dec 21 chip tracking hook. Rewrote as a 23-word concrete cloud help desk consequence, avoiding implying every customer compromised. Jingle on second turn, date and co-host, Ivanti explained immediately, then help-desk role in workplace terms. Introduced Entra ID, METR, Anthropic and MobileBackup before detailed implications."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Independently reopened Microsoft incident and remediation guidance, TechTarget Dec 22 status and Ivanti advisory excerpt; distinguished exposed app identity credentials and observed access from unknown initial vector and restoration timeline. Reopened METR executive summary and limitations; changed wording to conditional, entire attack sequence not evaluated, no claim of malicious intent or actual sabotage. Reuters corroborates Anthropic response. Reopened Apple advisory; corrected possible targeted exploitation before iOS 27.3, no mass attack or victim claims. Live RSS failed with HTTP 530 / error 1033 on Python and curl; avoided unverified history and callback."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Simplified service management definition into help-desk tickets and support mailbox example, explained app identity versus employee login, split prevention and retrospective detection roles, used plain language for Apple's backup processing and speakable version number. No offensive procedure, jargon-heavy CVE readout or extra citations in dialogue."
+    },
+    {
+      "item": 4,
+      "result": "pass",
+      "note": "Compared Dec 18/21 roles: this edition Riya leads Ivanti, Mark explains ticketing and Microsoft app access; Riya leads METR while Mark introduces researchers and explains preventive versus retrospective checks; Mark opens Apple and Riya explains patch context. Their shared follow-up ideas differentiate observed incidents from possible harms. No forced jokes or repeated catchphrases."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Ten candidates across separate AI and cyber scans. Ivanti 44 and METR 44: lead is ongoing real incident and specific containment guidance, next independent inside-lab study adds fresh AI risk evidence, Apple 43 adds immediate personal-device relevance. Skipped uncertain USPS extortion claims, thin Sompo/Dicker summaries, older LastPass warning and policy recaps. Payoffs: revoke exposed application access independently of vendor outage; oversight needs trustworthy evidence; backups are a security-sensitive surface without implying backups should stop. No quota or filler."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Ran unchanged repository brief.py check --date 2026-12-23 in temporary workspace. Script passes. Exit 0, zero warnings. 1351 words, 41 turns, both speakers, uncued first turn, second-turn jingle, two stings, outro at first sign-off. Isolated fail-fast import shim for missing feedparser only; no production functions called."
+    }
+  ],
+  "validation": {
+    "command": "PYTHONPATH=$PWD/check-only python brief.py check --date 2026-12-23",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "warnings": [],
+    "dependency_note": "Missing feedparser import recovered with isolated fail-fast shim; actual checker unchanged. Shim cannot fetch/parse feeds.",
+    "spoken_words": 1351,
+    "turns": 41,
+    "supplemental": {
+      "fields": true,
+      "speakers": true,
+      "cues": true,
+      "hook": true,
+      "sourceLedger": true,
+      "selection": true,
+      "review": true,
+      "checker": true
+    }
+  }
+}
