@@ -1,0 +1,237 @@
+{
+  "date": "2026-12-25",
+  "timezone": "America/Chicago",
+  "guide": "V3.4; V3.1 weighted scoring",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "scale": "0–4 for each factor, maximum 44",
+  "search_scope": "Separate cybersecurity incident/advisory and AI research/governance search lanes; ten distinct contenders, corroboration and targeted primary source checks. Source URLs for skipped items document discovery; no unsupported skipped-item claims are voiced.",
+  "published_history": {
+    "feed": "https://brief.mydailybrief.us/feed.xml",
+    "latest_published": "2026-12-21",
+    "published_dates": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "unpublished_queue": "2026-12-23 script present on production/chatgpt-2026-12-23 but absent from the live RSS at check; not treated as published memory. Compared for repetition only.",
+    "hooks_compared": [
+      "Dec 18: compromised email gateway contrast",
+      "Dec 21: Senate chip tracking statement",
+      "Dec 23 (queued only): cloud help desk outage and connections"
+    ],
+    "callback": "none; no forced callback or stale material"
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "headline": "PaperCut NG/MF targeted; patch planned December 28",
+      "lane": "cybersecurity",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: direct ongoing threat, actionable holiday exposure reduction and credible primary notice; patch not yet out.",
+      "sources": [
+        "https://www.papercut.com/kb/Main/advance-notice-papercut-ng-mf-security-update-scheduled-for-tuesday-29-december-2026/",
+        "https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/"
+      ]
+    },
+    {
+      "rank": 2,
+      "headline": "NHG Health administrative system unauthorized access",
+      "lane": "cybersecurity",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "Large affected population, fresh disclosure, caution on what was accessed; distinct privacy and segmentation lesson.",
+      "sources": [
+        "https://www.synapxe.sg/media-releases/cybersecurity/cybersecurity-incident-involving-customer-relationship-management-system",
+        "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791"
+      ]
+    },
+    {
+      "rank": 3,
+      "headline": "ServiceNow exploited vulnerability added to known-exploited catalog",
+      "lane": "cybersecurity",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 40,
+      "decision": "skipped",
+      "rationale": "Material contender with urgent federal remediation deadline. PaperCut wins the lead because public exposure must be managed before a patch exists; two full vulnerability stories would duplicate the operational payoff. Existing remediation guidance available.",
+      "sources": [
+        "https://www.cyber.gc.ca/en/alerts-advisories/servicenow-security-advisory-av26-1285",
+        "https://www.securityweek.com/cisa-calls-for-urgent-patching-of-servicenow-flaw-exploited-as-zero-day/"
+      ]
+    },
+    {
+      "rank": 4,
+      "headline": "OpenAI resumes EIM-1 internal use with tighter restrictions",
+      "lane": "AI",
+      "date": "2026-12-23",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "selected",
+      "rationale": "New retrospective and changed research status; concrete permission-governance lesson separates human action from model behavior.",
+      "sources": [
+        "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+        "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "Cloudflare increase in requests for attack assistance",
+      "lane": "AI/cybersecurity",
+      "date": "2026-12-22",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Company-specific assistance metrics cannot establish worldwide incidence; PaperCut gives a more specific and actionable current example.",
+      "sources": [
+        "https://blog.cloudflare.com/defending-against-ai-powered-cyber-attacks"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "Australia government holiday cybersecurity precaution",
+      "lane": "cybersecurity",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 32,
+      "decision": "skipped",
+      "rationale": "Credible official caution but insufficient confirmation of a broad attack; limited added listener value compared with specific incidents.",
+      "sources": [
+        "https://minister.homeaffairs.gov.au/TonyBurke/Pages/media-statement-on-government-cyber-security.aspx"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "W3C security incident and reset",
+      "lane": "cybersecurity",
+      "date": "2026-12-20",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 32,
+      "decision": "skipped",
+      "rationale": "Important web standards organization but older incident and less time-sensitive for general audience.",
+      "sources": [
+        "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+        "https://status.w3.org/"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "OpenAI federal regulator proposal",
+      "lane": "AI",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 31,
+      "decision": "skipped",
+      "rationale": "AP coverage but same policy idea covered in Dec 16 published episode; new reporting lacks enough distinct change to repeat.",
+      "sources": [
+        "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "NARA-Bench agent-risk research preprint",
+      "lane": "AI",
+      "date": "2026-12-23",
+      "scores": {
+        "impact": 2,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 27,
+      "decision": "skipped",
+      "rationale": "Preliminary benchmark, narrower research implications; EIM-1 actual incident and restart has more concrete evidence and audience value.",
+      "sources": [
+        "https://arxiv.org/abs/2612.40619"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "KFC Japan reported breach",
+      "lane": "cybersecurity",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 2,
+        "relevance": 2,
+        "urgency": 2,
+        "evidence": 1,
+        "interest": 2
+      },
+      "total": 20,
+      "decision": "skipped",
+      "rationale": "Aggregator report insufficient to verify significant claims; no on-air use.",
+      "sources": [
+        "https://www.epifive.com/news/live/2026-12-24"
+      ]
+    }
+  ],
+  "lineup": [
+    "PaperCut NG/MF targeted; patch planned December 28",
+    "NHG Health administrative system unauthorized access",
+    "OpenAI resumes EIM-1 internal use with tighter restrictions"
+  ],
+  "editorial_decision": "ServiceNow narrowly outranks OpenAI numerically on urgency and breadth but repeats the operational vulnerability angle. OpenAI offers a concrete contrasting security-control mechanism, primary incident evidence and a materially fresh restart; selected on distinct editorial value, not a quota. No quick hits; three substantial stories."
+}

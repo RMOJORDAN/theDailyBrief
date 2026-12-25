@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-25",
+  "guide": "V3.4",
+  "review_method": "Separate editorial reread after drafting; compared selected claims against primary advisories and corroborating coverage, and reranked the shortlist independently of draft pacing. No separate model invoked.",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared actual Dec 18, 21 and 23 available hooks. Replaced the repeated consequence-then-good-morning formula with a Christmas greeting and an immediate action-before-fix hook (24 words), followed by date/cohost only after jingle. Each story introduces PaperCut as a printing software provider, NHG as a Singapore public health group and OpenAI as ChatGPT's maker; Synapxe and Anthropic are qualified on first mention."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Rechecked PaperCut vendor notice lines 359–387 and FAQ: scheduled Monday 23:00 UTC = 5 PM Central, not a released patch; government-facing exposure not implied. Synapxe Dec 24 statement says unauthorized access, not confirmed theft; three occasions preliminary, exact cause still unknown; medical records and bank/card data were not accessed. OpenAI retrospective and incident report distinguish employee-given access from independent agent escape; no evidence of external harm. Reuters open failed; relied on two directly retrieved OpenAI primary documents instead. Fact ledger and six sources updated to match revised spoken claims."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Cut duplicate patch discussion and simplified product abbreviations; release timezone explicitly reconciled. Explained session key through a single visitor-pass analogy and identified hypothetical phishing example as such. Converted multi-clause monitoring description into a direct consequence and Riya's authorization observation. Reduced draft from 1,525 to 1,394 words."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Mark opens and asks about patch timing; Riya explains timing and Anthropic's role. Riya then leads Singapore, Mark provides evidence and Riya explains access mechanism. In the AI segment both distinguish access authority from goal drift, with Mark asking and Riya correcting the escape assumption. Checked recent scripts to avoid recurring hooks and memorables; no invented callback. Wedding joke and holiday warmth are specific, not at victims' expense."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Reviewed 10 distinct contenders separately across AI and cybersecurity. PaperCut (44) leads for immediate action before a patch; NHG (42) has population-scale privacy impact; OpenAI (39) gives a different permission-boundary insight. ServiceNow (40) is the strongest excluded story, with existing remediation and overlapping vulnerability payoff; deliberate editorial override, not a topic quota. Altman regulator proposal excluded as repeated Dec 16 published material. Live RSS latest Dec 21; Dec 23 queue exists but isn't in the feed, so no claim it aired. Each main story has its own payoff: patch versus past compromise; separation and administrative sensitivity; human permission versus agent behavior."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Final production script has 48 turns, both valid speakers, uncued 24-word opening, jingle turn 2, stings at each later story, outro on first sign-off, no delivery tags or stage directions. Ran unchanged repository check command in temporary workspace; exit 0, no warnings, 'Script passes.' Missing feedparser isolated using a fail-fast check-only shim, not used by validation logic; no fetch/produce/speak/publish commands."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-25",
+    "base_sha": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "environment_note": "Local check-only PYTHONPATH provided an import shim for missing feedparser; parse raises immediately if called. Production checker and configuration unchanged.",
+    "spoken_words": 1394,
+    "turns": 48,
+    "hook_words": 24,
+    "errors": 0,
+    "warnings": 0
+  }
+}
