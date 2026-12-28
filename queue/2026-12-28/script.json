@@ -1,0 +1,321 @@
+{
+  "title": "Morning Brief for Monday, December 28",
+  "summary": "Orlando Health advances cyberattack recovery, Mistral discloses a limited cloud-workspace intrusion, U.S. chip export controls approach enactment and China begins review of its broad AI law.",
+  "rundown": [
+    "Welcome",
+    "Orlando Health: patient care during containment and staged recovery",
+    "Mistral: temporary AI workspaces and the scope of exposure",
+    "US advanced chip export bill: expected enactment without presidential signature",
+    "China: first review of comprehensive AI law",
+    "Sign-off"
+  ],
+  "callback": "December 21 published episode covered Senate passage of chip export controls; today's material change is Congress's completed passage and the president's decision to let the measure become law.",
+  "facts": [
+    {
+      "fact": "Orlando Health, a healthcare system with Florida emergency rooms, says it voluntarily disconnected selected IT systems on Dec 20 in response to an attack involving AI-enabled Artex.",
+      "source": "Orlando Health",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "fact": "Orlando Health says Florida emergency rooms stayed open; parts of MyChart were restored Dec 24 while scheduling, bill payment and refill requests were unavailable.",
+      "source": "Orlando Health",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "fact": "Dec 25 update states staff password resets were ongoing, temporary authorized watermarked paper prescriptions were permitted, and electronic health record vendor Epic was delivering 400 secure Chromebooks.",
+      "source": "Orlando Health",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "fact": "Dec 26 update: Orlando Health believes the attack is contained and is seeking consultant validation before restoration planning with application vendors including Epic.",
+      "source": "Orlando Health",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "fact": "Dec 27 update says hospital census reloading into Epic was planned for that evening, followed by testing at one facility before the system returns. No claim that testing or restoration is complete.",
+      "source": "Orlando Health",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "fact": "BleepingComputer reported Dec 26 that imaging centers requested paper orders or staff obtaining verbal orders; access vector and whether patient or employee data was accessed or stolen were undisclosed.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    },
+    {
+      "fact": "Artex is AI-enabled security testing software that is being used in attacks; its use in Orlando Health is the organization's own attribution, not an independent forensic finding.",
+      "source": "BleepingComputer",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    },
+    {
+      "fact": "Mistral, a French AI company, said Dec 27 a limited set of sandboxes was affected; it says containment took a few hours, stolen credentials were revoked, affected environments removed and customers notified.",
+      "source": "Reuters via Euronext",
+      "url": "https://live.euronext.com/en/financial-news/frances-mistral-says-security-incident-hit-sandboxes"
+    },
+    {
+      "fact": "A Dec 24 customer notice reproduced in coverage said temporary Vibe workspaces created Nov 3–4 and active during the intrusion were within scope; the company could not establish precisely what was copied.",
+      "source": "Hacked.com",
+      "url": "https://hacked.com/news/mistral-vibe-sandbox-access-notification/"
+    },
+    {
+      "fact": "The notice says potential data includes code from GitHub repositories, uploaded data and session content/history; advised affected users to revoke and replace credentials that could have been stored and review account activity.",
+      "source": "Hacked.com",
+      "url": "https://hacked.com/news/mistral-vibe-sandbox-access-notification/"
+    },
+    {
+      "fact": "Dec 27 Reuters reports US President Donald Trump intends neither to sign nor veto the export control legislation after previously intending to sign; he argues it harms trade relations with China.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+    },
+    {
+      "fact": "Congress passed the measure without opposition; it includes chip tracking to prevent diversion and tighter controls involving allied chipmaking equipment.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+    },
+    {
+      "fact": "Reuters explains the 10-day rule excluding Sundays if Congress remains able to receive a veto; AP reports expected enactment January 1.",
+      "source": "Reuters",
+      "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+    },
+    {
+      "fact": "AP reports advanced-chip export restrictions will become law January 1, after Trump's Sunday announcement; the legislation was passed unanimously.",
+      "source": "Associated Press via Mid-Day",
+      "url": "https://www.mid-day.com/news/world-news/article/trump-allows-us-chip-export-control-bill-to-become-law-without-signing-it-23665833"
+    },
+    {
+      "fact": "China's draft AI law submitted for initial legislative consideration Dec 28 according to state news agency Xinhua, as reported by Reuters; proposes layered regulation, legal liability for failure to meet safety obligations and international governance cooperation.",
+      "source": "Reuters via Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-bill-to-top-legislature-for-first-review-xinhua-reports-5104235"
+    },
+    {
+      "fact": "Investing.com reports the draft calls for risk prevention across the AI lifecycle and supports research, development and applications; it builds on existing targeted generative AI and synthetic content labeling rules and still requires legislative review.",
+      "source": "Investing.com",
+      "url": "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-law-to-top-legislature-for-first-review-xinhua-reports-5104269"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Orlando Health",
+      "title": "Cyber Event Updates",
+      "url": "https://www.orlandohealth.com/updates"
+    },
+    {
+      "name": "BleepingComputer",
+      "title": "Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack",
+      "url": "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+    },
+    {
+      "name": "Reuters via Euronext",
+      "title": "France's Mistral says security incident hit sandboxes",
+      "url": "https://live.euronext.com/en/financial-news/frances-mistral-says-security-incident-hit-sandboxes"
+    },
+    {
+      "name": "Hacked.com",
+      "title": "Mistral warns Vibe users after intruder accessed temporary coding workspaces",
+      "url": "https://hacked.com/news/mistral-vibe-sandbox-access-notification/"
+    },
+    {
+      "name": "Reuters",
+      "title": "Trump will not sign China AI chip bill but will let it become law",
+      "url": "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/"
+    },
+    {
+      "name": "Associated Press via Mid-Day",
+      "title": "Trump allows US chip export control bill to become law without signing it",
+      "url": "https://www.mid-day.com/news/world-news/article/trump-allows-us-chip-export-control-bill-to-become-law-without-signing-it-23665833"
+    },
+    {
+      "name": "Reuters via Investing.com",
+      "title": "China submits draft AI bill to top legislature for first review, Xinhua reports",
+      "url": "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-bill-to-top-legislature-for-first-review-xinhua-reports-5104235"
+    },
+    {
+      "name": "Investing.com",
+      "title": "China submits draft AI law to top legislature for first review, Xinhua reports",
+      "url": "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-law-to-top-legislature-for-first-review-xinhua-reports-5104269"
+    }
+  ],
+  "memorable": [
+    "For a hospital, recovery isn't just a technical milestone. It's the ability to give the next patient the right care.",
+    "An isolated workspace can still hold valuable information. Think about the material you're placing inside it, not just the barrier around it.",
+    "It is the destination of the technology that determines whether the restriction achieves its purpose."
+  ],
+  "turns": [
+    {
+      "speaker": "mark",
+      "text": "After a cyberattack, how do you safely bring a hospital back online? Morning, I'm Mark. This is the Morning Brief."
+    },
+    {
+      "speaker": "mark",
+      "text": "It's Monday, December twenty-eighth, and Riya's here with me.",
+      "cue": "jingle"
+    },
+    {
+      "speaker": "riya",
+      "text": "Good morning! Orlando Health, a healthcare system in Florida, believes it has contained a cyberattack that disrupted its systems over Christmas. Restoring electronic health records is still underway."
+    },
+    {
+      "speaker": "mark",
+      "text": "On December twentieth, Orlando Health deliberately took some computer systems offline. It says the attack involved Artex, a hacking tool that uses artificial intelligence."
+    },
+    {
+      "speaker": "riya",
+      "text": "Artex was originally released to test computer security, but can also be misused in attacks. Orlando Health hasn't disclosed how attackers gained access or whether patient information was accessed."
+    },
+    {
+      "speaker": "mark",
+      "text": "Imagine arriving for an imaging appointment and the center can't retrieve the doctor's order electronically. Orlando Health asked patients to bring paper orders, or have staff obtain them verbally from referring physicians."
+    },
+    {
+      "speaker": "riya",
+      "text": "Some clinicians were even authorized to use specially marked paper prescriptions. You can't just tell a hospital to stop treating people until the computers are fixed."
+    },
+    {
+      "speaker": "mark",
+      "text": "The healthcare system says all its emergency rooms in Florida are open. Its patient portal, MyChart, has also regained some functionality. But the December twenty-fourth update said people couldn't use it for things like making an appointment or requesting a prescription refill."
+    },
+    {
+      "speaker": "riya",
+      "text": "So an electronic system can be partially available and still not do the thing you logged in for."
+    },
+    {
+      "speaker": "mark",
+      "text": "Epic, Orlando Health's electronic medical records software provider, is supplying four hundred secure Chromebooks to help staff during the disruption."
+    },
+    {
+      "speaker": "riya",
+      "text": "Yesterday, the hospital system said it planned to start loading its patient census into Epic last night. That's information about patients currently in the hospital. Then it plans to test the software at one facility before restoring it."
+    },
+    {
+      "speaker": "mark",
+      "text": "That is quite different from just flipping a switch. You need to know that the data is right, that staff can use it, and that it's secure enough to reconnect."
+    },
+    {
+      "speaker": "riya",
+      "text": "On Saturday, Orlando Health said it was working with outside specialists to establish that its environment was clean. It believes the attack is contained, but hasn't completed the investigation or restoration."
+    },
+    {
+      "speaker": "mark",
+      "text": "I'd want an emergency exercise to measure more than how fast we disconnect compromised systems. How long can staff work without them? What must be true before they return?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. For a hospital, recovery isn't just a technical milestone. It's the ability to give the next patient the right care. Those are two very different measures of success."
+    },
+    {
+      "speaker": "mark",
+      "text": "The French A I company Mistral has confirmed unauthorized access to some temporary cloud workspaces used by its software. This matters to anyone giving an assistant access to work files.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "Yesterday's statement follows a December twenty-fourth customer notice. The affected workspaces were created on November third and fourth, according to the cybersecurity publication Hacked."
+    },
+    {
+      "speaker": "mark",
+      "text": "These are workspaces used by Mistral's Vibe tools, which can perform coding and other computer-based tasks. A workspace like this is often called a sandbox. It's where software can do a job in a separate environment rather than running directly on your own computer."
+    },
+    {
+      "speaker": "riya",
+      "text": "The word sandbox sounds reassuring. But what's inside it during that job?"
+    },
+    {
+      "speaker": "mark",
+      "text": "Depends on what you've asked the assistant to do. If it's fixing a bug in a private project, for example, it may need a copy of your source code. If it's analyzing a spreadsheet, it may need the spreadsheet itself."
+    },
+    {
+      "speaker": "riya",
+      "text": "Mistral's notice says potentially affected information includes code from GitHub, where developers store and collaborate on code, uploaded files, and Vibe session records."
+    },
+    {
+      "speaker": "mark",
+      "text": "Potentially is the key word. Mistral hasn't established exactly what was copied. It says it removed affected workspaces, revoked stolen credentials and notified customers."
+    },
+    {
+      "speaker": "riya",
+      "text": "The notice asks affected customers to replace any credentials they might have left inside, like a secret key that lets software authenticate to another service, and check their accounts for unusual activity."
+    },
+    {
+      "speaker": "mark",
+      "text": "There's a nuance here. Suppose a key was meant to let an automated test read some private files. You finish the test and the temporary computer disappears. That doesn't automatically change what the service accepting that key will allow."
+    },
+    {
+      "speaker": "riya",
+      "text": "Which is why the service that issued the key has to be part of cleanup. For future tasks, I'd ask: can I provide only the files and permissions the assistant actually needs?"
+    },
+    {
+      "speaker": "mark",
+      "text": "An isolated workspace can still hold valuable information. Think about the material you're placing inside it, not just the barrier around it."
+    },
+    {
+      "speaker": "riya",
+      "text": "From the security of A I applications to the hardware that powers them. President Trump said yesterday he will allow new American export controls on advanced computer chips to become law, even though he won't sign the bill.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "mark",
+      "text": "Wait, that's going to become law even without a signature?"
+    },
+    {
+      "speaker": "riya",
+      "text": "Yes. Under the American legislative process, once a bill reaches the president, it can become law without a signature after ten days, not counting Sundays, as long as Congress remains able to receive a veto. The Associated Press, the news agency, reports that this bill is expected to become law on January first."
+    },
+    {
+      "speaker": "mark",
+      "text": "Last Monday we covered Senate passage of chip export controls. Now Congress has finished its work, and the president says he won't stop the bill."
+    },
+    {
+      "speaker": "riya",
+      "text": "Reuters, the international news agency, reports that the legislation includes requirements for tracking advanced chips to prevent diversion into restricted markets. It also tightens limits involving the equipment American allies export to China for making computer chips."
+    },
+    {
+      "speaker": "mark",
+      "text": "And this follows scrutiny of advanced processors made by Nvidia, the American company that designs chips widely used to train A I systems. You could have a legitimate buyer in an approved market. But regulators are concerned about where the equipment ultimately ends up."
+    },
+    {
+      "speaker": "riya",
+      "text": "Which makes tracking quite different from approving the first sale. There can be multiple parties between the manufacturer and the final user. It is the destination of the technology that determines whether the restriction achieves its purpose."
+    },
+    {
+      "speaker": "mark",
+      "text": "Trump argues the legislation will harm relations with China. So Congress and the president aren't necessarily in agreement about whether the limits are a good idea, even though the law is expected to move forward."
+    },
+    {
+      "speaker": "riya",
+      "text": "For companies planning purchases and exports, there's a difference between the expected legal milestone on Friday and the detailed work of complying with restrictions."
+    },
+    {
+      "speaker": "mark",
+      "text": "And in China itself, another significant A I policy development this morning. China's top legislature has begun its first review of a proposed comprehensive artificial intelligence law.",
+      "cue": "sting"
+    },
+    {
+      "speaker": "riya",
+      "text": "According to Xinhua, China's state news agency, the draft is designed to cover development, safety and governance more broadly. Reuters reports that it would establish different levels of regulation and legal consequences for failing to meet safety obligations."
+    },
+    {
+      "speaker": "mark",
+      "text": "So this is not simply a mirror of the American export bill. We're talking about rules governing the use and development of artificial intelligence itself, not primarily who can purchase advanced hardware."
+    },
+    {
+      "speaker": "riya",
+      "text": "Right. China already has narrower rules focused on generative A I services and identifying synthetic content. The new draft aims at a broader framework. It calls for managing risks throughout the life of an A I system, alongside encouraging innovation and applications."
+    },
+    {
+      "speaker": "mark",
+      "text": "The detail I'd be watching is how regulators decide which system belongs under which level of oversight. Does a given requirement apply just because something uses A I, or because of the risk of what that particular system can do?"
+    },
+    {
+      "speaker": "riya",
+      "text": "We don't have those answers yet. This is an initial legislative review, not a law in force. The American measure is approaching enactment; China's framework is at a much earlier stage."
+    },
+    {
+      "speaker": "mark",
+      "text": "Quite a lot to follow in the last week of the year. Thank you for spending part of your Monday with us. I'm Mark.",
+      "cue": "outro"
+    },
+    {
+      "speaker": "riya",
+      "text": "And I'm Riya. Have a good week. We'll see you next time."
+    }
+  ]
+}

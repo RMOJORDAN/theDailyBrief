@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-28",
+  "guide": "V3.4",
+  "review_method": "Separate editorial reread of the draft, direct claim-by-claim check against retrieved source passages, and reconsideration of the ranked slate; editor pass performed as a separate stage, not a separate model.",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared Dec 7 baseline (Microsoft fix), Dec 21 (chip tracking statement), Dec 23 (help desk outage) and Dec 25 (print server warning) hooks. Replaced repeated statement hooks with a specific question about restarting hospital systems safely after an attack, 20 words including show ID. Riya immediately explains Orlando Health and the new containment/recovery milestone. Date and cohost follow the jingle only. Epic, Vibe, GitHub, Nvidia, Xinhua and the reporting outlets are introduced by role."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Orlando Health Dec 26 says it believes containment, not clean verification; Dec 27 Epic census reload was planned for that night then testing at one facility, not already restored. Kept attribution of Artex to the provider, explicitly omitted unsupported initial-access or data-loss claims. BleepingComputer corroborated paper imaging orders. Mistral's Reuters statement and Dec 24 customer notice as reported by Hacked support limited scope, credential revocation and potential information types; no claim of exactly what was copied. Reuters and syndicated AP support expected Jan 1 US enactment, not present law; China is first reading, not enactment. Direct Xinhua and Congress pages were not accessible; relied on opened Reuters and Investing.com reporting of Xinhua, and Reuters plus syndicated AP for US. Source metadata matches edited dialogue."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Trimmed preliminary 1,558-word draft into broadcast range, broke up details of hospital census and Epic verification into sequential ideas. Made credentials concrete as a service-issued secret key; explained a sandbox through an ordinary coding task. Avoided dense numeric dates other than material scope and milestones. Used understandable spoken date and acronym forms."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Mark asks the opening question, Riya brings the actual news; Mark explains imaging orders and Riya the temporary prescription workaround. Mark leads Mistral and answers Riya's question about contents, Riya responds with data categories and customer implications. Riya leads US policy and Mark asks about the unsigned bill; Mark leads China. No scripted disagreement, holiday joke or recycled punchline. Dec 21 callback verified against RSS and matching script; Dec 23 and 25 only compared for wording."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Ranked ten independent developments in both lanes. Orlando (44) leads on care continuity and staged testing; Mistral (41) follows for practical data-minimization insight; US bill (43) and China draft (39) form a contrasting legal-stage ending, not interchangeable AI law. Vodafone (38) strongest exclusion with bounded disclosure, Korea estimate unconfirmed, Coinbase corporate loss amount unresolved. Avoided Altman oversight repetition from Dec 16. Each substantial segment has a distinct payoff: care readiness, temporary workspace contents, tracking beyond initial sale, rule classification. Compared Dec 7 baseline's generic operational lesson to today's specifics; retained four distinct stories without quick-hit filler."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Actual production checker ran unchanged with current BIBLE and config in an isolated temporary directory, exited 0 with 'Script passes.' Both speakers, first turn uncued, second jingle, three later stings, first signoff outro. No delivery tags, stage directions, banned phrases or echo warnings. Missing feedparser was addressed with a check-only import shim that raises if parsing is invoked; no fetch, voicing or publishing."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-28",
+    "base_sha": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "environment_note": "Fail-fast check-only feedparser shim in temporary PYTHONPATH; no feed parsing used by check.",
+    "spoken_words": 1276,
+    "turns": 43,
+    "hook_words": 20,
+    "errors": 0,
+    "warnings": 0
+  }
+}

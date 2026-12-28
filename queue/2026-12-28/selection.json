@@ -1,0 +1,245 @@
+{
+  "date": "2026-12-28",
+  "timezone": "America/Chicago",
+  "guide": "V3.4; V3.1 weighted scoring",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "scale": "0–4 each; max 44",
+  "search_scope": "Separate AI governance, research/business news and cybersecurity incident/advisory lanes; grouped duplicate coverage; ten developments, targeted primary/credible corroboration. Skipped URLs record discovery rather than claims for broadcast.",
+  "published_history": {
+    "feed": "https://brief.mydailybrief.us/feed.xml",
+    "latest_published": "2026-12-21",
+    "published_dates": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "unpublished_queues": [
+      "2026-12-23",
+      "2026-12-25"
+    ],
+    "note": "Live RSS initial 403 recovered using standard browser user agent; Dec 23 and 25 queued files present but not in feed. Used only for wording avoidance; callback to verified Dec 21 published script.",
+    "hooks_compared": [
+      "Dec 7 baseline Microsoft emergency fix",
+      "Dec 21 Senate tracking statement",
+      "Dec 23 help desk outage (unpublished queue)",
+      "Dec 25 print servers action before patch (unpublished queue)"
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "headline": "Orlando Health staged recovery after Artex attack",
+      "lane": "cybersecurity",
+      "date": "2026-12-27",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: healthcare operations, fresh Dec 26 containment assessment and Dec 27 staged record-system restoration plan; direct patient impact and strong primary evidence.",
+      "sources": [
+        "https://www.orlandohealth.com/updates",
+        "https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/"
+      ]
+    },
+    {
+      "rank": 2,
+      "headline": "US chip export legislation expected to become law without signature",
+      "lane": "AI",
+      "date": "2026-12-27",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 43,
+      "decision": "selected",
+      "rationale": "Material new milestone after Dec 21 published Senate story; consequential to hardware access and supply chains. Distinguish prospective enactment from implementation.",
+      "sources": [
+        "https://www.reuters.com/world/us/trump-says-he-will-let-export-control-bill-become-law-without-his-signature-2026-12-27/",
+        "https://www.mid-day.com/news/world-news/article/trump-allows-us-chip-export-control-bill-to-become-law-without-signing-it-23665833"
+      ]
+    },
+    {
+      "rank": 3,
+      "headline": "Mistral Vibe sandbox intrusion disclosed publicly",
+      "lane": "AI/cybersecurity",
+      "date": "2026-12-27",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "Fresh public confirmation and customer notice describe specific workspace exposure and response; different from availability recovery, directly relevant to AI tool users.",
+      "sources": [
+        "https://live.euronext.com/en/financial-news/frances-mistral-says-security-incident-hit-sandboxes",
+        "https://hacked.com/news/mistral-vibe-sandbox-access-notification/"
+      ]
+    },
+    {
+      "rank": 4,
+      "headline": "China comprehensive AI law submitted for first review",
+      "lane": "AI",
+      "date": "2026-12-28",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "selected",
+      "rationale": "Fresh regulatory milestone from Chinese state news agency reporting and two opened reports. Broad reach but draft only; concise contrasting final segment.",
+      "sources": [
+        "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-bill-to-top-legislature-for-first-review-xinhua-reports-5104235",
+        "https://www.investing.com/news/stock-market-news/china-submits-draft-ai-law-to-top-legislature-for-first-review-xinhua-reports-5104269",
+        "https://english.news.cn/20261228/8da61002ce054943b336062eeeba8564/c.html"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "Vodafone limited UK customer data breach",
+      "lane": "cybersecurity",
+      "date": "2026-12-27",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 38,
+      "decision": "skipped",
+      "rationale": "Strong next-in-line disclosure with potentially sensitive payment and bank information, but bounded scope and privacy breach payoff less distinct than four chosen developments; no service disruption reported.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/vodafone-data-breach-exposes-banking-details-of-some-uk-customers/",
+        "https://www.reuters.com/business/media-telecom/vodafone-hit-by-cyberattack-before-christmas-times-reports-2026-12-27/"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "South Korean traveler customs declaration potential exposure",
+      "lane": "cybersecurity",
+      "date": "2026-12-25",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Large potential population, but AI attribution and actual scope still uncertain; Dec 25 report is older and similar unauthorized access angle to selected Mistral.",
+      "sources": [
+        "https://en.yna.co.kr/topics/summit/view/AEN20261225002551320"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "Rogers internet and television customer data accessed",
+      "lane": "cybersecurity",
+      "date": "2026-12-26",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Credible telecom disclosure but no confirmed affected population in scanned material; privacy breach competing with stronger stories.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/rogers-warns-of-data-breach-impacting-internet-and-tv-customers/",
+        "https://www.reuters.com/legal/litigation/canadas-rogers-says-cyber-incident-hit-some-internet-tv-customers-data-accessed-2026-12-26/"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "Coinbase deposit processing exploit",
+      "lane": "cybersecurity",
+      "date": "2026-12-25",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 34,
+      "decision": "skipped",
+      "rationale": "Company confirms corporate loss, not customer assets, and says patched; external withdrawal estimates not confirmed as actual loss. Distinct but narrower and older than lead selection.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/",
+        "https://cointelegraph.com/news/coinbase-christmas-day-exploit-user-funds-safe"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "OpenAI CEO repeats call for federal oversight",
+      "lane": "AI",
+      "date": "2026-12-24",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 4,
+        "interest": 2
+      },
+      "total": 30,
+      "decision": "skipped",
+      "rationale": "Already covered in Dec 16 published episode; no sufficiently different policy change.",
+      "sources": [
+        "https://apnews.com/article/3d10f19c663c16ac63dac554bcf4830f"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "Asia AI market volatility year-end analysis",
+      "lane": "AI",
+      "date": "2026-12-28",
+      "scores": {
+        "impact": 3,
+        "relevance": 2,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 2
+      },
+      "total": 27,
+      "decision": "skipped",
+      "rationale": "Broad market recap rather than a specific new AI deployment/safety development; export law itself more concrete.",
+      "sources": [
+        "https://apnews.com/article/3e174e88e48daf3d6eea18df1e387463"
+      ]
+    }
+  ],
+  "lineup": [
+    "Orlando Health staged recovery after Artex attack",
+    "Mistral Vibe sandbox intrusion disclosed publicly",
+    "US chip export legislation expected to become law without signature",
+    "China comprehensive AI law submitted for first review"
+  ],
+  "editorial_decision": "Lead selected on direct care impact; Mistral second maintains technical continuity, then the two distinct AI policy developments in complementary sequence. China is a first reading, not enacted law. Four substantive items; no padding or forced topic balance."
+}
