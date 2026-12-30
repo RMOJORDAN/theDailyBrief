@@ -1,0 +1,49 @@
+{
+  "date": "2026-12-30",
+  "guide": "V3.4",
+  "review_method": "Separate editorial reread after draft, cross-check actual source passages and independent reconsideration of candidate ranking; editor stage performed by same writer, not separate model.",
+  "review": [
+    {
+      "item": 1,
+      "result": "fixed",
+      "note": "Compared Dec 7 baseline, Dec 21 Senate statement, Dec 23 help-desk contrast, Dec 25 holiday warning and Dec 28 hospital question. Today's 21-word hook uses a direct company-specific disclosure after brief show ID, not another question or generic tease; Riya promptly establishes affected environment and dates. Names Gemini, Alphabet, CISA, SonicWall, Ansible/Galaxy, Lava, GitHub and Claude/Anthropic get role or context before dependent details. Jingle precedes date/cohost only."
+    },
+    {
+      "item": 2,
+      "result": "fixed",
+      "note": "Verified Google Dec 29 blog and same-day SEC material incident filing; exact stolen code scope unknown, no claim model weights stolen, no claim AI-assisted attack or attributed perpetrator. Google operational status and no signs of customer data access attributed, not guarantee. Reuters expert distinction checked. Canada Dec 29 advisory confirms CISA Dec 28 KEV addition; BC specifies Dec 31 federal deadline; SonicWall guide specifies affected firmware and separate access restrictions. Galaxy community confirmed security incident; Lava Dec 29 research establishes registry-side activity, not confirmed downstream tampering; audit guidance from first report. Claude support article gives dates, under 10% eligible personal desktop accounts, exclusions, collection categories, claims of no chats/documents/typed content, broad code capability and deletion underway; Verge corroborates. Avoided conflating scanner capabilities with data actually collected. Facts and source ledger match edited script."
+    },
+    {
+      "item": 3,
+      "result": "fixed",
+      "note": "Trimmed 1,558-word draft to 1,260 spoken words, removing repetitive source clauses. Made model weights clear as learned numbers versus software that executes a model. Introduced Galaxy through mundane server administration before discussing package integrity. Explained external network control with an appliance's inability to rewrite it; no exploit instructions. Avoided dense version numbers and CVE identifiers on air, retained them in ledger. Shortened multi-clause explanations."
+    },
+    {
+      "item": 4,
+      "result": "fixed",
+      "note": "Mark supplies disclosure and Reuters context while Riya presses on scope and explains weights. Mark leads SonicWall and draws the independent-control insight; Riya leads Galaxy, Mark explains automation, Riya clarifies what was attacked and why original artifacts matter. Riya leads Claude, Mark's laptop-interview quip introduces the real privacy question; not directed at victims. No forced argument or unverified memory callback. Dec 23/25/28 scripts used for wording avoidance only; Dec 21 verified latest publication."
+    },
+    {
+      "item": 5,
+      "result": "pass",
+      "note": "Compared ten candidates from both lanes. Google 44 leads for material AI code loss; SonicWall 43 for Dec 31 deadline; Galaxy 42 for registry integrity and original artifacts; Claude 41 for device-data scope and trust. Citrix and ByteDance 39 strongest exclusions, strong stories but less primary corroboration in bounded scan and overlapping risks; hearing scheduled in February and year recap lack immediate concrete change. Varied payoff: weights versus code, independent control placement, historical artifact vs version label, capability vs actual collection. No topic quota, no filler. Compared Dec 7 baseline and recent hooks/payoffs for repetition."
+    },
+    {
+      "item": 6,
+      "result": "pass",
+      "note": "Unchanged current repository production checker executed in isolated temporary directory with actual BIBLE and config; exit 0, no warnings, 'Script passes.' Both speakers, 21-word uncued first turn, jingle second, three later stings and first sign-off outro. All text TTS-ready, no delivery tags, unspoken stage directions or banned phrases. Missing feedparser resolved with fail-fast import-only shim; no fetch, produce, speak or publish."
+    }
+  ],
+  "validation": {
+    "command": "python brief.py check --date 2026-12-30",
+    "base_sha": "92bacac665f51c2d5740e2c4c022c9650a4ee8c1",
+    "exit_code": 0,
+    "output": "Script passes.",
+    "environment_note": "Fail-fast check-only feedparser import shim, unchanged actual check logic and config; shim would raise if parsing invoked.",
+    "spoken_words": 1260,
+    "turns": 47,
+    "hook_words": 21,
+    "errors": 0,
+    "warnings": 0
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "date": "2026-12-30",
+  "timezone": "America/Chicago",
+  "guide": "V3.4; V3.1 weighted scoring",
+  "weights": {
+    "impact": 3,
+    "relevance": 3,
+    "urgency": 2,
+    "evidence": 2,
+    "interest": 1
+  },
+  "scale": "0–4 each; max 44",
+  "search_scope": "Separate AI research/governance/privacy and cyber incident/advisory lanes; ten distinct candidates, grouped multiple coverage, primary sources for all selected. Skipped links document candidate discovery; not all skipped claims independently checked.",
+  "published_history": {
+    "feed": "https://brief.mydailybrief.us/feed.xml",
+    "latest_published": "2026-12-21",
+    "published_dates": [
+      "2026-12-06",
+      "2026-12-07",
+      "2026-12-11",
+      "2026-12-14",
+      "2026-12-16",
+      "2026-12-18",
+      "2026-12-21"
+    ],
+    "unpublished_queues": [
+      "2026-12-23",
+      "2026-12-25",
+      "2026-12-28"
+    ],
+    "note": "Live RSS retrieved with standard user agent, matching Dec 21 production script. Dec 23/25/28 queue scripts are not in live RSS; compared for wording and role patterns only, not treated as published memory.",
+    "hooks_compared": [
+      "Dec 7 baseline Microsoft urgent fix",
+      "Dec 21 chip tracking statement",
+      "Dec 23 cloud help desk contrast (queue only)",
+      "Dec 25 print-server Christmas warning (queue only)",
+      "Dec 28 hospital restoration question (queue only)"
+    ]
+  },
+  "candidates": [
+    {
+      "rank": 1,
+      "headline": "Google discloses Gemini code theft",
+      "lane": "AI/cybersecurity",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 44,
+      "decision": "selected",
+      "rationale": "Lead: material disclosure by leading AI provider; code vs weights uncertainty and development environment risk have broad significance.",
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+        "https://www.reuters.com/technology/google-says-attacker-stole-code-two-gemini-ai-models-testing-environment-breach-2026-12-29/"
+      ]
+    },
+    {
+      "rank": 2,
+      "headline": "SonicWall management authentication bypass added to KEV",
+      "lane": "cybersecurity",
+      "date": "2026-12-28/29",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 43,
+      "decision": "selected",
+      "rationale": "New exploitation evidence and Dec 31 US federal deadline; distinct operational insight on external management access controls.",
+      "sources": [
+        "https://www.sonicwall.com/support/notices/product-notice-sma-1000-series-12-4-3-firmware-affected-by-vulnerability/kA1VN000002vTyb0AE",
+        "https://www.cyber.gc.ca/en/alerts-advisories/sonicwall-security-advisory-av26-1289",
+        "https://www.bleepingcomputer.com/news/security/cisa-confirms-sonicwall-auth-bypass-now-exploited-in-attacks/"
+      ]
+    },
+    {
+      "rank": 3,
+      "headline": "Ansible Galaxy registry breach investigated",
+      "lane": "cybersecurity",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 42,
+      "decision": "selected",
+      "rationale": "New detailed research about a trusted automation registry; potential downstream integrity impact, confirmed containment and preservation guidance.",
+      "sources": [
+        "https://forum.ansible.com/t/galaxy-ansible-com-currently-down/47041?page=2",
+        "https://lava.security/blog/ansible-galaxy-zero-day-breach",
+        "https://lava.security/blog/ansible-galaxy-compromise"
+      ]
+    },
+    {
+      "rank": 4,
+      "headline": "Anthropic ends Claude Desktop fraud prevention test",
+      "lane": "AI",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 4,
+        "interest": 4
+      },
+      "total": 41,
+      "decision": "selected",
+      "rationale": "New vendor explanation and removal of device inspection test, practical relevance to personal AI users, distinct privacy-accountability payoff.",
+      "sources": [
+        "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+        "https://www.theverge.com/ai-artificial-intelligence/1063167/anthropic-claude-umber-finch-module-device-scanner"
+      ]
+    },
+    {
+      "rank": 5,
+      "headline": "Citrix endpoint management cloud breach disclosure",
+      "lane": "cybersecurity",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 4,
+        "relevance": 4,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Major credential and management-service exposure; strongest competing breach, but overlaps recent unbroadcast Ivanti/Mistral credential themes. Four chosen stories offer varied concrete lessons and stronger primary evidence.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/citrix-urges-customers-to-rotate-api-keys-access-tokens-after-cloud-breach/"
+      ]
+    },
+    {
+      "rank": 6,
+      "headline": "ByteDance UI-TARS published package vulnerability exploited",
+      "lane": "AI/cybersecurity",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 4,
+        "evidence": 3,
+        "interest": 4
+      },
+      "total": 39,
+      "decision": "skipped",
+      "rationale": "Urgent and distinctive distribution gap, but single report in bounded scan; Ansible and SonicWall have stronger directly accessible primary corroboration.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/hackers-exploit-critical-rce-flaw-in-bytedance-ai-agent/"
+      ]
+    },
+    {
+      "rank": 7,
+      "headline": "US House committee announces Feb 9 hearing with AI CEOs",
+      "lane": "AI",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 3,
+        "relevance": 4,
+        "urgency": 2,
+        "evidence": 4,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Genuine new oversight event, but hearing scheduled weeks ahead and no new legal rules; stronger immediate exposure and privacy changes earn slots.",
+      "sources": [
+        "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos",
+        "https://apnews.com/article/b4fd384c4003a33f806ebacef25f53f0"
+      ]
+    },
+    {
+      "rank": 8,
+      "headline": "Wyoming declares emergency after cyberattacks",
+      "lane": "cybersecurity",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 4,
+        "relevance": 3,
+        "urgency": 3,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 36,
+      "decision": "skipped",
+      "rationale": "Critical state response, confirmed data theft reporting; fewer primary details in bounded scan compared with selected actionable technical incidents.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/wyoming-declares-state-of-emergency-after-flood-of-cyberattacks/"
+      ]
+    },
+    {
+      "rank": 9,
+      "headline": "Japan My Number Portal potential data exposure",
+      "lane": "cybersecurity",
+      "date": "2026-12-28",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 2,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 31,
+      "decision": "skipped",
+      "rationale": "Important public-sector privacy incident; potentially affected count not confirmed and original disclosure older. No meaningful additional detail to displace selected developments.",
+      "sources": [
+        "https://www.bleepingcomputer.com/news/security/japan-suspends-some-online-services-after-my-number-portal-breach/"
+      ]
+    },
+    {
+      "rank": 10,
+      "headline": "Reuters year-end AI retrospective",
+      "lane": "AI",
+      "date": "2026-12-29",
+      "scores": {
+        "impact": 3,
+        "relevance": 3,
+        "urgency": 1,
+        "evidence": 3,
+        "interest": 3
+      },
+      "total": 29,
+      "decision": "skipped",
+      "rationale": "Retrospective rather than a new development; avoids repeating previously published material.",
+      "sources": [
+        "https://www.reuters.com/legal/litigation/ai-raced-ahead-2026-despite-doomsday-warnings-opposition-data-centers-2026-12-29/"
+      ]
+    }
+  ],
+  "lineup": [
+    "Google discloses Gemini code theft",
+    "SonicWall management authentication bypass added to KEV",
+    "Ansible Galaxy registry breach investigated",
+    "Anthropic ends Claude Desktop fraud prevention test"
+  ],
+  "editorial_decision": "Lead highest-impact disclosure; urgent patch deadline second, software registry supply-chain insight third and personal privacy last. Citrix and ByteDance competing high-value stories but four chosen have stronger primary evidence and distinct angles. No forced topic quotas or quick hits."
+}
