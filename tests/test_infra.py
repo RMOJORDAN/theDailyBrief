@@ -1,6 +1,8 @@
 """Regression tests for feed recovery. They do not call Docker or ElevenLabs."""
 
+import subprocess
 import sys
+from unittest.mock import patch
 import unittest
 from datetime import timedelta
 from pathlib import Path
@@ -89,12 +91,51 @@ class DecisionTests(unittest.TestCase):
         again = infra.diagnose(dict(self.healthy, feed_status="exited", local_feed=False), expired)
         self.assertEqual(again["actions"], ["restart-feed"])
 
-    def test_external_failure_does_not_block_production_when_the_tunnel_is_up(self):
+    def test_external_failure_blocks_production_when_the_tunnel_is_up(self):
         report = dict(self.healthy, public_feed=False, public_status=530, internet=True)
         finding = infra.diagnose(report)
-        self.assertFalse(infra._blocks_production(report, finding))
+        self.assertTrue(infra._blocks_production(report, finding))
         down = dict(self.healthy, engine=False)
         self.assertTrue(infra._blocks_production(down, infra.diagnose(down)))
+
+
+class ContainerProbeTests(unittest.TestCase):
+    def test_private_container_probe_avoids_host_port_and_restart(self):
+        with patch.object(infra, "engine_up", return_value=True), patch.object(
+            infra, "container_state", side_effect=[("running", "healthy"), ("running", "none")]
+        ), patch.object(infra, "container_feed_probe", return_value=True), patch.object(
+            infra, "http_status", side_effect=[200, 200]
+        ) as http:
+            report = infra.snapshot()
+            self.assertNotIn(infra.LOCAL_FEED, [call.args[0] for call in http.call_args_list])
+        self.assertTrue(report["local_feed"])
+        self.assertEqual(infra.diagnose(report)["kind"], "ok")
+        self.assertFalse(infra._blocks_production(report, infra.diagnose(report)))
+
+    def test_probe_results_distinguish_failure_from_unavailable_check(self):
+        for code, marker, expected in [
+            (0, "RSS_OK", True),
+            (0, "RSS_FAILED", False),
+            (124, "", None),
+            (1, "", None),
+            (0, "unexpected", None),
+        ]:
+            with self.subTest(code=code, marker=marker), patch.object(
+                infra, "_run", return_value=subprocess.CompletedProcess([], code, marker, "")
+            ) as run:
+                self.assertIs(infra.container_feed_probe(), expected)
+                self.assertEqual(run.call_args.args[0][:3], ["docker", "exec", infra.FEED])
+
+    def test_unknown_probe_does_not_restart_healthy_feed(self):
+        report = dict(infra._healthy_report(), local_feed=None)
+        finding = infra.diagnose(report)
+        self.assertEqual(finding["actions"], [])
+        self.assertEqual(finding["kind"], "feed-probe")
+        self.assertTrue(infra._blocks_production(report, finding))
+
+    def test_confirmed_internal_feed_failure_still_recovers(self):
+        report = dict(infra._healthy_report(), local_feed=False)
+        self.assertEqual(infra.diagnose(report)["actions"], ["restart-feed"])
 
 
 class ProtectionTests(unittest.TestCase):

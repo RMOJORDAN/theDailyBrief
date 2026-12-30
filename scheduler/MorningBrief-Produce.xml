@@ -11,6 +11,7 @@
     </Principal>
   </Principals>
   <Settings>
+    <Enabled>false</Enabled>
     <DisallowStartIfOnBatteries>false</DisallowStartIfOnBatteries>
     <StopIfGoingOnBatteries>false</StopIfGoingOnBatteries>
     <ExecutionTimeLimit>PT2H</ExecutionTimeLimit>
@@ -38,8 +39,8 @@
   </Triggers>
   <Actions Context="Author">
     <Exec>
-      <Command>cmd.exe</Command>
-      <Arguments>/c "cd /d C:\Users\HP\Documents\AIStuff\morning-brief &amp;&amp; echo ===== %DATE% %TIME% &gt;&gt; out\produce.log &amp;&amp; .venv\Scripts\python.exe -u brief.py produce &gt;&gt; out\produce.log 2&gt;&amp;1"</Arguments>
+      <Command>C:\Users\HP\Documents\AIStuff\morning-brief\.venv\Scripts\pythonw.exe</Command>
+      <Arguments>-u scheduled_produce.py</Arguments>
       <WorkingDirectory>C:\Users\HP\Documents\AIStuff\morning-brief</WorkingDirectory>
     </Exec>
   </Actions>

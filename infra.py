@@ -40,6 +40,7 @@ ATTEMPT_GAP = timedelta(minutes=2)
 STARTUP_GRACE = timedelta(seconds=90)
 DOCKER_WAIT = timedelta(seconds=90)
 RUN_BUDGET = 150
+WINDOWLESS_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 _held = threading.local()
 
 
@@ -133,6 +134,7 @@ def _run(args: list[str], timeout: float = 20) -> subprocess.CompletedProcess[st
     try:
         return subprocess.run(
             args, capture_output=True, text=True, timeout=timeout, check=False,
+            creationflags=WINDOWLESS_FLAGS,
         )
     except subprocess.TimeoutExpired:
         return subprocess.CompletedProcess(args, 124, "", f"timed out after {timeout:.0f}s")
@@ -168,6 +170,37 @@ def container_state(name: str) -> tuple[str, str]:
     return status, health
 
 
+def container_feed_probe() -> bool | None:
+    """Check actual RSS inside the private Docker network.
+
+    A missing host port is normal and does not mean the feed is down.
+    None means Docker could not perform the check; it is not a feed failure.
+    """
+    script = """import urllib.error
+import urllib.request
+
+try:
+    request = urllib.request.Request(
+        'http://127.0.0.1:8765/feed.xml',
+        headers={'User-Agent': 'MorningBriefWatchdog/1.0'},
+    )
+    with urllib.request.urlopen(request, timeout=5) as response:
+        valid = response.status == 200 and b'<rss' in response.read(512).lower()
+except (urllib.error.URLError, TimeoutError, OSError):
+    valid = False
+print('RSS_OK' if valid else 'RSS_FAILED')
+"""
+    completed = _run(["docker", "exec", FEED, "python", "-c", script], timeout=12)
+    if completed.returncode != 0:
+        return None
+    marker = (completed.stdout or "").strip()
+    if marker == "RSS_OK":
+        return True
+    if marker == "RSS_FAILED":
+        return False
+    return None
+
+
 def snapshot(public_feed: str = PUBLIC_FEED) -> dict:
     engine = engine_up()
     feed_status, feed_health = ("missing", "none")
@@ -178,7 +211,7 @@ def snapshot(public_feed: str = PUBLIC_FEED) -> dict:
     if engine is True:
         feed_status, feed_health = container_state(FEED)
         tunnel_status, tunnel_health = container_state(TUNNEL)
-        local_ok = http_status(LOCAL_FEED, timeout=5, require_rss=True) == 200
+        local_ok = container_feed_probe() if feed_status == "running" else False
         ready = http_status(TUNNEL_READY, timeout=3)
         public_status = http_status(public_feed, timeout=6, require_rss=True)
     elif engine is None:
@@ -227,13 +260,20 @@ def diagnose(report: dict, state: dict | None = None, *, honor_grace: bool = Tru
     feed_running = report.get("feed_status") == "running"
     feed_unhealthy = report.get("feed_health") == "unhealthy"
     feed_starting = report.get("feed_health") == "starting"
-    local_ok = bool(report.get("local_feed"))
+    local_result = report.get("local_feed")
+    local_ok = local_result is True
     feed_ok = feed_running and not feed_unhealthy and local_ok
-    need_feed = (not feed_running) or feed_unhealthy or (not local_ok and not feed_starting)
+    # Only a positive local failure, not an unavailable measurement, warrants recovery.
+    need_feed = (not feed_running) or feed_unhealthy or (local_result is False and not feed_starting)
     if need_feed:
         if honor_grace and _in_grace(state, FEED):
             return _finding([], "starting", "feed container is still in its startup window")
-        return _finding(["restart-feed"], "feed", f"feed is {report.get('feed_status')}/{report.get('feed_health')}")
+        detail = f"feed is {report.get('feed_status')}/{report.get('feed_health')}"
+        if local_result is False:
+            detail += "; internal RSS check failed"
+        return _finding(["restart-feed"], "feed", detail)
+    if local_result is None and not feed_starting:
+        return _finding([], "feed-probe", "internal RSS check could not be completed; no restart")
     if not feed_ok:
         return _finding([], "starting", "feed is running and its health check has not finished")
 
@@ -488,6 +528,7 @@ def _toast(message: str) -> None:
         ["powershell", "-NoProfile", "-WindowStyle", "Hidden", "-Command", script],
         stdout=subprocess.DEVNULL,
         stderr=subprocess.DEVNULL,
+        creationflags=WINDOWLESS_FLAGS,
     )
 
 
@@ -726,7 +767,8 @@ def protection_tests() -> None:
         with _guard(2) as acquired:
             assert acquired is True
 
-        def explode(args, timeout=20, capture_output=True, text=True, check=False):
+        def explode(args, timeout=20, capture_output=True, text=True, check=False, creationflags=0):
+            assert creationflags == WINDOWLESS_FLAGS
             raise subprocess.TimeoutExpired(args, timeout)
 
         original_run = subprocess.run

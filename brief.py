@@ -38,6 +38,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "out"
 LOCAL = ROOT / "local.yaml"
+WINDOWLESS_FLAGS = getattr(subprocess, "CREATE_NO_WINDOW", 0)
 
 
 def load_yaml(path: Path) -> dict:
@@ -209,6 +210,7 @@ def encode_mp3(folder: Path, wav_path: Path, bitrate: str) -> Path:
         ],
         check=True,
         capture_output=True,
+        creationflags=WINDOWLESS_FLAGS,
     )
     return mp3_path
 
@@ -223,13 +225,13 @@ SAME = "aresample=44100,aformat=sample_fmts=fltp:channel_layouts=stereo"
 
 def _ffmpeg(*args: str) -> str:
     done = subprocess.run(["ffmpeg", "-y", "-hide_banner", *args], check=True, capture_output=True,
-                          text=True, encoding="utf-8", errors="replace")
+                          text=True, encoding="utf-8", errors="replace", creationflags=WINDOWLESS_FLAGS)
     return done.stderr
 
 
 def _seconds(path: Path) -> float:
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries",
-        "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)], text=True).strip())
+        "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)], text=True, creationflags=WINDOWLESS_FLAGS).strip())
 
 
 def _gain_to(path: Path, lufs: float, start: float = 0, length: float | None = None) -> float:
@@ -804,7 +806,7 @@ def speak_dia(day: str) -> Path:
             )
         cmd.append(str(wav))
         print(f"dia2 chunk {index}/{len(chunks)}")
-        subprocess.run(cmd, check=True, cwd=str(dia_root))
+        subprocess.run(cmd, check=True, cwd=str(dia_root), creationflags=WINDOWLESS_FLAGS)
         if not wav.exists():
             raise SystemExit(f"Dia2 produced no audio for chunk {index}")
         audio, sr = sf.read(wav, dtype="float32")
@@ -1018,14 +1020,14 @@ def speak_auto(day: str) -> Path:
 def take_script(day: str) -> Path:
     """Find the script the morning writer pushed and save it under queue/<date>/."""
     dest = ROOT / "queue" / day / "script.json"
-    subprocess.run(["git", "fetch", "origin"], cwd=ROOT, check=True)
+    subprocess.run(["git", "fetch", "origin"], cwd=ROOT, check=True, creationflags=WINDOWLESS_FLAGS)
     listed = subprocess.run(
         ["git", "for-each-ref", "--format=%(refname)", "refs/remotes/origin"],
-        cwd=ROOT, capture_output=True, text=True, check=True,
+        cwd=ROOT, capture_output=True, text=True, check=True, creationflags=WINDOWLESS_FLAGS,
     )
     found = [
         ref for ref in listed.stdout.split()
-        if subprocess.run(["git", "cat-file", "-e", f"{ref}:queue/{day}/script.json"], cwd=ROOT).returncode == 0
+        if subprocess.run(["git", "cat-file", "-e", f"{ref}:queue/{day}/script.json"], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, creationflags=WINDOWLESS_FLAGS).returncode == 0
     ]
     if not found:
         if dest.exists():
@@ -1038,10 +1040,10 @@ def take_script(day: str) -> Path:
     newest = preferred if preferred in found else max(
         found,
         key=lambda ref: subprocess.run(
-            ["git", "log", "-1", "--format=%ct", ref], cwd=ROOT, capture_output=True, text=True,
+            ["git", "log", "-1", "--format=%ct", ref], cwd=ROOT, capture_output=True, text=True, creationflags=WINDOWLESS_FLAGS,
         ).stdout,
     )
-    content = subprocess.run(["git", "show", f"{newest}:queue/{day}/script.json"], cwd=ROOT, capture_output=True, check=True)
+    content = subprocess.run(["git", "show", f"{newest}:queue/{day}/script.json"], cwd=ROOT, capture_output=True, check=True, creationflags=WINDOWLESS_FLAGS)
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_bytes(content.stdout)
     print(f"Took the script from {newest}")

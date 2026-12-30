@@ -37,7 +37,7 @@
   </Triggers>
   <Actions Context="Author">
     <Exec>
-      <Command>C:\Users\HP\Documents\AIStuff\morning-brief\.venv\Scripts\python.exe</Command>
+      <Command>C:\Users\HP\Documents\AIStuff\morning-brief\.venv\Scripts\pythonw.exe</Command>
       <Arguments>-u infra.py watchdog</Arguments>
       <WorkingDirectory>C:\Users\HP\Documents\AIStuff\morning-brief</WorkingDirectory>
     </Exec>
